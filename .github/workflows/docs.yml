@@ -13,6 +13,15 @@ on:
       - 'DESIGN.md'
       - 'CHANGELOG.md'
       - '.github/workflows/docs.yml'
+  # A component merge lands on main before its release is cut, so the push
+  # run above finds the gallery ahead of the CDN `latest/` bundle. The
+  # released-check step then skips the deploy jobs instead of failing, and
+  # this trigger republishes once the Release workflow has deployed `latest/`.
+  workflow_run:
+    workflows:
+      - Release
+    types:
+      - completed
   workflow_dispatch:
 
 permissions:
@@ -25,6 +34,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      released: ${{ steps.released-check.outputs.released }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -54,11 +65,19 @@ jobs:
 
       # The gallery documents every component on the next main push, but the
       # site loads the library from the CDN chucao/latest/, which only updates
-      # on a release. Fail the publish when the gallery would reference a
-      # component or prop the release does not carry yet, so the live site
-      # keeps the last consistent version instead of a broken section.
+      # on a release. A merge that lands before its release is cut cannot
+      # publish a consistent site, so instead of failing the run this step
+      # reports `released=false` and the deploy jobs below skip — the
+      # workflow_run trigger on the Release workflow republishes afterwards.
       - name: Check gallery components are released
-        run: pnpm run check:released
+        id: released-check
+        run: |
+          if pnpm run check:released; then
+            echo "released=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "released=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Gallery documents components the released bundle does not carry yet; deploy skipped until the Release workflow succeeds."
+          fi
 
       - name: Assemble publish dir
         run: |
@@ -100,6 +119,12 @@ jobs:
 
   publish-pages:
     needs: build
+    # Skip silently when the gallery is ahead of the released bundle: the run
+    # stays green and the Release workflow's workflow_run trigger republishes.
+    # A failed Release must not republish either.
+    if: >-
+      needs.build.outputs.released == 'true' &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -127,6 +152,9 @@ jobs:
 
   deploy-gallery:
     needs: build
+    if: >-
+      needs.build.outputs.released == 'true' &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     steps:
       - name: Download publish dir
