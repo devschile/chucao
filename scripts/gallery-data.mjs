@@ -163,6 +163,17 @@ export const gallery = [
   }`,
   },
   {
+    tag: 'ch-copy-button',
+    description:
+      'Botón que copia <code>value</code> al portapapeles sobre <code>ch-button</code> (hereda <code>variant</code>, <code>size</code>, <code>disabled</code> y <code>label</code>). El contenido del slot es la etiqueta; al copiar muestra <code>copiedLabel</code> y un check durante <code>copiedDuration</code> ms. Emite <code>chCopy</code> al escribir y <code>chCopyError</code> si el portapapeles no está disponible (contexto no seguro) o rechaza.',
+    demos: [
+      '<ch-copy-button id="demo-copy" value="ch-9f2k-demo" variant="secondary" copied-label="¡Copiado!">Copiar ID</ch-copy-button>',
+      '<ch-copy-button value="https://devschile.cl/chucao" label="Copiar enlace">Copiar enlace</ch-copy-button>',
+      '<div id="demo-copy-log" class="event-log"></div>',
+    ],
+    bindings: [{ id: 'demo-copy', event: 'chCopy', format: "() => 'chCopy'" }],
+  },
+  {
     tag: 'ch-confirm-dialog',
     description:
       'Confirmación construida sobre <code>ch-modal</code>. Declarativo: lo abres con <code>open</code> y manejas el resultado. Garantiza un solo desenlace por interacción (doble clic en confirmar emite una vez), reporta cada salida — Cancelar, Escape, fondo o confirmar — y con <code>tone=&quot;danger&quot;</code> mueve el foco inicial a Cancelar para que Enter no destruya nada. <code>pending</code> mantiene el diálogo abierto y no cuenta como cancelación.',

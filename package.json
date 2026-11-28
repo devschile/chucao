@@ -58,6 +58,10 @@
       "import": "./dist/components/ch-combobox.js",
       "types": "./dist/components/ch-combobox.d.ts"
     },
+    "./ch-copy-button": {
+      "import": "./dist/components/ch-copy-button.js",
+      "types": "./dist/components/ch-copy-button.d.ts"
+    },
     "./ch-description-list": {
       "import": "./dist/components/ch-description-list.js",
       "types": "./dist/components/ch-description-list.d.ts"
