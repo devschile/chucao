@@ -1,0 +1,107 @@
+:host {
+  display: block;
+  pointer-events: auto;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-2xl);
+  padding: var(--spacing-2xl) var(--spacing-3xl);
+  border: var(--border-width) solid var(--border);
+  border-left: var(--border-accent-bar) solid transparent;
+  border-radius: var(--radius);
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(var(--effect-blur));
+  backdrop-filter: blur(var(--effect-blur));
+  color: var(--text);
+  font-size: var(--typography-size-sm);
+  line-height: 1.5;
+  box-shadow: var(--shadow-card-hover);
+  animation: ch-toast-in var(--duration-normal) var(--easing-default);
+}
+
+@keyframes ch-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--spacing-shift));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.toast-icon {
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+  flex: none;
+  margin-top: 1px;
+}
+
+.toast-content {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.toast--default {
+  border-left-color: var(--color-text-secondary);
+}
+
+.toast--positive {
+  color: var(--color-status-positive);
+  background: var(--color-status-positive-background);
+  border-color: var(--color-status-positive);
+  border-left-color: var(--color-status-positive);
+}
+
+.toast--warning {
+  color: var(--color-status-warning);
+  background: var(--color-status-warning-background);
+  border-color: var(--color-status-warning);
+  border-left-color: var(--color-status-warning);
+}
+
+.toast-dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  padding: var(--spacing-2xs) var(--spacing-md);
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-size: var(--typography-size-lg);
+  line-height: 1;
+  transition: background-color var(--duration-normal) var(--easing-default);
+}
+
+.toast-dismiss:hover {
+  background: var(--surface-hover);
+}
+
+.toast-dismiss:focus-visible {
+  outline: var(--focus-outline-width) solid currentColor;
+  outline-offset: var(--focus-outline-offset);
+}
+
+@media (pointer: coarse) {
+  .toast-dismiss {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+
+  .toast-dismiss {
+    transition: none;
+  }
+}
