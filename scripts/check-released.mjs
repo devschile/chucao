@@ -56,7 +56,12 @@ function parseManifest(bundle) {
 
 function readBundle(target) {
   if (/^https?:\/\//.test(target)) {
-    return fetch(target).then(response => {
+    // The CDN caches `latest/` for hours, so a release that just deployed can
+    // still be invisible to this check. A cache-busting query makes the CDN
+    // treat every fetch as a new cache key and read the origin instead.
+    const url = new URL(target);
+    url.searchParams.set('check', `${Date.now()}`);
+    return fetch(url).then(response => {
       if (!response.ok) {
         throw new Error(`Could not fetch ${target} (HTTP ${response.status})`);
       }
