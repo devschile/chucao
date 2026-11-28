@@ -209,6 +209,13 @@
             </li>
             <li
               class="side-item"
+              data-name="ch-menu"
+              data-desc="Menú de acciones con el patrón menu-button de APG: un disparador por el slot trigger y los ítems en el slot por defecto (usa &lt;button&gt; o &lt;a href&gt; directos para que las flechas los recorran). El disparador recibe aria-haspopup, aria-expanded y aria-controls solos, y los ítems sin role se marcan como menuitem. placement prefiere una esquina (bottom-start, bottom-end, top-start, top-end) y se voltea o corre si no cabe. Teclado completo: flechas, Home/End, Escape devuelve el foco, Tab cierra. Cierra al hacer clic en un ítem, fuera o con Escape; emite chOpen y chClose."
+            >
+              <a class="side-link" href="#ch-menu">ch-menu</a>
+            </li>
+            <li
+              class="side-item"
               data-name="ch-modal"
               data-desc="Diálogo modal sobre el &lt;dialog&gt; nativo, abierto con showModal(): el navegador se encarga del foco, de marcar el resto de la página como inerte, del cierre con Escape y del backdrop. Se cierra además al hacer clic fuera del diálogo. Admite size (sm/md/lg) para el ancho máximo, ajustable también con la custom property --ch-modal-width. Emite chOpen y chClose."
             >
@@ -931,6 +938,38 @@
             ><code><span class="t">&lt;ch-number-input</span> <span class="a">label</span>="Monto" <span class="a">format</span>="clp" <span class="a">hint</span>="Pesos chilenos, sin decimales"<span class="t">&gt;</span><span class="t">&lt;/ch-number-input</span><span class="t">&gt;</span>
 <span class="t">&lt;ch-number-input</span> <span class="a">label</span>="Cantidad" <span class="a">min</span>="1" <span class="a">max</span>="99" <span class="a">required</span><span class="t">&gt;</span><span class="t">&lt;/ch-number-input</span><span class="t">&gt;</span>
 <span class="t">&lt;ch-number-input</span> <span class="a">label</span>="Precio" <span class="a">format</span>="clp" <span class="a">value</span>="1250000"<span class="t">&gt;</span><span class="t">&lt;/ch-number-input</span><span class="t">&gt;</span></code></pre>
+          </div>
+
+          <div class="comp" id="ch-menu" tabindex="-1">
+            <div class="comp-head">
+              <h3>ch-menu</h3>
+              <span class="tag">@devschile/chucao/ch-menu</span>
+            </div>
+            <p class="comp-desc">
+              Menú de acciones con el patrón <em>menu-button</em> de APG: un disparador por el slot <code>trigger</code> y los ítems en el slot por defecto (usa
+              <code>&lt;button&gt;</code> o <code>&lt;a href&gt;</code> directos para que las flechas los recorran). El disparador recibe <code>aria-haspopup</code>,
+              <code>aria-expanded</code> y <code>aria-controls</code> solos, y los ítems sin <code>role</code> se marcan como <code>menuitem</code>. <code>placement</code> prefiere
+              una esquina (<code>bottom-start</code>, <code>bottom-end</code>, <code>top-start</code>, <code>top-end</code>) y se voltea o corre si no cabe. Teclado completo:
+              flechas, <code>Home</code>/<code>End</code>, <code>Escape</code> devuelve el foco, <code>Tab</code> cierra. Cierra al hacer clic en un ítem, fuera o con
+              <code>Escape</code>; emite <code>chOpen</code> y <code>chClose</code>.
+            </p>
+            <div class="comp-demo">
+              <ch-menu id="demo-menu" placement="bottom-start">
+                <button slot="trigger">Opciones</button>
+                <button>Editar</button>
+                <button>Eliminar</button>
+                <button disabled>Archivar</button>
+              </ch-menu>
+              <div id="demo-menu-log" class="event-log"></div>
+            </div>
+            <pre
+              class="comp-code"
+            ><code><span class="t">&lt;ch-menu</span> <span class="a">id</span>="demo-menu" <span class="a">placement</span>="bottom-start"<span class="t">&gt;</span>
+  <span class="t">&lt;button</span> <span class="a">slot</span>="trigger"<span class="t">&gt;</span>Opciones<span class="t">&lt;/button</span><span class="t">&gt;</span>
+  <span class="t">&lt;button</span><span class="t">&gt;</span>Editar<span class="t">&lt;/button</span><span class="t">&gt;</span>
+  <span class="t">&lt;button</span><span class="t">&gt;</span>Eliminar<span class="t">&lt;/button</span><span class="t">&gt;</span>
+  <span class="t">&lt;button</span> <span class="a">disabled</span><span class="t">&gt;</span>Archivar<span class="t">&lt;/button</span><span class="t">&gt;</span>
+<span class="t">&lt;/ch-menu</span><span class="t">&gt;</span></code></pre>
           </div>
 
           <div class="comp" id="ch-modal" tabindex="-1">

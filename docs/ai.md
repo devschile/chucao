@@ -6,7 +6,7 @@ and code generators.
 
 ## Component allow-list
 
-Chucao exposes exactly 41 components. Nothing else exists — do not invent
+Chucao exposes exactly 42 components. Nothing else exists — do not invent
 tags.
 
 | Tag                    | Purpose                                      |
@@ -32,6 +32,7 @@ tags.
 | `ch-icon-button`       | Icon-only button, label required             |
 | `ch-input`             | Text input field                             |
 | `ch-link`              | Hyperlink                                    |
+| `ch-menu`              | Action menu behind a trigger                 |
 | `ch-modal`             | Dialog overlay                               |
 | `ch-number-input`      | Numeric input with canonical value (CLP)     |
 | `ch-otp-input`         | One-time code input, single field            |
@@ -90,6 +91,8 @@ event they wrap:
 | `ch-segmented-control` | `chChange`    | Selected              |
 | `ch-tabs`              | `chTabChange` | Tab selected          |
 | `ch-modal`             | `chClose`     | Close requested       |
+| `ch-menu`              | `chOpen`      | Opened                |
+| `ch-menu`              | `chClose`     | Close requested       |
 | `ch-drawer`            | `chOpen`      | Opened                |
 | `ch-drawer`            | `chClose`     | Close requested       |
 

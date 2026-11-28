@@ -31,6 +31,7 @@
 - [ch-icon-button](https://devschile.github.io/chucao/components/ch-icon-button/): A button whose only content is an icon.
 - [ch-input](https://devschile.github.io/chucao/components/ch-input/): ch-input component
 - [ch-link](https://devschile.github.io/chucao/components/ch-link/): ch-link component
+- [ch-menu](https://devschile.github.io/chucao/components/ch-menu/): A menu button: a trigger slot plus a panel of items.
 - [ch-modal](https://devschile.github.io/chucao/components/ch-modal/): Modal dialog, built on the native `<dialog>` element and opened with
 - [ch-number-input](https://devschile.github.io/chucao/components/ch-number-input/): Numeric input that keeps what the user is typing separate from the value the
 - [ch-otp-input](https://devschile.github.io/chucao/components/ch-otp-input/): One-time-code input.
