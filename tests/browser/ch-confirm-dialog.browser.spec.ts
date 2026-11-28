@@ -59,9 +59,10 @@ describe('ch-confirm-dialog', () => {
     await settle();
     await new Promise(resolve => setTimeout(resolve, 80));
 
-    const [cancel] = buttonList(el);
-    expect(document.activeElement).toBe(el);
-    expect(el.shadowRoot.activeElement?.className ?? '').toContain('cancel');
+    const [cancelButton] = buttonList(el);
+    expect(cancelButton.className).toContain('cancel');
+    // Focus stays inside the dialog and lands on the safe action.
+    expect(el.shadowRoot.activeElement).toBe(cancelButton);
   });
 
   it('reports a cancellation on Escape and closes', async () => {
