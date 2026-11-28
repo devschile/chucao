@@ -17,6 +17,7 @@
 - [ch-card](https://devschile.github.io/chucao/components/ch-card/): ch-card component
 - [ch-checkbox](https://devschile.github.io/chucao/components/ch-checkbox/): ch-checkbox component
 - [ch-cluster](https://devschile.github.io/chucao/components/ch-cluster/): Horizontal flow that wraps when it runs out of room, with a token-driven
+- [ch-confirm-dialog](https://devschile.github.io/chucao/components/ch-confirm-dialog/): A confirmation dialog over `ch-modal`.
 - [ch-description-list](https://devschile.github.io/chucao/components/ch-description-list/): Label/value pairs for detail views, on a native `<dl>`.
 - [ch-divider](https://devschile.github.io/chucao/components/ch-divider/): ch-divider component
 - [ch-drawer](https://devschile.github.io/chucao/components/ch-drawer/): Sliding side panel for navigation, editing forms and quick detail views.
@@ -29,7 +30,9 @@
 - [ch-link](https://devschile.github.io/chucao/components/ch-link/): ch-link component
 - [ch-modal](https://devschile.github.io/chucao/components/ch-modal/): Modal dialog, built on the native `<dialog>` element and opened with
 - [ch-number-input](https://devschile.github.io/chucao/components/ch-number-input/): Numeric input that keeps what the user is typing separate from the value the
+- [ch-otp-input](https://devschile.github.io/chucao/components/ch-otp-input/): One-time-code input.
 - [ch-page-header](https://devschile.github.io/chucao/components/ch-page-header/): The heading block at the top of a page: title, optional eyebrow and
+- [ch-pagination](https://devschile.github.io/chucao/components/ch-pagination/): Controlled pagination for a known total.
 - [ch-radio](https://devschile.github.io/chucao/components/ch-radio/): ch-radio component
 - [ch-segmented-control](https://devschile.github.io/chucao/components/ch-segmented-control/): Compact control for switching between a few mutually exclusive options
 - [ch-select](https://devschile.github.io/chucao/components/ch-select/): ch-select component

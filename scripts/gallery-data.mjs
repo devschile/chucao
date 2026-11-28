@@ -142,6 +142,23 @@ export const gallery = [
     bindings: [{ id: 'demo-checkbox', event: 'chChange', format: 'ev => `chChange: ${ev.detail}`' }],
   },
   {
+    tag: 'ch-confirm-dialog',
+    description:
+      'Confirmación construida sobre <code>ch-modal</code>. Declarativo: lo abres con <code>open</code> y manejas el resultado. Garantiza un solo desenlace por interacción (doble clic en confirmar emite una vez), reporta cada salida — Cancelar, Escape, fondo o confirmar — y con <code>tone=&quot;danger&quot;</code> mueve el foco inicial a Cancelar para que Enter no destruya nada. <code>pending</code> mantiene el diálogo abierto y no cuenta como cancelación.',
+    demos: [
+      '<ch-confirm-dialog id="demo-confirm" heading="¿Eliminar el pedido?" message="Esta acción no se puede deshacer." confirm-label="Eliminar" cancel-label="Cancelar" tone="danger"></ch-confirm-dialog>',
+      '<ch-button id="demo-confirm-open" variant="danger">Abrir confirmación</ch-button>',
+      '<div id="demo-confirm-log" class="event-log"></div>',
+    ],
+    bindings: [
+      { id: 'demo-confirm', event: 'chConfirm', format: '() => `confirmado`' },
+      { id: 'demo-confirm', event: 'chCancel', format: '() => `cancelado`' },
+    ],
+    init: `const dialog = document.getElementById('demo-confirm');
+  const trigger = document.getElementById('demo-confirm-open');
+  if (trigger && dialog) trigger.addEventListener('click', () => { dialog.open = true; });`,
+  },
+  {
     tag: 'ch-divider',
     description: 'Separador horizontal (por defecto) o vertical con <code>aria-orientation</code>.',
     demos: [
@@ -323,6 +340,22 @@ export const gallery = [
       modalLgEl.open = true;
     });
   }`,
+  },
+  {
+    tag: 'ch-otp-input',
+    description:
+      'Código de un solo uso en un único <code>input</code> nativo, no una caja por dígito: así funcionan el pegado y el autofill de SMS, y el campo tiene un solo tab stop. <code>length</code> fija el largo, <code>inputMode=&quot;numeric&quot;</code> filtra a dígitos, <code>secret</code> lo enmascara. Emite <code>chInput</code> en cada cambio y <code>chComplete</code> una sola vez al llegar a un código completo. Nunca envía el formulario por sí solo.',
+    demos: [
+      '<ch-otp-input label="Código de verificación" length="6" hint="Te lo enviamos por SMS"></ch-otp-input>',
+      '<ch-otp-input label="Código de 4 dígitos" length="4" secret></ch-otp-input>',
+    ],
+  },
+  {
+    tag: 'ch-pagination',
+    description:
+      'Paginador controlado: recibe <code>page</code>, <code>pageSize</code> y <code>total</code> y emite <code>chPageChange</code> con la página pedida, sin moverse solo. Mismo modelo que <code>ch-table</code>, así que se conectan sin estado duplicado. Sin lista de números en v1: anterior/siguiente más el resumen del rango visible, que es lo que anuncia el cambio a lectores de pantalla.',
+    demos: ['<ch-pagination id="demo-pagination" page="2" page-size="10" total="120"></ch-pagination>', '<div id="demo-pagination-log" class="event-log"></div>'],
+    bindings: [{ id: 'demo-pagination', event: 'chPageChange', format: 'ev => `página ${ev.detail.page}`' }],
   },
   {
     tag: 'ch-page-header',

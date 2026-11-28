@@ -1,0 +1,63 @@
+:host {
+  display: block;
+  font-family: var(--typography-body);
+  color: var(--color-text-primary);
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.pager__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 var(--spacing-sm);
+  border: var(--border-width) solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-default);
+  color: var(--color-text-primary);
+  font-size: var(--typography-size-md);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pager__button:hover:not(:disabled) {
+  border-color: var(--color-border-hover);
+  background: var(--color-surface-hover);
+}
+
+.pager__button:focus-visible {
+  outline: 2px solid var(--color-accent-default);
+  outline-offset: 2px;
+}
+
+.pager__button:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+.pager__summary {
+  margin: 0;
+  font-size: var(--typography-size-sm);
+  color: var(--color-text-secondary);
+  /* Digits do not jitter as the range changes. */
+  font-variant-numeric: tabular-nums;
+}
+
+.pager--sm .pager__button {
+  min-width: 1.5rem;
+  height: 1.5rem;
+}
+
+.pager--sm .pager__summary {
+  font-size: var(--typography-size-xs);
+}

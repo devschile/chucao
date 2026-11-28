@@ -38,6 +38,17 @@ customElements.whenDefined('ch-checkbox').then(() => {
   bind('demo-checkbox', [{ name: 'chChange', format: ev => `chChange: ${ev.detail}` }]);
 });
 
+customElements.whenDefined('ch-confirm-dialog').then(() => {
+  const dialog = document.getElementById('demo-confirm');
+  const trigger = document.getElementById('demo-confirm-open');
+  if (trigger && dialog)
+    trigger.addEventListener('click', () => {
+      dialog.open = true;
+    });
+  bind('demo-confirm', [{ name: 'chConfirm', format: () => `confirmado` }]);
+  bind('demo-confirm', [{ name: 'chCancel', format: () => `cancelado` }]);
+});
+
 customElements.whenDefined('ch-drawer').then(() => {
   const drawerTrigger = document.getElementById('demo-drawer-trigger');
   const drawerEl = document.getElementById('demo-drawer');
@@ -107,6 +118,10 @@ customElements.whenDefined('ch-modal').then(() => {
     });
   }
   bind('demo-modal', [{ name: 'chClose', format: () => `chClose` }]);
+});
+
+customElements.whenDefined('ch-pagination').then(() => {
+  bind('demo-pagination', [{ name: 'chPageChange', format: ev => `página ${ev.detail.page}` }]);
 });
 
 customElements.whenDefined('ch-radio').then(() => {

@@ -50,6 +50,19 @@ than only for some.
 | `"heading"` |                  |
 
 
+## Dependencies
+
+### Used by
+
+ - [ch-confirm-dialog](../ch-confirm-dialog)
+
+### Graph
+```mermaid
+graph TD;
+  ch-confirm-dialog --> ch-modal
+  style ch-modal fill:#f9f,stroke:#333,stroke-width:4px
+```
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*
