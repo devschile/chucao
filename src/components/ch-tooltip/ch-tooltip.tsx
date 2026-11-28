@@ -10,7 +10,9 @@ let tooltipIds = 0;
 const GAP = 8;
 
 /**
- * Short help text shown on hover and on focus.
+ * Short help text shown on hover, on focus, and on tap for touch pointers —
+ * a tap opens the bubble without preventing the click that activates the
+ * trigger, and the next tap outside dismisses it.
  *
  * Both the trigger and the text come from the consumer's light DOM through
  * named slots. That is what makes the accessible association work: an
@@ -54,11 +56,12 @@ export class ChTooltip {
    */
   @Prop() placement: ChTooltipPlacement = 'top';
 
-  // Hover and focus are tracked apart so that neither cancels the other: a
-  // pointer passing over and away must not hide a tooltip whose trigger still
-  // holds keyboard focus.
+  // Hover, focus and touch are tracked apart so that none cancels another:
+  // a pointer passing over and away must not hide a tooltip whose trigger
+  // still holds keyboard focus, and a tap must not hide one that is hovered.
   @State() hovered = false;
   @State() focused = false;
+  @State() tapped = false;
   @State() dismissed = false;
 
   /** The placement actually used, which may differ from the prop after a flip. */
@@ -68,7 +71,7 @@ export class ChTooltip {
   private offset?: { top: number; left: number };
 
   private get visible() {
-    return (this.hovered || this.focused) && !this.dismissed;
+    return (this.hovered || this.focused || this.tapped) && !this.dismissed;
   }
 
   componentDidLoad() {
@@ -105,6 +108,36 @@ export class ChTooltip {
   @Listen('focusout')
   handleFocusOut() {
     this.focused = false;
+  }
+
+  /**
+   * Touch screens may never fire `mouseenter` or move DOM focus, which would
+   * leave no visual way to read the help text. A tap therefore also opens the
+   * bubble — the click that follows still activates the trigger, nothing is
+   * prevented. Mouse and pen pointers are ignored so desktop behavior is
+   * unchanged; on a real device this path is unverified (see #51).
+   */
+  @Listen('pointerup')
+  handlePointerUp(event: PointerEvent) {
+    if (event.pointerType !== 'touch') {
+      return;
+    }
+    this.tapped = true;
+    this.dismissed = false;
+    this.position();
+  }
+
+  /**
+   * A tap-opened bubble stays until the next tap lands outside the component.
+   * Inside taps are ignored so tapping the trigger again does not flicker it
+   * shut before the click lands.
+   */
+  @Listen('pointerdown', { target: 'document' })
+  handleDocumentPointerDown(event: PointerEvent) {
+    if (!this.tapped || this.el.contains(event.target as Node)) {
+      return;
+    }
+    this.tapped = false;
   }
 
   /**
