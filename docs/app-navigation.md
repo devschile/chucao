@@ -115,9 +115,13 @@ nav.addEventListener('click', event => {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
 
   event.preventDefault();
-  router.push(link.href);
+  navigate(link.href);
 });
 ```
+
+`navigate` is a consumer-supplied callback — `router.push`, `history.pushState`,
+or whatever the app already uses. The component owning the router would be the
+wrong abstraction, since each app picks its own.
 
 ## Checklist
 
