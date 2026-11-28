@@ -259,6 +259,25 @@ export const gallery = [
     ],
   },
   {
+    tag: 'ch-file-upload',
+    description:
+      'Selector de archivos con zona de drop: un <code>&lt;input type="file"&gt;</code> real oculto tras un botón accesible, más arrastre y soltado sobre el borde punteado. <code>accept</code> filtra tanto el picker nativo como los drops (los rechazados emiten <code>chReject</code>), <code>multiple</code> permite varios, y los archivos elegidos se listan bajo la zona. Emite <code>chChange</code> con el arreglo de <code>File</code>. No es form-associated: el consumidor recibe los archivos y los sube por su cuenta.',
+    demos: [
+      '<ch-file-upload accept="image/*,.pdf" multiple>',
+      '  Arrastra imágenes o PDF aquí, o elige archivos',
+      '</ch-file-upload>',
+      '<div id="demo-upload-log" class="event-log"></div>',
+    ],
+    init: `const upload = document.querySelector('ch-file-upload');
+  const uploadLog = document.getElementById('demo-upload-log');
+  upload?.addEventListener('chChange', ev => {
+    if (uploadLog) uploadLog.textContent = \`chChange: \${ev.detail.map(f => f.name).join(', ')}\`;
+  });
+  upload?.addEventListener('chReject', ev => {
+    if (uploadLog) uploadLog.textContent = \`chReject: \${ev.detail.map(f => f.name).join(', ')}\`;
+  });`,
+  },
+  {
     tag: 'ch-icon',
     description:
       'Un glifo de Lucide (ISC) por <code>name</code>, con tres tamaños por token. Es decorativo por defecto: queda fuera del árbol de accesibilidad salvo que le des <code>label</code>, porque casi siempre el texto de al lado ya dice lo que significa. Toma el color de <code>currentColor</code>, así que hereda el del contenedor.',

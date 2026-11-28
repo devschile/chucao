@@ -1,0 +1,82 @@
+:host {
+  display: block;
+}
+
+.zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-3xl);
+  border: var(--border-width) dashed var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+  transition:
+    border-color var(--duration-normal) var(--easing-default),
+    background-color var(--duration-normal) var(--easing-default);
+}
+
+.zone--dragging {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+}
+
+.zone--disabled {
+  opacity: var(--opacity-disabled);
+}
+
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.pick {
+  padding: var(--spacing-xs) var(--spacing-xl);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-weight: var(--typography-weight-bold);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-normal) var(--easing-default),
+    border-color var(--duration-normal) var(--easing-default);
+}
+
+.pick:hover:not(:disabled) {
+  border-color: var(--border-hover);
+  background: var(--surface-hover);
+}
+
+.pick:focus-visible {
+  outline: var(--focus-outline-width) solid var(--accent);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.pick:disabled {
+  cursor: not-allowed;
+}
+
+.files {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--typography-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.files li + li {
+  margin-top: var(--spacing-2xs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zone,
+  .pick {
+    transition: none;
+  }
+}

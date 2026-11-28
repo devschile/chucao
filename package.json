@@ -82,6 +82,10 @@
       "import": "./dist/components/ch-emoji.js",
       "types": "./dist/components/ch-emoji.d.ts"
     },
+    "./ch-file-upload": {
+      "import": "./dist/components/ch-file-upload.js",
+      "types": "./dist/components/ch-file-upload.d.ts"
+    },
     "./ch-empty-state": {
       "import": "./dist/components/ch-empty-state.js",
       "types": "./dist/components/ch-empty-state.d.ts"
