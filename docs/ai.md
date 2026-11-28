@@ -6,7 +6,7 @@ and code generators.
 
 ## Component allow-list
 
-Chucao exposes exactly 36 components. Nothing else exists — do not invent
+Chucao exposes exactly 37 components. Nothing else exists — do not invent
 tags.
 
 | Tag                    | Purpose                                      |
@@ -18,6 +18,7 @@ tags.
 | `ch-card`              | Content container                            |
 | `ch-checkbox`          | Checkbox input                               |
 | `ch-cluster`           | Horizontal wrapping flow                     |
+| `ch-combobox`          | Filterable picker, single or multiple        |
 | `ch-confirm-dialog`    | Confirmation over `ch-modal`, one outcome    |
 | `ch-description-list`  | Label/value pairs on a native `<dl>`         |
 | `ch-divider`           | Visual separator                             |
@@ -77,6 +78,8 @@ event they wrap:
 | `ch-input`             | `chInput`     | Input                 |
 | `ch-input`             | `chChange`    | Value committed       |
 | `ch-select`            | `chChange`    | Selection changed     |
+| `ch-combobox`          | `chChange`    | Value committed       |
+| `ch-combobox`          | `chFilter`    | Query typed           |
 | `ch-checkbox`          | `chChange`    | Checked state changed |
 | `ch-switch`            | `chChange`    | Toggled               |
 | `ch-radio`             | `chChange`    | Selected              |

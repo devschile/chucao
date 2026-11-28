@@ -348,7 +348,7 @@ export class ChCombobox {
         <div class="field">
           <input
             id={this.label && !this.multiple ? this.inputId : undefined}
-            class={{ input: true, 'input--invalid': this.isInvalid }}
+            class={{ 'input': true, 'input--invalid': this.isInvalid }}
             type="text"
             role="combobox"
             autocomplete="off"
@@ -362,7 +362,7 @@ export class ChCombobox {
             disabled={this.disabled || this.formDisabled}
             required={this.required}
             placeholder={chosen.length === 0 ? this.placeholder : undefined}
-            value={this.multiple ? this.query : (this.query || (chosen[0] !== undefined ? this.labelFor(chosen[0]) : ''))}
+            value={this.multiple ? this.query : this.query || (chosen[0] !== undefined ? this.labelFor(chosen[0]) : '')}
             onInput={this.handleInput}
             onKeyDown={this.handleKeyDown}
             onFocus={this.handleFocus}
@@ -377,7 +377,7 @@ export class ChCombobox {
             {options.map((option, index) => (
               <li
                 class={{
-                  listbox__option: true,
+                  'listbox__option': true,
                   'listbox__option--active': index === this.activeIndex,
                   'listbox__option--disabled': option.disabled === true,
                 }}

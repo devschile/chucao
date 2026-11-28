@@ -54,6 +54,10 @@
       "import": "./dist/components/ch-cluster.js",
       "types": "./dist/components/ch-cluster.d.ts"
     },
+    "./ch-combobox": {
+      "import": "./dist/components/ch-combobox.js",
+      "types": "./dist/components/ch-combobox.d.ts"
+    },
     "./ch-description-list": {
       "import": "./dist/components/ch-description-list.js",
       "types": "./dist/components/ch-description-list.d.ts"
