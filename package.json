@@ -170,6 +170,14 @@
       "import": "./dist/components/ch-timeline.js",
       "types": "./dist/components/ch-timeline.d.ts"
     },
+    "./ch-toast": {
+      "import": "./dist/components/ch-toast.js",
+      "types": "./dist/components/ch-toast.d.ts"
+    },
+    "./ch-toast-region": {
+      "import": "./dist/components/ch-toast-region.js",
+      "types": "./dist/components/ch-toast-region.d.ts"
+    },
     "./ch-tooltip": {
       "import": "./dist/components/ch-tooltip.js",
       "types": "./dist/components/ch-tooltip.d.ts"

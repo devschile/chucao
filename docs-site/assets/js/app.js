@@ -199,3 +199,20 @@ customElements.whenDefined('ch-textarea').then(() => {
   bind('demo-textarea', [{ name: 'chInput', format: ev => `chInput: ${ev.detail}` }]);
   bind('demo-textarea', [{ name: 'chChange', format: ev => `chChange: ${ev.detail}` }]);
 });
+
+customElements.whenDefined('ch-toast').then(() => {
+  const toastRegion = document.getElementById('demo-toast-region');
+  const toastBtn = document.getElementById('demo-toast-btn');
+  const toastLog = document.getElementById('demo-toast-log');
+  let toastCount = 0;
+  toastRegion?.addEventListener('chDismiss', () => {
+    if (toastLog) toastLog.textContent = 'chDismiss';
+  });
+  toastBtn?.addEventListener('click', () => {
+    const toast = document.createElement('ch-toast');
+    toast.setAttribute('variant', toastCount % 2 === 0 ? 'positive' : 'default');
+    toast.textContent = 'Guardado correctamente';
+    toastRegion.appendChild(toast);
+    toastCount += 1;
+  });
+});

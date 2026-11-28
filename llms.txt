@@ -46,6 +46,8 @@
 - [ch-tabs](https://devschile.github.io/chucao/components/ch-tabs/): ch-tabs component
 - [ch-textarea](https://devschile.github.io/chucao/components/ch-textarea/): ch-textarea component
 - [ch-timeline](https://devschile.github.io/chucao/components/ch-timeline/): Chronological history: a native ordered list with a marker dot per item
+- [ch-toast](https://devschile.github.io/chucao/components/ch-toast/): A transient notification, meant to live inside a `ch-toast-region`.
+- [ch-toast-region](https://devschile.github.io/chucao/components/ch-toast-region/): The fixed mount point for `ch-toast` notifications.
 - [ch-tooltip](https://devschile.github.io/chucao/components/ch-tooltip/): Short help text shown on hover and on focus.
 
 ## Design Tokens

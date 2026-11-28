@@ -504,6 +504,40 @@ export const gallery = [
     ],
   },
   {
+    tag: 'ch-toast',
+    description:
+      'Notificación efímera que vive dentro de un <code>ch-toast-region</code>: se descarta sola tras <code>duration</code> ms (5s por defecto en <code>default</code>/<code>positive</code>; <code>warning</code> es persistente salvo que declares <code>duration</code>, y <code>duration="0"</code> la fija). El hover y el foco pausan el temporizador. <code>warning</code> se anuncia con <code>role="alert"</code> y el resto con <code>role="status"</code>. Emite <code>chDismiss</code> antes de retirarse.',
+    demos: [
+      '<ch-toast-region id="demo-toast-region" label="Notificaciones de ejemplo"></ch-toast-region>',
+      '<ch-button id="demo-toast-btn" variant="secondary" size="sm">Mostrar aviso</ch-button>',
+      '<div id="demo-toast-log" class="event-log"></div>',
+    ],
+    init: `const toastRegion = document.getElementById('demo-toast-region');
+  const toastBtn = document.getElementById('demo-toast-btn');
+  const toastLog = document.getElementById('demo-toast-log');
+  let toastCount = 0;
+  toastRegion?.addEventListener('chDismiss', () => {
+    if (toastLog) toastLog.textContent = 'chDismiss';
+  });
+  toastBtn?.addEventListener('click', () => {
+    const toast = document.createElement('ch-toast');
+    toast.setAttribute('variant', toastCount % 2 === 0 ? 'positive' : 'default');
+    toast.textContent = 'Guardado correctamente';
+    toastRegion.appendChild(toast);
+    toastCount += 1;
+  });`,
+  },
+  {
+    tag: 'ch-toast-region',
+    description:
+      'Punto de montaje fijo para <code>ch-toast</code>: un <code>role="region"</code> con nombre (<code>label</code>) anclado a una esquina del viewport (<code>position</code>). Monta una sola por página; no captura clics fuera de los avisos. Cada toast lleva su propia semántica de live region (<code>status</code> cortés, <code>alert</code> assertivo en <code>warning</code>).',
+    demos: [
+      '<ch-toast-region position="bottom-left" label="Notificaciones">',
+      '  <ch-toast variant="positive" duration="8000">Guardado correctamente</ch-toast>',
+      '</ch-toast-region>',
+    ],
+  },
+  {
     tag: 'ch-tooltip',
     description:
       'Texto de ayuda que aparece al pasar el mouse y al enfocar con el teclado, con cuatro posiciones. El disparador y el texto van por slot (<code>trigger</code> y <code>content</code>) para que queden en el mismo árbol: así el <code>aria-describedby</code> resuelve y el texto llega a los lectores de pantalla. El disparador debe ser un elemento nativo enfocable.',

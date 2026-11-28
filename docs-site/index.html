@@ -270,6 +270,20 @@
             </li>
             <li
               class="side-item"
+              data-name="ch-toast"
+              data-desc='Notificación efímera que vive dentro de un ch-toast-region: se descarta sola tras duration ms (5s por defecto en default/positive; warning es persistente salvo que declares duration, y duration="0" la fija). El hover y el foco pausan el temporizador. warning se anuncia con role="alert" y el resto con role="status". Emite chDismiss antes de retirarse.'
+            >
+              <a class="side-link" href="#ch-toast">ch-toast</a>
+            </li>
+            <li
+              class="side-item"
+              data-name="ch-toast-region"
+              data-desc='Punto de montaje fijo para ch-toast: un role="region" con nombre (label) anclado a una esquina del viewport (position). Monta una sola por página; no captura clics fuera de los avisos. Cada toast lleva su propia semántica de live region (status cortés, alert assertivo en warning).'
+            >
+              <a class="side-link" href="#ch-toast-region">ch-toast-region</a>
+            </li>
+            <li
+              class="side-item"
               data-name="ch-tooltip"
               data-desc="Texto de ayuda que aparece al pasar el mouse y al enfocar con el teclado, con cuatro posiciones. El disparador y el texto van por slot (trigger y content) para que queden en el mismo árbol: así el aria-describedby resuelve y el texto llega a los lectores de pantalla. El disparador debe ser un elemento nativo enfocable."
             >
@@ -1122,6 +1136,50 @@
             <pre
               class="comp-code"
             ><code><span class="t">&lt;ch-textarea</span> <span class="a">id</span>="demo-textarea" <span class="a">label</span>="Mensaje" <span class="a">placeholder</span>="Escribe aquí..." <span class="a">rows</span>="4"<span class="t">&gt;</span><span class="t">&lt;/ch-textarea</span><span class="t">&gt;</span></code></pre>
+          </div>
+
+          <div class="comp" id="ch-toast" tabindex="-1">
+            <div class="comp-head">
+              <h3>ch-toast</h3>
+              <span class="tag">@devschile/chucao/ch-toast</span>
+            </div>
+            <p class="comp-desc">
+              Notificación efímera que vive dentro de un <code>ch-toast-region</code>: se descarta sola tras <code>duration</code> ms (5s por defecto en
+              <code>default</code>/<code>positive</code>; <code>warning</code> es persistente salvo que declares <code>duration</code>, y <code>duration="0"</code> la fija). El
+              hover y el foco pausan el temporizador. <code>warning</code> se anuncia con <code>role="alert"</code> y el resto con <code>role="status"</code>. Emite
+              <code>chDismiss</code> antes de retirarse.
+            </p>
+            <div class="comp-demo">
+              <ch-toast-region id="demo-toast-region" label="Notificaciones de ejemplo"></ch-toast-region>
+              <ch-button id="demo-toast-btn" variant="secondary" size="sm">Mostrar aviso</ch-button>
+              <div id="demo-toast-log" class="event-log"></div>
+            </div>
+            <pre
+              class="comp-code"
+            ><code><span class="t">&lt;ch-toast-region</span> <span class="a">id</span>="demo-toast-region" <span class="a">label</span>="Notificaciones de ejemplo"<span class="t">&gt;</span><span class="t">&lt;/ch-toast-region</span><span class="t">&gt;</span>
+<span class="t">&lt;ch-button</span> <span class="a">id</span>="demo-toast-btn" <span class="a">variant</span>="secondary" <span class="a">size</span>="sm"<span class="t">&gt;</span>Mostrar aviso<span class="t">&lt;/ch-button</span><span class="t">&gt;</span></code></pre>
+          </div>
+
+          <div class="comp" id="ch-toast-region" tabindex="-1">
+            <div class="comp-head">
+              <h3>ch-toast-region</h3>
+              <span class="tag">@devschile/chucao/ch-toast-region</span>
+            </div>
+            <p class="comp-desc">
+              Punto de montaje fijo para <code>ch-toast</code>: un <code>role="region"</code> con nombre (<code>label</code>) anclado a una esquina del viewport
+              (<code>position</code>). Monta una sola por página; no captura clics fuera de los avisos. Cada toast lleva su propia semántica de live region (<code>status</code>
+              cortés, <code>alert</code> assertivo en <code>warning</code>).
+            </p>
+            <div class="comp-demo">
+              <ch-toast-region position="bottom-left" label="Notificaciones">
+                <ch-toast variant="positive" duration="8000">Guardado correctamente</ch-toast>
+              </ch-toast-region>
+            </div>
+            <pre
+              class="comp-code"
+            ><code><span class="t">&lt;ch-toast-region</span> <span class="a">position</span>="bottom-left" <span class="a">label</span>="Notificaciones"<span class="t">&gt;</span>
+  <span class="t">&lt;ch-toast</span> <span class="a">variant</span>="positive" <span class="a">duration</span>="8000"<span class="t">&gt;</span>Guardado correctamente<span class="t">&lt;/ch-toast</span><span class="t">&gt;</span>
+<span class="t">&lt;/ch-toast-region</span><span class="t">&gt;</span></code></pre>
           </div>
 
           <div class="comp" id="ch-tooltip" tabindex="-1">

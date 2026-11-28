@@ -6,7 +6,7 @@ and code generators.
 
 ## Component allow-list
 
-Chucao exposes exactly 37 components. Nothing else exists — do not invent
+Chucao exposes exactly 39 components. Nothing else exists — do not invent
 tags.
 
 | Tag                    | Purpose                                      |
@@ -47,6 +47,8 @@ tags.
 | `ch-tabs`              | Tabbed interface                             |
 | `ch-textarea`          | Multiline text input                         |
 | `ch-timeline`          | Chronological history on a native `<ol>`     |
+| `ch-toast`             | Transient notification, lives in a region    |
+| `ch-toast-region`      | Fixed mount point for `ch-toast`             |
 | `ch-tooltip`           | Contextual help text                         |
 
 ## Rules
