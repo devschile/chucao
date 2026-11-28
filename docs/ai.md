@@ -6,7 +6,7 @@ and code generators.
 
 ## Component allow-list
 
-Chucao exposes exactly 40 components. Nothing else exists — do not invent
+Chucao exposes exactly 41 components. Nothing else exists — do not invent
 tags.
 
 | Tag                    | Purpose                                      |
