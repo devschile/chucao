@@ -206,6 +206,69 @@ describe('ch-tooltip', () => {
     expect(bubble(root).className).toContain('bubble--visible');
   });
 
+  it('opens on a touch tap without blocking the click that follows', async () => {
+    const { root, waitForChanges } = await render(
+      <ch-tooltip>
+        <button slot="trigger">Guardar</button>
+        <span slot="content">Guarda los cambios</span>
+      </ch-tooltip>,
+    );
+
+    fire(root, 'pointerup', { pointerType: 'touch' });
+    await waitForChanges();
+
+    expect(bubble(root).className).toContain('bubble--visible');
+  });
+
+  it('ignores pointerup from mouse and pen so desktop behavior is unchanged', async () => {
+    const { root, waitForChanges } = await render(
+      <ch-tooltip>
+        <button slot="trigger">Guardar</button>
+        <span slot="content">Guarda los cambios</span>
+      </ch-tooltip>,
+    );
+
+    fire(root, 'pointerup', { pointerType: 'mouse' });
+    fire(root, 'pointerup', { pointerType: 'pen' });
+    await waitForChanges();
+
+    expect(bubble(root).className).not.toContain('bubble--visible');
+  });
+
+  it('hides a tap-opened bubble on the next pointerdown outside', async () => {
+    const { root, waitForChanges } = await render(
+      <ch-tooltip>
+        <button slot="trigger">Guardar</button>
+        <span slot="content">Guarda los cambios</span>
+      </ch-tooltip>,
+    );
+
+    fire(root, 'pointerup', { pointerType: 'touch' });
+    await waitForChanges();
+    expect(bubble(root).className).toContain('bubble--visible');
+
+    fire(document.body, 'pointerdown', { pointerType: 'touch' });
+    await waitForChanges();
+    expect(bubble(root).className).not.toContain('bubble--visible');
+  });
+
+  it('keeps a tap-opened bubble when the pointerdown lands inside', async () => {
+    const { root, waitForChanges } = await render(
+      <ch-tooltip>
+        <button slot="trigger">Guardar</button>
+        <span slot="content">Guarda los cambios</span>
+      </ch-tooltip>,
+    );
+
+    fire(root, 'pointerup', { pointerType: 'touch' });
+    await waitForChanges();
+
+    fire(root.querySelector('button'), 'pointerdown', { pointerType: 'touch' });
+    await waitForChanges();
+
+    expect(bubble(root).className).toContain('bubble--visible');
+  });
+
   it('does not throw when only one of the two slots is filled', async () => {
     const { root } = await render(
       <ch-tooltip>

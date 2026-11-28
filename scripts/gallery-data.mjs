@@ -540,7 +540,7 @@ export const gallery = [
   {
     tag: 'ch-tooltip',
     description:
-      'Texto de ayuda que aparece al pasar el mouse y al enfocar con el teclado, con cuatro posiciones. El disparador y el texto van por slot (<code>trigger</code> y <code>content</code>) para que queden en el mismo árbol: así el <code>aria-describedby</code> resuelve y el texto llega a los lectores de pantalla. El disparador debe ser un elemento nativo enfocable.',
+      'Texto de ayuda que aparece al pasar el mouse, al enfocar con el teclado y, en pantallas táctiles, al tocar el disparador (el toque fuera lo cierra), con cuatro posiciones. El disparador y el texto van por slot (<code>trigger</code> y <code>content</code>) para que queden en el mismo árbol: así el <code>aria-describedby</code> resuelve y el texto llega a los lectores de pantalla. El disparador debe ser un elemento nativo enfocable.',
     demos: [
       '<ch-tooltip><button class="demo-tooltip-trigger" type="button" slot="trigger">Arriba</button><span slot="content">Se publica al CDN</span></ch-tooltip>',
       '<ch-tooltip placement="bottom"><button class="demo-tooltip-trigger" type="button" slot="trigger">Abajo</button><span slot="content">Se publica al CDN</span></ch-tooltip>',
