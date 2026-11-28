@@ -212,7 +212,7 @@ export class ChOtpInput {
         )}
         <input
           id={this.label ? this.inputId : undefined}
-          class={{ input: true, 'input--invalid': this.isInvalid }}
+          class={{ 'input': true, 'input--invalid': this.isInvalid }}
           type={this.secret ? 'password' : 'text'}
           inputMode={this.inputMode}
           // The platform fills a single field carrying this attribute; per-digit

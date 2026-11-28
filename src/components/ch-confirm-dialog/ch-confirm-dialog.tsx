@@ -164,13 +164,7 @@ export class ChConfirmDialog {
   render() {
     return (
       <Host onKeyDown={this.handleKeyDown}>
-        <ch-modal
-          open={this.open}
-          label={this.heading}
-          size="sm"
-          onChClose={this.handleModalClose}
-          onChOpen={() => this.onOpening()}
-        >
+        <ch-modal open={this.open} label={this.heading} size="sm" onChClose={this.handleModalClose} onChOpen={() => this.onOpening()}>
           <h2 slot="heading" class="confirm__heading">
             {this.heading}
           </h2>

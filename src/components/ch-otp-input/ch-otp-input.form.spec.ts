@@ -66,7 +66,9 @@ describe('ch-otp-input form association', () => {
   it('rejects submission while the code is incomplete and touched', async () => {
     const el = await mount(`<form id="f"><ch-otp-input name="code" length="6"></ch-otp-input></form>`);
     type(el, '123');
-    (el.shadowRoot.querySelector('input') as HTMLInputElement).dispatchEvent(new Event('focusout', { bubbles: true }));
+    // `focusout` does not cross the shadow boundary, so the touched state is
+    // set on the host, which is where the component listens.
+    el.dispatchEvent(new Event('focusout', { bubbles: true }));
     await settle();
 
     expect(internals(el).checkValidity()).toBe(false);
@@ -76,7 +78,7 @@ describe('ch-otp-input form association', () => {
   it('accepts a complete code', async () => {
     const el = await mount(`<form id="f"><ch-otp-input name="code" length="6"></ch-otp-input></form>`);
     type(el, '123456');
-    (el.shadowRoot.querySelector('input') as HTMLInputElement).dispatchEvent(new Event('focusout', { bubbles: true }));
+    el.dispatchEvent(new Event('focusout', { bubbles: true }));
     await settle();
 
     expect(internals(el).checkValidity()).toBe(true);
