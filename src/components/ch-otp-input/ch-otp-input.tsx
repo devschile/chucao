@@ -91,8 +91,14 @@ export class ChOtpInput {
     this.host.addEventListener('invalid', this.markTouched);
   }
 
+  /**
+   * Leaving the field is what turns an unfinished code into an error. The
+   * validity has to be recomputed here: `syncForm` reads the attribute, and
+   * setting it alone would not update `ElementInternals`.
+   */
   private markTouched = (): void => {
     this.host.setAttribute('data-touched', '');
+    this.syncForm();
   };
 
   /** Whether the value is a complete, correctly shaped code. */
