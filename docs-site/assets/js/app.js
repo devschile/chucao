@@ -38,6 +38,20 @@ customElements.whenDefined('ch-checkbox').then(() => {
   bind('demo-checkbox', [{ name: 'chChange', format: ev => `chChange: ${ev.detail}` }]);
 });
 
+customElements.whenDefined('ch-combobox').then(() => {
+  const clientes = [
+    { label: 'Aurora SpA', value: 'aurora' },
+    { label: 'Bosque Ltda', value: 'bosque' },
+    { label: 'Cóndor SpA', value: 'condor' },
+    { label: 'Delta Servicios', value: 'delta' },
+  ];
+  for (const id of ['demo-combobox', 'demo-combobox-multi']) {
+    const combo = document.getElementById(id);
+    if (combo) combo.options = clientes;
+  }
+  bind('demo-combobox', [{ name: 'chChange', format: ev => `chChange: ${ev.detail}` }]);
+});
+
 customElements.whenDefined('ch-confirm-dialog').then(() => {
   const dialog = document.getElementById('demo-confirm');
   const trigger = document.getElementById('demo-confirm-open');

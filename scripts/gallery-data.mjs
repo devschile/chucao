@@ -142,6 +142,27 @@ export const gallery = [
     bindings: [{ id: 'demo-checkbox', event: 'chChange', format: 'ev => `chChange: ${ev.detail}`' }],
   },
   {
+    tag: 'ch-combobox',
+    description:
+      'Campo de texto que filtra una lista de opciones y confirma una elección. Un solo componente cubre selección simple y múltiple: <code>multiple</code> cambia el valor a arreglo, muestra chips removibles y mantiene la lista abierta tras cada elección. Filtra localmente lo que recibe por <code>options</code> — nunca ordena ni pide datos; emite <code>chFilter</code> con la consulta cruda para filtrar en remoto, y <code>chChange</code> al confirmar. Participa de formularios.',
+    demos: [
+      '<ch-combobox id="demo-combobox" label="Cliente" placeholder="Escribe para filtrar"></ch-combobox>',
+      '<ch-combobox id="demo-combobox-multi" label="Clientes" multiple placeholder="Agrega clientes"></ch-combobox>',
+      '<div id="demo-combobox-log" class="event-log"></div>',
+    ],
+    bindings: [{ id: 'demo-combobox', event: 'chChange', format: 'ev => `chChange: ${ev.detail}`' }],
+    init: `const clientes = [
+      { label: 'Aurora SpA', value: 'aurora' },
+      { label: 'Bosque Ltda', value: 'bosque' },
+      { label: 'Cóndor SpA', value: 'condor' },
+      { label: 'Delta Servicios', value: 'delta' },
+    ];
+  for (const id of ['demo-combobox', 'demo-combobox-multi']) {
+    const combo = document.getElementById(id);
+    if (combo) combo.options = clientes;
+  }`,
+  },
+  {
     tag: 'ch-confirm-dialog',
     description:
       'Confirmación construida sobre <code>ch-modal</code>. Declarativo: lo abres con <code>open</code> y manejas el resultado. Garantiza un solo desenlace por interacción (doble clic en confirmar emite una vez), reporta cada salida — Cancelar, Escape, fondo o confirmar — y con <code>tone=&quot;danger&quot;</code> mueve el foco inicial a Cancelar para que Enter no destruya nada. <code>pending</code> mantiene el diálogo abierto y no cuenta como cancelación.',

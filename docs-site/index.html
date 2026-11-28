@@ -123,6 +123,13 @@
             </li>
             <li
               class="side-item"
+              data-name="ch-combobox"
+              data-desc="Campo de texto que filtra una lista de opciones y confirma una elección. Un solo componente cubre selección simple y múltiple: multiple cambia el valor a arreglo, muestra chips removibles y mantiene la lista abierta tras cada elección. Filtra localmente lo que recibe por options — nunca ordena ni pide datos; emite chFilter con la consulta cruda para filtrar en remoto, y chChange al confirmar. Participa de formularios."
+            >
+              <a class="side-link" href="#ch-combobox">ch-combobox</a>
+            </li>
+            <li
+              class="side-item"
               data-name="ch-confirm-dialog"
               data-desc="Confirmación construida sobre ch-modal. Declarativo: lo abres con open y manejas el resultado. Garantiza un solo desenlace por interacción (doble clic en confirmar emite una vez), reporta cada salida — Cancelar, Escape, fondo o confirmar — y con tone=&amp;quot;danger&amp;quot; mueve el foco inicial a Cancelar para que Enter no destruya nada. pending mantiene el diálogo abierto y no cuenta como cancelación."
             >
@@ -546,6 +553,27 @@
             ><code><span class="t">&lt;ch-checkbox</span> <span class="a">label</span>="Acepto los términos"<span class="t">&gt;</span><span class="t">&lt;/ch-checkbox</span><span class="t">&gt;</span>
 <span class="t">&lt;ch-checkbox</span> <span class="a">id</span>="demo-checkbox" <span class="a">label</span>="Recibir novedades" <span class="a">checked</span><span class="t">&gt;</span><span class="t">&lt;/ch-checkbox</span><span class="t">&gt;</span>
 <span class="t">&lt;ch-checkbox</span> <span class="a">label</span>="Deshabilitado" <span class="a">disabled</span><span class="t">&gt;</span><span class="t">&lt;/ch-checkbox</span><span class="t">&gt;</span></code></pre>
+          </div>
+
+          <div class="comp" id="ch-combobox" tabindex="-1">
+            <div class="comp-head">
+              <h3>ch-combobox</h3>
+              <span class="tag">@devschile/chucao/ch-combobox</span>
+            </div>
+            <p class="comp-desc">
+              Campo de texto que filtra una lista de opciones y confirma una elección. Un solo componente cubre selección simple y múltiple: <code>multiple</code> cambia el valor a
+              arreglo, muestra chips removibles y mantiene la lista abierta tras cada elección. Filtra localmente lo que recibe por <code>options</code> — nunca ordena ni pide
+              datos; emite <code>chFilter</code> con la consulta cruda para filtrar en remoto, y <code>chChange</code> al confirmar. Participa de formularios.
+            </p>
+            <div class="comp-demo">
+              <ch-combobox id="demo-combobox" label="Cliente" placeholder="Escribe para filtrar"></ch-combobox>
+              <ch-combobox id="demo-combobox-multi" label="Clientes" multiple placeholder="Agrega clientes"></ch-combobox>
+              <div id="demo-combobox-log" class="event-log"></div>
+            </div>
+            <pre
+              class="comp-code"
+            ><code><span class="t">&lt;ch-combobox</span> <span class="a">id</span>="demo-combobox" <span class="a">label</span>="Cliente" <span class="a">placeholder</span>="Escribe para filtrar"<span class="t">&gt;</span><span class="t">&lt;/ch-combobox</span><span class="t">&gt;</span>
+<span class="t">&lt;ch-combobox</span> <span class="a">id</span>="demo-combobox-multi" <span class="a">label</span>="Clientes" <span class="a">multiple</span> <span class="a">placeholder</span>="Agrega clientes"<span class="t">&gt;</span><span class="t">&lt;/ch-combobox</span><span class="t">&gt;</span></code></pre>
           </div>
 
           <div class="comp" id="ch-confirm-dialog" tabindex="-1">

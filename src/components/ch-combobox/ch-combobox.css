@@ -1,0 +1,153 @@
+:host {
+  display: block;
+  width: 100%;
+  font-family: var(--typography-body);
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+.label {
+  display: block;
+  margin-bottom: var(--spacing-sm);
+  font-size: var(--typography-size-sm);
+  font-weight: var(--typography-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  margin: 0 0 var(--spacing-sm);
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  max-width: 100%;
+  padding: var(--spacing-2xs) var(--spacing-sm);
+  border: var(--border-width) solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-hover);
+  font-size: var(--typography-size-sm);
+}
+
+.chip__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chip__remove {
+  all: unset;
+  cursor: pointer;
+  padding: 0 var(--spacing-2xs);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  line-height: 1;
+}
+
+.chip__remove:focus-visible {
+  outline: 2px solid var(--color-accent-default);
+  outline-offset: 1px;
+}
+
+/* The list is positioned against the field, not the viewport: a dropdown that
+ * is part of a form flow should move with it, unlike a tooltip. */
+.field {
+  position: relative;
+}
+
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--spacing-xl) var(--spacing-3xl);
+  border: var(--border-width) solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-default);
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: var(--typography-size-md);
+  transition: border-color var(--duration-normal) var(--easing-default);
+}
+
+.input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.input:focus {
+  border-color: var(--color-accent-default);
+  outline: 2px solid var(--color-accent-default);
+  outline-offset: 1px;
+}
+
+.input:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+.input--invalid {
+  border-color: var(--color-status-warning);
+}
+
+.listbox {
+  position: absolute;
+  z-index: var(--z-index-dropdown);
+  top: calc(100% + var(--spacing-2xs));
+  left: 0;
+  right: 0;
+  max-height: 16rem;
+  margin: 0;
+  padding: var(--spacing-2xs);
+  overflow-y: auto;
+  list-style: none;
+  border: var(--border-width) solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-default);
+  box-shadow: var(--shadow-elevate);
+}
+
+.listbox[hidden] {
+  display: none;
+}
+
+.listbox__option {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-sm);
+  font-size: var(--typography-size-sm);
+  cursor: pointer;
+}
+
+/* The active option is marked by a rule and weight, not only a tint. */
+.listbox__option--active {
+  background: var(--color-surface-hover);
+  font-weight: var(--typography-weight-semibold);
+  box-shadow: inset 2px 0 0 var(--color-accent-default);
+}
+
+.listbox__option--disabled {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+.listbox__empty {
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--typography-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.hint,
+.error {
+  margin: var(--spacing-sm) 0 0;
+  font-size: var(--typography-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.error {
+  color: var(--color-status-warning);
+}
