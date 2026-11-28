@@ -106,6 +106,10 @@
       "import": "./dist/components/ch-number-input.js",
       "types": "./dist/components/ch-number-input.d.ts"
     },
+    "./ch-menu": {
+      "import": "./dist/components/ch-menu.js",
+      "types": "./dist/components/ch-menu.d.ts"
+    },
     "./ch-modal": {
       "import": "./dist/components/ch-modal.js",
       "types": "./dist/components/ch-modal.d.ts"

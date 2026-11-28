@@ -84,4 +84,22 @@ describe('placeOverlay', () => {
 
     expect(wide.top - none.top).toBe(16);
   });
+
+  it('aligns the surface start edge to the anchor when align is start', () => {
+    const result = placeOverlay({ anchor: anchor(140, 180), surface, viewport, preferred: 'bottom', gap: 8, align: 'start' });
+
+    expect(result.left).toBe(180);
+  });
+
+  it('aligns the surface end edge to the anchor when align is end', () => {
+    const result = placeOverlay({ anchor: anchor(140, 180, 40, 20), surface, viewport, preferred: 'bottom', gap: 8, align: 'end' });
+
+    expect(result.left).toBe(180 + 40 - 120);
+  });
+
+  it('keeps center as the default alignment', () => {
+    const result = placeOverlay({ anchor: anchor(140, 180, 40, 20), surface, viewport, preferred: 'bottom', gap: 8 });
+
+    expect(result.left).toBe(180 + (40 - 120) / 2);
+  });
 });

@@ -116,6 +116,11 @@ customElements.whenDefined('ch-table').then(() => {
   bind('demo-table', [{ name: 'chSort', format: ev => `chSort: ${ev.detail.key} ${ev.detail.direction}` }]);
 });
 
+customElements.whenDefined('ch-menu').then(() => {
+  bind('demo-menu', [{ name: 'chOpen', format: () => `chOpen` }]);
+  bind('demo-menu', [{ name: 'chClose', format: () => `chClose` }]);
+});
+
 customElements.whenDefined('ch-modal').then(() => {
   const modalTrigger = document.getElementById('demo-modal-trigger');
   const modalEl = document.getElementById('demo-modal');

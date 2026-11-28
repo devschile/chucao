@@ -336,6 +336,24 @@ export const gallery = [
     ],
   },
   {
+    tag: 'ch-menu',
+    description:
+      'Menú de acciones con el patrón <em>menu-button</em> de APG: un disparador por el slot <code>trigger</code> y los ítems en el slot por defecto (usa <code>&lt;button&gt;</code> o <code>&lt;a href&gt;</code> directos para que las flechas los recorran). El disparador recibe <code>aria-haspopup</code>, <code>aria-expanded</code> y <code>aria-controls</code> solos, y los ítems sin <code>role</code> se marcan como <code>menuitem</code>. <code>placement</code> prefiere una esquina (<code>bottom-start</code>, <code>bottom-end</code>, <code>top-start</code>, <code>top-end</code>) y se voltea o corre si no cabe. Teclado completo: flechas, <code>Home</code>/<code>End</code>, <code>Escape</code> devuelve el foco, <code>Tab</code> cierra. Cierra al hacer clic en un ítem, fuera o con <code>Escape</code>; emite <code>chOpen</code> y <code>chClose</code>.',
+    demos: [
+      '<ch-menu id="demo-menu" placement="bottom-start">',
+      '  <button slot="trigger">Opciones</button>',
+      '  <button>Editar</button>',
+      '  <button>Eliminar</button>',
+      '  <button disabled>Archivar</button>',
+      '</ch-menu>',
+      '<div id="demo-menu-log" class="event-log"></div>',
+    ],
+    bindings: [
+      { id: 'demo-menu', event: 'chOpen', format: '() => `chOpen`' },
+      { id: 'demo-menu', event: 'chClose', format: '() => `chClose`' },
+    ],
+  },
+  {
     tag: 'ch-modal',
     description:
       'Diálogo modal sobre el <code>&lt;dialog&gt;</code> nativo, abierto con <code>showModal()</code>: el navegador se encarga del foco, de marcar el resto de la página como inerte, del cierre con <code>Escape</code> y del backdrop. Se cierra además al hacer clic fuera del diálogo. Admite <code>size</code> (<code>sm</code>/<code>md</code>/<code>lg</code>) para el ancho máximo, ajustable también con la custom property <code>--ch-modal-width</code>. Emite <code>chOpen</code> y <code>chClose</code>.',

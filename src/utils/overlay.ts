@@ -49,26 +49,30 @@ export function overflowOf(surface: ChOverlayRect, viewport: ChOverlayViewport) 
   };
 }
 
-function offsetFor(placement: ChOverlayPlacement, anchor: ChOverlayRect, surface: { width: number; height: number }, gap: number) {
+/** How the surface aligns to the anchor on the cross axis. */
+export type ChOverlayAlign = 'start' | 'end' | 'center';
+
+function offsetFor(placement: ChOverlayPlacement, anchor: ChOverlayRect, surface: { width: number; height: number }, gap: number, align: ChOverlayAlign) {
+  const cross = (anchorSize: number, surfaceSize: number) => (align === 'start' ? 0 : align === 'end' ? anchorSize - surfaceSize : (anchorSize - surfaceSize) / 2);
   switch (placement) {
     case 'top':
       return {
         top: anchor.top - surface.height - gap,
-        left: anchor.left + (anchor.width - surface.width) / 2,
+        left: anchor.left + cross(anchor.width, surface.width),
       };
     case 'bottom':
       return {
         top: anchor.top + anchor.height + gap,
-        left: anchor.left + (anchor.width - surface.width) / 2,
+        left: anchor.left + cross(anchor.width, surface.width),
       };
     case 'left':
       return {
-        top: anchor.top + (anchor.height - surface.height) / 2,
+        top: anchor.top + cross(anchor.height, surface.height),
         left: anchor.left - surface.width - gap,
       };
     case 'right':
       return {
-        top: anchor.top + (anchor.height - surface.height) / 2,
+        top: anchor.top + cross(anchor.height, surface.height),
         left: anchor.left + anchor.width + gap,
       };
   }
@@ -89,19 +93,22 @@ export function placeOverlay({
   viewport,
   preferred,
   gap,
+  align = 'center',
 }: {
   anchor: ChOverlayRect;
   surface: { width: number; height: number };
   viewport: ChOverlayViewport;
   preferred: ChOverlayPlacement;
   gap: number;
+  /** Cross-axis alignment; `center` keeps the historical behaviour. */
+  align?: ChOverlayAlign;
 }): ChOverlayPosition {
   const candidates: ChOverlayPlacement[] = [preferred, OPPOSITE[preferred]];
   let placement = preferred;
   let best = Number.POSITIVE_INFINITY;
 
   for (const candidate of candidates) {
-    const { top, left } = offsetFor(candidate, anchor, surface, gap);
+    const { top, left } = offsetFor(candidate, anchor, surface, gap, align);
     const rect = { top, left, width: surface.width, height: surface.height };
     const overflow = overflowOf(rect, viewport);
     const main = AXIS[candidate] === 'vertical' ? clamp(overflow.top) + clamp(overflow.bottom) : clamp(overflow.left) + clamp(overflow.right);
@@ -112,7 +119,7 @@ export function placeOverlay({
     }
   }
 
-  const { top, left } = offsetFor(placement, anchor, surface, gap);
+  const { top, left } = offsetFor(placement, anchor, surface, gap, align);
   const rect = { top, left, width: surface.width, height: surface.height };
   const overflow = overflowOf(rect, viewport);
 

@@ -1,0 +1,60 @@
+:host {
+  display: inline-block;
+}
+
+.anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+/* Fixed at the origin of the same containing block the panel uses. */
+.probe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: var(--z-index-dropdown);
+  display: flex;
+  flex-direction: column;
+  min-width: 10rem;
+  padding: var(--spacing-xs);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(var(--effect-blur));
+  backdrop-filter: blur(var(--effect-blur));
+  box-shadow: var(--shadow-card-hover);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.panel--open {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Once measured, the panel uses fixed coordinates so it escapes scrollable
+   ancestors and transformed containing blocks — same contract as the
+   tooltip bubble. */
+.panel--positioned {
+  position: fixed;
+  top: var(--ch-menu-offset-top);
+  left: var(--ch-menu-offset-left);
+  right: auto;
+  bottom: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    transition: none;
+  }
+}
