@@ -85,6 +85,17 @@ customElements.whenDefined('ch-drawer').then(() => {
   bind('demo-drawer', [{ name: 'chClose', format: () => `chClose` }]);
 });
 
+customElements.whenDefined('ch-file-upload').then(() => {
+  const upload = document.querySelector('ch-file-upload');
+  const uploadLog = document.getElementById('demo-upload-log');
+  upload?.addEventListener('chChange', ev => {
+    if (uploadLog) uploadLog.textContent = `chChange: ${ev.detail.map(f => f.name).join(', ')}`;
+  });
+  upload?.addEventListener('chReject', ev => {
+    if (uploadLog) uploadLog.textContent = `chReject: ${ev.detail.map(f => f.name).join(', ')}`;
+  });
+});
+
 customElements.whenDefined('ch-input').then(() => {
   bind('demo-input', [{ name: 'chInput', format: ev => `chInput: ${ev.detail}` }]);
   bind('demo-input', [{ name: 'chChange', format: ev => `chChange: ${ev.detail}` }]);

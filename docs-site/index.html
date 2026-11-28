@@ -168,6 +168,13 @@
             </li>
             <li
               class="side-item"
+              data-name="ch-file-upload"
+              data-desc='Selector de archivos con zona de drop: un &lt;input type="file"&gt; real oculto tras un botón accesible, más arrastre y soltado sobre el borde punteado. accept filtra tanto el picker nativo como los drops (los rechazados emiten chReject), multiple permite varios, y los archivos elegidos se listan bajo la zona. Emite chChange con el arreglo de File. No es form-associated: el consumidor recibe los archivos y los sube por su cuenta.'
+            >
+              <a class="side-link" href="#ch-file-upload">ch-file-upload</a>
+            </li>
+            <li
+              class="side-item"
               data-name="ch-icon"
               data-desc="Un glifo de Lucide (ISC) por name, con tres tamaños por token. Es decorativo por defecto: queda fuera del árbol de accesibilidad salvo que le des label, porque casi siempre el texto de al lado ya dice lo que significa. Toma el color de currentColor, así que hereda el del contenedor."
             >
@@ -769,6 +776,28 @@
 <span class="t">&lt;ch-emoji</span> <span class="a">name</span>="hypnotoad" <span class="a">size</span>="lg"<span class="t">&gt;</span><span class="t">&lt;/ch-emoji</span><span class="t">&gt;</span>
 <span class="t">&lt;ch-emoji</span> <span class="a">name</span>="lmao" <span class="a">size</span>="md"<span class="t">&gt;</span><span class="t">&lt;/ch-emoji</span><span class="t">&gt;</span>
 <span class="t">&lt;ch-emoji</span> <span class="a">name</span>="loading" <span class="a">size</span>="sm"<span class="t">&gt;</span><span class="t">&lt;/ch-emoji</span><span class="t">&gt;</span></code></pre>
+          </div>
+
+          <div class="comp" id="ch-file-upload" tabindex="-1">
+            <div class="comp-head">
+              <h3>ch-file-upload</h3>
+              <span class="tag">@devschile/chucao/ch-file-upload</span>
+            </div>
+            <p class="comp-desc">
+              Selector de archivos con zona de drop: un <code>&lt;input type="file"&gt;</code> real oculto tras un botón accesible, más arrastre y soltado sobre el borde punteado.
+              <code>accept</code> filtra tanto el picker nativo como los drops (los rechazados emiten <code>chReject</code>), <code>multiple</code> permite varios, y los archivos
+              elegidos se listan bajo la zona. Emite <code>chChange</code> con el arreglo de <code>File</code>. No es form-associated: el consumidor recibe los archivos y los sube
+              por su cuenta.
+            </p>
+            <div class="comp-demo">
+              <ch-file-upload accept="image/*,.pdf" multiple> Arrastra imágenes o PDF aquí, o elige archivos </ch-file-upload>
+              <div id="demo-upload-log" class="event-log"></div>
+            </div>
+            <pre
+              class="comp-code"
+            ><code><span class="t">&lt;ch-file-upload</span> <span class="a">accept</span>="image/*,.pdf" <span class="a">multiple</span><span class="t">&gt;</span>
+  Arrastra imágenes o PDF aquí, o elige archivos
+<span class="t">&lt;/ch-file-upload</span><span class="t">&gt;</span></code></pre>
           </div>
 
           <div class="comp" id="ch-icon" tabindex="-1">

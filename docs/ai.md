@@ -25,6 +25,7 @@ tags.
 | `ch-divider`           | Visual separator                             |
 | `ch-drawer`            | Sliding side panel                           |
 | `ch-emoji`             | Inline emoji from the devsChile CDN          |
+| `ch-file-upload`       | File picker with drag & drop zone            |
 | `ch-empty-state`       | Empty / no-results block                     |
 | `ch-grid`              | Responsive equal-cell grid                   |
 | `ch-icon`              | Single Lucide glyph                          |
