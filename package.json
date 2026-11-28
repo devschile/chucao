@@ -58,6 +58,10 @@
       "import": "./dist/components/ch-description-list.js",
       "types": "./dist/components/ch-description-list.d.ts"
     },
+    "./ch-confirm-dialog": {
+      "import": "./dist/components/ch-confirm-dialog.js",
+      "types": "./dist/components/ch-confirm-dialog.d.ts"
+    },
     "./ch-divider": {
       "import": "./dist/components/ch-divider.js",
       "types": "./dist/components/ch-divider.d.ts"
@@ -101,6 +105,14 @@
     "./ch-modal": {
       "import": "./dist/components/ch-modal.js",
       "types": "./dist/components/ch-modal.d.ts"
+    },
+    "./ch-otp-input": {
+      "import": "./dist/components/ch-otp-input.js",
+      "types": "./dist/components/ch-otp-input.d.ts"
+    },
+    "./ch-pagination": {
+      "import": "./dist/components/ch-pagination.js",
+      "types": "./dist/components/ch-pagination.d.ts"
     },
     "./ch-page-header": {
       "import": "./dist/components/ch-page-header.js",
