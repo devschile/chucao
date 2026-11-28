@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [2.9.0](https://github.com/devschile/chucao/compare/2.8.0...2.9.0) (2026-11-28)
+
+### Features
+
+* **ch-combobox:** single and multiple select ([#84](https://github.com/devschile/chucao/issues/84)) ([#131](https://github.com/devschile/chucao/issues/131)) ([29f4cc8](https://github.com/devschile/chucao/commit/29f4cc845531f55a4955bfae48a5253106e953da))
+
+### Bug Fixes
+
+* **ci:** cache-bust the released bundle fetch in check:released ([#130](https://github.com/devschile/chucao/issues/130)) ([f457d2e](https://github.com/devschile/chucao/commit/f457d2e9474388f0e0ac5304a997b98bbcf137ba))
+* **ci:** skip the docs deploy until the release carries the gallery ([#133](https://github.com/devschile/chucao/issues/133)) ([0391a6e](https://github.com/devschile/chucao/commit/0391a6edfaf2007cbddc2f5762c0ee4d35ee2cc4)), references [#132](https://github.com/devschile/chucao/issues/132)
+* **ci:** stop npm validation from blocking the release pipeline ([#128](https://github.com/devschile/chucao/issues/128)) ([0ae7d76](https://github.com/devschile/chucao/commit/0ae7d76911785bd8611c65047bcbfcc653f84116))
+
 ## [2.8.0](https://github.com/devschile/chucao/compare/2.7.1...2.8.0) (2026-11-28)
 
 ### Features
