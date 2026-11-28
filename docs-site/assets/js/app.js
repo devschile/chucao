@@ -52,6 +52,10 @@ customElements.whenDefined('ch-combobox').then(() => {
   bind('demo-combobox', [{ name: 'chChange', format: ev => `chChange: ${ev.detail}` }]);
 });
 
+customElements.whenDefined('ch-copy-button').then(() => {
+  bind('demo-copy', [{ name: 'chCopy', format: () => 'chCopy' }]);
+});
+
 customElements.whenDefined('ch-confirm-dialog').then(() => {
   const dialog = document.getElementById('demo-confirm');
   const trigger = document.getElementById('demo-confirm-open');

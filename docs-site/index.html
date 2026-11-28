@@ -130,6 +130,13 @@
             </li>
             <li
               class="side-item"
+              data-name="ch-copy-button"
+              data-desc="Botón que copia value al portapapeles sobre ch-button (hereda variant, size, disabled y label). El contenido del slot es la etiqueta; al copiar muestra copiedLabel y un check durante copiedDuration ms. Emite chCopy al escribir y chCopyError si el portapapeles no está disponible (contexto no seguro) o rechaza."
+            >
+              <a class="side-link" href="#ch-copy-button">ch-copy-button</a>
+            </li>
+            <li
+              class="side-item"
               data-name="ch-confirm-dialog"
               data-desc="Confirmación construida sobre ch-modal. Declarativo: lo abres con open y manejas el resultado. Garantiza un solo desenlace por interacción (doble clic en confirmar emite una vez), reporta cada salida — Cancelar, Escape, fondo o confirmar — y con tone=&amp;quot;danger&amp;quot; mueve el foco inicial a Cancelar para que Enter no destruya nada. pending mantiene el diálogo abierto y no cuenta como cancelación."
             >
@@ -588,6 +595,27 @@
               class="comp-code"
             ><code><span class="t">&lt;ch-combobox</span> <span class="a">id</span>="demo-combobox" <span class="a">label</span>="Cliente" <span class="a">placeholder</span>="Escribe para filtrar"<span class="t">&gt;</span><span class="t">&lt;/ch-combobox</span><span class="t">&gt;</span>
 <span class="t">&lt;ch-combobox</span> <span class="a">id</span>="demo-combobox-multi" <span class="a">label</span>="Clientes" <span class="a">multiple</span> <span class="a">placeholder</span>="Agrega clientes"<span class="t">&gt;</span><span class="t">&lt;/ch-combobox</span><span class="t">&gt;</span></code></pre>
+          </div>
+
+          <div class="comp" id="ch-copy-button" tabindex="-1">
+            <div class="comp-head">
+              <h3>ch-copy-button</h3>
+              <span class="tag">@devschile/chucao/ch-copy-button</span>
+            </div>
+            <p class="comp-desc">
+              Botón que copia <code>value</code> al portapapeles sobre <code>ch-button</code> (hereda <code>variant</code>, <code>size</code>, <code>disabled</code> y
+              <code>label</code>). El contenido del slot es la etiqueta; al copiar muestra <code>copiedLabel</code> y un check durante <code>copiedDuration</code> ms. Emite
+              <code>chCopy</code> al escribir y <code>chCopyError</code> si el portapapeles no está disponible (contexto no seguro) o rechaza.
+            </p>
+            <div class="comp-demo">
+              <ch-copy-button id="demo-copy" value="ch-9f2k-demo" variant="secondary" copied-label="¡Copiado!">Copiar ID</ch-copy-button>
+              <ch-copy-button value="https://devschile.cl/chucao" label="Copiar enlace">Copiar enlace</ch-copy-button>
+              <div id="demo-copy-log" class="event-log"></div>
+            </div>
+            <pre
+              class="comp-code"
+            ><code><span class="t">&lt;ch-copy-button</span> <span class="a">id</span>="demo-copy" <span class="a">value</span>="ch-9f2k-demo" <span class="a">variant</span>="secondary" <span class="a">copied-label</span>="¡Copiado!"<span class="t">&gt;</span>Copiar ID<span class="t">&lt;/ch-copy-button</span><span class="t">&gt;</span>
+<span class="t">&lt;ch-copy-button</span> <span class="a">value</span>="https://devschile.cl/chucao" <span class="a">label</span>="Copiar enlace"<span class="t">&gt;</span>Copiar enlace<span class="t">&lt;/ch-copy-button</span><span class="t">&gt;</span></code></pre>
           </div>
 
           <div class="comp" id="ch-confirm-dialog" tabindex="-1">

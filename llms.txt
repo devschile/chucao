@@ -19,6 +19,7 @@
 - [ch-cluster](https://devschile.github.io/chucao/components/ch-cluster/): Horizontal flow that wraps when it runs out of room, with a token-driven
 - [ch-combobox](https://devschile.github.io/chucao/components/ch-combobox/): A text field that filters a list of options and commits a choice.
 - [ch-confirm-dialog](https://devschile.github.io/chucao/components/ch-confirm-dialog/): A confirmation dialog over `ch-modal`.
+- [ch-copy-button](https://devschile.github.io/chucao/components/ch-copy-button/): A button that copies `value` to the clipboard and confirms it visually.
 - [ch-description-list](https://devschile.github.io/chucao/components/ch-description-list/): Label/value pairs for detail views, on a native `<dl>`.
 - [ch-divider](https://devschile.github.io/chucao/components/ch-divider/): ch-divider component
 - [ch-drawer](https://devschile.github.io/chucao/components/ch-drawer/): Sliding side panel for navigation, editing forms and quick detail views.
