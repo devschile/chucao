@@ -1,6 +1,6 @@
 {
   "name": "@devschile/chucao",
-  "version": "2.7.1",
+  "version": "2.8.0",
   "description": "Chucao — devsChile design system, packaged as StencilJS web components",
   "keywords": [
     "stenciljs",

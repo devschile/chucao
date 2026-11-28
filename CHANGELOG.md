@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [2.8.0](https://github.com/devschile/chucao/compare/2.7.1...2.8.0) (2026-11-28)
+
+### Features
+
+* **ch-otp-input,ch-pagination,ch-confirm-dialog:** OTP, pager and confirmation — Stage 3 U-J, U-M, U-G ([#126](https://github.com/devschile/chucao/issues/126)) ([0470237](https://github.com/devschile/chucao/commit/0470237af17992f5adcd4f7a02d93a1a7cd94226)), references [#85](https://github.com/devschile/chucao/issues/85) [#78](https://github.com/devschile/chucao/issues/78) [#87](https://github.com/devschile/chucao/issues/87)
+
 ## [2.7.1](https://github.com/devschile/chucao/compare/2.7.0...2.7.1) (2026-11-28)
 
 ### Bug Fixes
