@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [2.10.0](https://github.com/devschile/chucao/compare/2.9.0...2.10.0) (2026-11-28)
+
+### Features
+
+* **ch-copy-button:** copy value to clipboard with feedback ([#137](https://github.com/devschile/chucao/issues/137)) ([#140](https://github.com/devschile/chucao/issues/140)) ([1397728](https://github.com/devschile/chucao/commit/139772825778c9936c75f264eb80fa24eded0f34))
+* **ch-file-upload:** file picker with drag & drop zone ([#141](https://github.com/devschile/chucao/issues/141)) ([79a8e31](https://github.com/devschile/chucao/commit/79a8e31880dcea28924b33bab30d5dd3aa58eb10)), references [#138](https://github.com/devschile/chucao/issues/138)
+* **ch-menu:** action menu behind a trigger slot ([#142](https://github.com/devschile/chucao/issues/142)) ([1a51730](https://github.com/devschile/chucao/commit/1a5173050d5d6c8b68ad076fd353587aded53245)), closes [#139](https://github.com/devschile/chucao/issues/139)
+* **ch-toast:** transient notifications in a fixed region ([#88](https://github.com/devschile/chucao/issues/88)) ([#135](https://github.com/devschile/chucao/issues/135)) ([2163da5](https://github.com/devschile/chucao/commit/2163da588fe05def2073fbe8ad47a6267529040c))
+
+### Bug Fixes
+
+* **ch-tooltip:** open on tap for touch pointers ([#51](https://github.com/devschile/chucao/issues/51)) ([#136](https://github.com/devschile/chucao/issues/136)) ([2c251ba](https://github.com/devschile/chucao/commit/2c251ba19ed09b49474102557f017b7859f4a0dc))
+
 ## [2.9.0](https://github.com/devschile/chucao/compare/2.8.0...2.9.0) (2026-11-28)
 
 ### Features
