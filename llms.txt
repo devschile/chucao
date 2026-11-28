@@ -19,11 +19,13 @@
 - [ch-cluster](https://devschile.github.io/chucao/components/ch-cluster/): Horizontal flow that wraps when it runs out of room, with a token-driven
 - [ch-combobox](https://devschile.github.io/chucao/components/ch-combobox/): A text field that filters a list of options and commits a choice.
 - [ch-confirm-dialog](https://devschile.github.io/chucao/components/ch-confirm-dialog/): A confirmation dialog over `ch-modal`.
+- [ch-copy-button](https://devschile.github.io/chucao/components/ch-copy-button/): A button that copies `value` to the clipboard and confirms it visually.
 - [ch-description-list](https://devschile.github.io/chucao/components/ch-description-list/): Label/value pairs for detail views, on a native `<dl>`.
 - [ch-divider](https://devschile.github.io/chucao/components/ch-divider/): ch-divider component
 - [ch-drawer](https://devschile.github.io/chucao/components/ch-drawer/): Sliding side panel for navigation, editing forms and quick detail views.
 - [ch-emoji](https://devschile.github.io/chucao/components/ch-emoji/): Inline emoji from the devsChile CDN.
 - [ch-empty-state](https://devschile.github.io/chucao/components/ch-empty-state/): The standard "there is nothing here" block: an optional visual, a title, a
+- [ch-file-upload](https://devschile.github.io/chucao/components/ch-file-upload/): File selection with a styled drop zone.
 - [ch-grid](https://devschile.github.io/chucao/components/ch-grid/): Responsive grid of equal cells.
 - [ch-icon](https://devschile.github.io/chucao/components/ch-icon/): A single Lucide glyph.
 - [ch-icon-button](https://devschile.github.io/chucao/components/ch-icon-button/): A button whose only content is an icon.
@@ -49,7 +51,7 @@
 - [ch-timeline](https://devschile.github.io/chucao/components/ch-timeline/): Chronological history: a native ordered list with a marker dot per item
 - [ch-toast](https://devschile.github.io/chucao/components/ch-toast/): A transient notification, meant to live inside a `ch-toast-region`.
 - [ch-toast-region](https://devschile.github.io/chucao/components/ch-toast-region/): The fixed mount point for `ch-toast` notifications.
-- [ch-tooltip](https://devschile.github.io/chucao/components/ch-tooltip/): Short help text shown on hover and on focus.
+- [ch-tooltip](https://devschile.github.io/chucao/components/ch-tooltip/): Short help text shown on hover, on focus, and on tap for touch pointers —
 
 ## Design Tokens
 

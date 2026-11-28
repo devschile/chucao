@@ -34,6 +34,10 @@
 
 ## Dependencies
 
+### Used by
+
+ - [ch-copy-button](../ch-copy-button)
+
 ### Depends on
 
 - [ch-spinner](../ch-spinner)
@@ -42,6 +46,7 @@
 ```mermaid
 graph TD;
   ch-button --> ch-spinner
+  ch-copy-button --> ch-button
   style ch-button fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

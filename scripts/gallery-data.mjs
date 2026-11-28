@@ -163,6 +163,17 @@ export const gallery = [
   }`,
   },
   {
+    tag: 'ch-copy-button',
+    description:
+      'Botón que copia <code>value</code> al portapapeles sobre <code>ch-button</code> (hereda <code>variant</code>, <code>size</code>, <code>disabled</code> y <code>label</code>). El contenido del slot es la etiqueta; al copiar muestra <code>copiedLabel</code> y un check durante <code>copiedDuration</code> ms. Emite <code>chCopy</code> al escribir y <code>chCopyError</code> si el portapapeles no está disponible (contexto no seguro) o rechaza.',
+    demos: [
+      '<ch-copy-button id="demo-copy" value="ch-9f2k-demo" variant="secondary" copied-label="¡Copiado!">Copiar ID</ch-copy-button>',
+      '<ch-copy-button value="https://devschile.cl/chucao" label="Copiar enlace">Copiar enlace</ch-copy-button>',
+      '<div id="demo-copy-log" class="event-log"></div>',
+    ],
+    bindings: [{ id: 'demo-copy', event: 'chCopy', format: "() => 'chCopy'" }],
+  },
+  {
     tag: 'ch-confirm-dialog',
     description:
       'Confirmación construida sobre <code>ch-modal</code>. Declarativo: lo abres con <code>open</code> y manejas el resultado. Garantiza un solo desenlace por interacción (doble clic en confirmar emite una vez), reporta cada salida — Cancelar, Escape, fondo o confirmar — y con <code>tone=&quot;danger&quot;</code> mueve el foco inicial a Cancelar para que Enter no destruya nada. <code>pending</code> mantiene el diálogo abierto y no cuenta como cancelación.',
@@ -246,6 +257,25 @@ export const gallery = [
       '<ch-emoji name="lmao" size="md"></ch-emoji>',
       '<ch-emoji name="loading" size="sm"></ch-emoji>',
     ],
+  },
+  {
+    tag: 'ch-file-upload',
+    description:
+      'Selector de archivos con zona de drop: un <code>&lt;input type="file"&gt;</code> real oculto tras un botón accesible, más arrastre y soltado sobre el borde punteado. <code>accept</code> filtra tanto el picker nativo como los drops (los rechazados emiten <code>chReject</code>), <code>multiple</code> permite varios, y los archivos elegidos se listan bajo la zona. Emite <code>chChange</code> con el arreglo de <code>File</code>. No es form-associated: el consumidor recibe los archivos y los sube por su cuenta.',
+    demos: [
+      '<ch-file-upload accept="image/*,.pdf" multiple>',
+      '  Arrastra imágenes o PDF aquí, o elige archivos',
+      '</ch-file-upload>',
+      '<div id="demo-upload-log" class="event-log"></div>',
+    ],
+    init: `const upload = document.querySelector('ch-file-upload');
+  const uploadLog = document.getElementById('demo-upload-log');
+  upload?.addEventListener('chChange', ev => {
+    if (uploadLog) uploadLog.textContent = \`chChange: \${ev.detail.map(f => f.name).join(', ')}\`;
+  });
+  upload?.addEventListener('chReject', ev => {
+    if (uploadLog) uploadLog.textContent = \`chReject: \${ev.detail.map(f => f.name).join(', ')}\`;
+  });`,
   },
   {
     tag: 'ch-icon',
@@ -558,7 +588,7 @@ export const gallery = [
   {
     tag: 'ch-tooltip',
     description:
-      'Texto de ayuda que aparece al pasar el mouse y al enfocar con el teclado, con cuatro posiciones. El disparador y el texto van por slot (<code>trigger</code> y <code>content</code>) para que queden en el mismo árbol: así el <code>aria-describedby</code> resuelve y el texto llega a los lectores de pantalla. El disparador debe ser un elemento nativo enfocable.',
+      'Texto de ayuda que aparece al pasar el mouse, al enfocar con el teclado y, en pantallas táctiles, al tocar el disparador (el toque fuera lo cierra), con cuatro posiciones. El disparador y el texto van por slot (<code>trigger</code> y <code>content</code>) para que queden en el mismo árbol: así el <code>aria-describedby</code> resuelve y el texto llega a los lectores de pantalla. El disparador debe ser un elemento nativo enfocable.',
     demos: [
       '<ch-tooltip><button class="demo-tooltip-trigger" type="button" slot="trigger">Arriba</button><span slot="content">Se publica al CDN</span></ch-tooltip>',
       '<ch-tooltip placement="bottom"><button class="demo-tooltip-trigger" type="button" slot="trigger">Abajo</button><span slot="content">Se publica al CDN</span></ch-tooltip>',

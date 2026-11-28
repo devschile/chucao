@@ -52,6 +52,10 @@ customElements.whenDefined('ch-combobox').then(() => {
   bind('demo-combobox', [{ name: 'chChange', format: ev => `chChange: ${ev.detail}` }]);
 });
 
+customElements.whenDefined('ch-copy-button').then(() => {
+  bind('demo-copy', [{ name: 'chCopy', format: () => 'chCopy' }]);
+});
+
 customElements.whenDefined('ch-confirm-dialog').then(() => {
   const dialog = document.getElementById('demo-confirm');
   const trigger = document.getElementById('demo-confirm-open');
@@ -79,6 +83,17 @@ customElements.whenDefined('ch-drawer').then(() => {
     });
   }
   bind('demo-drawer', [{ name: 'chClose', format: () => `chClose` }]);
+});
+
+customElements.whenDefined('ch-file-upload').then(() => {
+  const upload = document.querySelector('ch-file-upload');
+  const uploadLog = document.getElementById('demo-upload-log');
+  upload?.addEventListener('chChange', ev => {
+    if (uploadLog) uploadLog.textContent = `chChange: ${ev.detail.map(f => f.name).join(', ')}`;
+  });
+  upload?.addEventListener('chReject', ev => {
+    if (uploadLog) uploadLog.textContent = `chReject: ${ev.detail.map(f => f.name).join(', ')}`;
+  });
 });
 
 customElements.whenDefined('ch-input').then(() => {

@@ -7,7 +7,9 @@
 
 ## Overview
 
-Short help text shown on hover and on focus.
+Short help text shown on hover, on focus, and on tap for touch pointers —
+a tap opens the bubble without preventing the click that activates the
+trigger, and the next tap outside dismisses it.
 
 Both the trigger and the text come from the consumer's light DOM through
 named slots. That is what makes the accessible association work: an
