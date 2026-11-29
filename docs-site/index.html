@@ -12,6 +12,16 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Inconsolata:wght@500;600;700&display=swap" rel="stylesheet" />
 
+    <script>
+      // Applies the persisted theme before first paint; 'dark' is the default
+      // (no data-theme attribute), so only 'light' needs restoring here.
+      try {
+        if (localStorage.getItem('chucao-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+        }
+      } catch {}
+    </script>
+
     <link rel="stylesheet" href="assets/css/styles.css" />
 
     <link rel="stylesheet" href="https://static.devschile.cl/chucao/latest/chucao.css" />
@@ -1623,6 +1633,7 @@
     </footer>
 
     <script src="assets/js/app.js"></script>
+    <script src="assets/js/theme.js" defer></script>
     <script src="assets/js/nav.js" defer></script>
   </body>
 </html>

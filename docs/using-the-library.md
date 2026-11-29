@@ -130,6 +130,27 @@ durations, `z-index`, and more. The short `DESIGN.md`-style aliases (`--bg`,
 [`src/tokens/README.md`](https://github.com/devschile/chucao/blob/main/src/tokens/README.md)
 for the naming conventions.
 
+### Themes
+
+The dark theme is the default: its tokens are declared on `:root`, so nothing
+extra is needed to use it. A light theme ships in the same `chucao.css`,
+scoped to a `data-theme` attribute. Set it on `<html>` (or any ancestor) to
+switch:
+
+```html
+<html data-theme="light">
+  <ch-button>Click me</ch-button>
+</html>
+```
+
+The attribute is pure CSS — it can be rendered on the server with no client
+JavaScript, so it never causes hydration mismatches, and the custom properties
+inherit into every `shadow: true` component automatically. Omitting the
+attribute (or setting `data-theme="dark"`) keeps the default dark theme.
+
+The palettes live in `chucao-tokens.json` (dark, the default) and
+`chucao-tokens.light.json` (light); both are regenerated with `pnpm run tokens`.
+
 The interactive component gallery (live demos + usage snippets) is the
 [docs site](https://devschile.github.io/chucao/) — its component section is
 generated from `scripts/gallery-data.mjs` via `pnpm run generate:gallery`.

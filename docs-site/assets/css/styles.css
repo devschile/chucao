@@ -14,6 +14,18 @@
 :root {
   --positive: var(--color-status-positive);
   --warning: var(--color-status-warning);
+  /* Translucent washes for demo areas, code blocks and inputs. Black alpha
+     reads as a recess on the dark theme but would turn mid-grey over the light
+     background, so the light theme redefines them below. */
+  --docs-wash: rgba(0, 0, 0, 0.18);
+  --docs-inset: rgba(0, 0, 0, 0.3);
+  --docs-code-bg: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme='light'] {
+  --docs-wash: rgba(28, 20, 51, 0.05);
+  --docs-inset: rgba(28, 20, 51, 0.07);
+  --docs-code-bg: rgba(28, 20, 51, 0.06);
 }
 
 * {
@@ -52,7 +64,7 @@ a {
 
 code {
   font-family: var(--font-heading);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--docs-code-bg);
   padding: 0.1em 0.4em;
   border-radius: 4px;
   color: var(--accent);
@@ -93,6 +105,7 @@ header.hero p {
 
 .top-nav {
   display: flex;
+  align-items: center;
   gap: var(--spacing-5xl);
   justify-content: center;
   margin-top: var(--spacing-5xl);
@@ -107,6 +120,31 @@ header.hero p {
 
 .top-nav a:hover {
   color: var(--accent);
+}
+
+/* Created by theme.js; styled like the other pill controls. */
+.theme-toggle {
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-size: var(--typography-size-sm);
+  padding: var(--spacing-md) var(--spacing-2xl);
+  transition:
+    border-color var(--duration-normal) var(--easing-default),
+    color var(--duration-normal) var(--easing-default);
+}
+
+.theme-toggle:hover {
+  border-color: var(--border-hover);
+  color: var(--accent);
+}
+
+.theme-toggle:focus-visible {
+  outline: var(--focus-outline-width) solid var(--accent);
+  outline-offset: var(--focus-outline-offset);
 }
 
 /* ── Hero install row ────────────────────────────────────────── */
@@ -134,7 +172,7 @@ header.hero p {
   padding: var(--spacing-sm) var(--spacing-2xl);
   border: var(--border-width) solid var(--border);
   border-radius: var(--radius);
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--docs-inset);
   color: var(--accent);
 }
 
@@ -153,7 +191,7 @@ header.hero p {
   padding: 0;
   border: var(--border-width) solid var(--border);
   border-radius: var(--radius-sm);
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--docs-inset);
   color: var(--text-muted);
   cursor: pointer;
   transition:
@@ -265,7 +303,7 @@ section > p.lead {
   padding: var(--spacing-3xl);
   border: var(--border-width) dashed var(--border);
   border-radius: var(--radius);
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--docs-wash);
   margin-bottom: 1.1rem;
 }
 
@@ -283,7 +321,7 @@ section > p.lead {
   font-family: var(--font-heading);
   font-size: 0.82rem;
   line-height: 1.55;
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--docs-inset);
   border: var(--border-width) solid var(--border);
   border-radius: var(--radius);
   padding: 1rem 1.1rem;
@@ -303,7 +341,7 @@ section > p.lead {
   font-family: var(--font-heading);
   font-size: 0.78rem;
   color: var(--text-muted);
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--docs-inset);
   border: var(--border-width) solid var(--border);
   border-radius: var(--radius);
   padding: var(--spacing-lg) 0.9rem;
@@ -325,7 +363,7 @@ section > p.lead {
   padding: var(--spacing-3xl);
   border: var(--border-width) dashed var(--border);
   border-radius: var(--radius);
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--docs-wash);
   margin-bottom: 1.1rem;
 }
 
@@ -341,7 +379,7 @@ section > p.lead {
   font-family: var(--font-heading);
   font-size: 0.8rem;
   line-height: 1.55;
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--docs-inset);
   border: var(--border-width) solid var(--border);
   border-radius: var(--radius);
   padding: 1rem 1.1rem;
@@ -814,7 +852,7 @@ main:focus-visible {
     position: fixed;
     inset: 0;
     z-index: 40;
-    background: rgba(0, 0, 0, 0.6);
+    background: var(--color-scrim-default);
   }
 
   @media (prefers-reduced-motion: no-preference) {
