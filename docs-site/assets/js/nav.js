@@ -78,6 +78,28 @@
       }
     }
 
+    // `.side-group` labels are not `.side-item`s, so they never match the
+    // haystack; hide the ones left without visible items instead of showing
+    // empty headings. Runs before the empty-query return so clearing the
+    // search restores every group.
+    let group = null;
+    let groupHasMatch = false;
+    const closeGroup = () => {
+      if (group) {
+        group.hidden = !groupHasMatch;
+      }
+    };
+    for (const child of list.children) {
+      if (child.classList.contains('side-group')) {
+        closeGroup();
+        group = child;
+        groupHasMatch = false;
+      } else if (child.classList.contains('side-item') && !child.hidden) {
+        groupHasMatch = true;
+      }
+    }
+    closeGroup();
+
     if (needle === '') {
       empty.hidden = true;
       status.textContent = '';

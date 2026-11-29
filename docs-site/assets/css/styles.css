@@ -209,6 +209,17 @@ section > p.lead {
 
 /* ── Componentes ─────────────────────────────────────────────── */
 
+.comp-group {
+  font-size: 1.3rem;
+  margin: var(--spacing-5xl) 0 var(--spacing-xl);
+}
+
+/* The first heading follows the lead paragraph, which already carries the
+   section's top spacing. */
+.comp-group:first-of-type {
+  margin-top: 0;
+}
+
 .comp {
   border: var(--border-width) solid var(--border);
   border-radius: var(--radius);
@@ -614,6 +625,20 @@ footer a {
   list-style: none;
   margin: 0 0 var(--spacing-6xl);
   padding: 0;
+}
+
+.side-group {
+  margin: var(--spacing-lg) 0 var(--spacing-xs);
+  padding: 0 var(--spacing-md) 0 calc(var(--spacing-md) + var(--border-accent-bar));
+  color: var(--text-muted);
+  font-family: var(--font-heading);
+  font-size: var(--typography-size-sm);
+  letter-spacing: var(--typography-tracking-badge);
+  text-transform: uppercase;
+}
+
+.side-group:first-child {
+  margin-top: 0;
 }
 
 .side-link {
