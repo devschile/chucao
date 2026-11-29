@@ -14,6 +14,7 @@
  */
 
 @import '../tokens/tokens.css';
+@import './themes/light.css';
 
 /* Self-hosted fonts ---------------------------------------------------
    Fonts are immutable and shared across versions: they live once at the CDN's
