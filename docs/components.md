@@ -106,7 +106,10 @@ pnpm build && pnpm run generate:gallery
 
 When adding a
 component, add a matching entry to `scripts/gallery-data.mjs`; the generator
-fails if a component folder lacks a gallery entry (or vice versa).
+fails if a component folder lacks a gallery entry (or vice versa). Each entry
+carries a `category` id from the `categories` list in the same file; the
+generator groups both the gallery blocks and the sidebar index under that
+category's label, preserving declaration order within each group.
 
 **Adding or changing a component means releasing it.** The gallery ships to the
 live site on the next `main` push (`.github/workflows/docs.yml`), but the site

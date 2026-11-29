@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 import { format, resolveConfig } from 'prettier';
-import { gallery } from './gallery-data.mjs';
+import { gallery, categories } from './gallery-data.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const componentsDir = join(root, 'src', 'components');
@@ -70,6 +70,16 @@ function codeSnippet(demos) {
     .join('\n');
 }
 
+function categoryLabel(id) {
+  return categories.find(category => category.id === id)?.label ?? id;
+}
+
+// Entries are emitted grouped by `categories` order, preserving declaration
+// order within each category, so the array itself does not need reordering.
+function groupedEntries() {
+  return categories.flatMap(category => gallery.filter(entry => entry.category === category.id).map(entry => ({ ...entry, categoryLabel: category.label })));
+}
+
 function compBlock(entry) {
   const { tag } = entry;
   return [
@@ -88,7 +98,16 @@ function compBlock(entry) {
 }
 
 function generateGalleryHtml() {
-  return gallery.map(compBlock).join('\n\n');
+  const parts = [];
+  let currentCategory = null;
+  for (const entry of groupedEntries()) {
+    if (entry.category !== currentCategory) {
+      currentCategory = entry.category;
+      parts.push(`        <h3 class="comp-group" id="grupo-${entry.category}">${entry.categoryLabel}</h3>`);
+    }
+    parts.push(compBlock(entry));
+  }
+  return parts.join('\n\n');
 }
 
 function sidebarItem(entry) {
@@ -100,7 +119,16 @@ function sidebarItem(entry) {
 }
 
 function generateSidebarHtml() {
-  return gallery.map(sidebarItem).join('\n');
+  const parts = [];
+  let currentCategory = null;
+  for (const entry of groupedEntries()) {
+    if (entry.category !== currentCategory) {
+      currentCategory = entry.category;
+      parts.push(`          <li class="side-group">${entry.categoryLabel}</li>`);
+    }
+    parts.push(sidebarItem(entry));
+  }
+  return parts.join('\n');
 }
 
 function generateAppJs() {
@@ -167,8 +195,10 @@ function validateCoverage(tagsOnDisk) {
   const missing = tagsOnDisk.filter(tag => !galleryTags.includes(tag));
   const unknown = galleryTags.filter(tag => !tagsOnDisk.includes(tag));
   const malformed = galleryTags.filter(tag => !validTagRe.test(tag));
-  const coverage = { missing, unknown, malformed };
-  const incomplete = missing.length || unknown.length || malformed.length;
+  const validCategories = new Set(categories.map(category => category.id));
+  const uncategorized = gallery.filter(entry => !validCategories.has(entry.category)).map(entry => entry.tag);
+  const coverage = { missing, unknown, malformed, uncategorized };
+  const incomplete = missing.length || unknown.length || malformed.length || uncategorized.length;
   if (incomplete) {
     if (missing.length) {
       console.error(`[gallery] Components without gallery data: ${missing.join(', ')}`);
@@ -178,6 +208,9 @@ function validateCoverage(tagsOnDisk) {
     }
     if (malformed.length) {
       console.error(`[gallery] Tags unusable as a URL fragment: ${malformed.join(', ')}`);
+    }
+    if (uncategorized.length) {
+      console.error(`[gallery] Entries with a missing or unknown category: ${uncategorized.join(', ')}`);
     }
   }
   return coverage;
@@ -189,7 +222,7 @@ async function main() {
     .map(entry => entry.name);
 
   const coverage = validateCoverage(tagsOnDisk);
-  if (coverage.missing.length || coverage.unknown.length || coverage.malformed.length) {
+  if (coverage.missing.length || coverage.unknown.length || coverage.malformed.length || coverage.uncategorized.length) {
     const exitCode = 1;
     process.exit(exitCode);
   }

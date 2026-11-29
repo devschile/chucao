@@ -13,11 +13,25 @@
  *     `format` is the arrow-function body applied to the event.
  *   - `init`: optional JS snippet run inside the `whenDefined` callback (e.g.
  *     to seed a `ch-select` `options` prop).
+ *   - `category`: id of the group the component renders under. Entries are
+ *     grouped by `categories` order in the generated gallery and sidebar;
+ *     declaration order within a category is preserved.
  */
+
+export const categories = [
+  { id: 'acciones', label: 'Acciones' },
+  { id: 'formularios', label: 'Formularios' },
+  { id: 'navegacion', label: 'Navegación' },
+  { id: 'feedback', label: 'Feedback' },
+  { id: 'contenido', label: 'Contenido y datos' },
+  { id: 'layout', label: 'Layout' },
+  { id: 'capas', label: 'Capas' },
+];
 
 export const gallery = [
   {
     tag: 'ch-accordion',
+    category: 'navegacion',
     description:
       'Acordeón de apertura única; cada ítem es un botón accesible con panel <code>role="region"</code> (contenido por slot <code>panel-&lt;value&gt;</code>). Emite <code>chChange</code>.',
     demos: ['<ch-accordion id="demo-accordion"></ch-accordion>', '<div id="demo-accordion-log" class="event-log"></div>'],
@@ -36,6 +50,7 @@ export const gallery = [
   },
   {
     tag: 'ch-alert',
+    category: 'feedback',
     description:
       'Mensaje de estado en bloque, con tres variantes. <code>warning</code> se anuncia con <code>role="alert"</code>; <code>default</code> y <code>positive</code> usan <code>role="status"</code>. Cada variante lleva además un ícono y un borde izquierdo más grueso, así que el estado no se distingue solo por color; <code>statusCue=&quot;false&quot;</code> los quita. Definir <code>dismiss-label</code> agrega un botón de cierre que emite <code>chDismiss</code>.',
     demos: [
@@ -49,12 +64,14 @@ export const gallery = [
   },
   {
     tag: 'ch-skeleton',
+    category: 'feedback',
     description:
       'Marcador de carga decorativo que reserva el espacio del contenido real: <code>shape</code> (<code>line</code>/<code>circle</code>/<code>rect</code>), <code>width</code>, <code>height</code>, <code>count</code> y <code>animated</code> (se apaga con <code>prefers-reduced-motion</code>). Queda fuera del árbol de accesibilidad; marca tú la región con <code>aria-busy</code>.',
     demos: ['<ch-skeleton count="3"></ch-skeleton>', '<ch-skeleton shape="circle" width="2.5rem"></ch-skeleton>', '<ch-skeleton shape="rect" height="4rem"></ch-skeleton>'],
   },
   {
     tag: 'ch-stack',
+    category: 'layout',
     description:
       'Flujo vertical con separación tomada de la escala de espaciado (<code>gap</code>, <code>align</code>, <code>justify</code>). Es un host real con flex, así que tus clases sobre <code>&lt;ch-stack&gt;</code> siguen funcionando.',
     demos: [
@@ -67,6 +84,7 @@ export const gallery = [
   },
   {
     tag: 'ch-cluster',
+    category: 'layout',
     description:
       'Flujo horizontal que envuelve cuando falta espacio (<code>gap</code> en ambos ejes, <code>align</code>, <code>justify</code>, <code>wrap</code>). La fila de botones o de etiquetas sin CSS propio.',
     demos: [
@@ -79,6 +97,7 @@ export const gallery = [
   },
   {
     tag: 'ch-empty-state',
+    category: 'feedback',
     description:
       'Estado vacío estándar: icono opcional (<code>slot="icon"</code>), <code>title</code> obligatorio como encabezado, <code>description</code> y una acción por el slot por defecto. <code>size</code> <code>md</code> para una vista completa, <code>sm</code> para una región o celda de tabla.',
     demos: [
@@ -90,18 +109,21 @@ export const gallery = [
   },
   {
     tag: 'ch-grid',
+    category: 'layout',
     description:
       'Grilla de celdas iguales: <code>columns</code> acepta 1–12 o <code>auto-fit</code> (tantas columnas como permita <code>min-item-width</code>), sin breakpoints propios.',
     demos: ['<ch-grid columns="3" gap="md">', '  <ch-card>Uno</ch-card>', '  <ch-card>Dos</ch-card>', '  <ch-card>Tres</ch-card>', '  <ch-card>Cuatro</ch-card>', '</ch-grid>'],
   },
   {
     tag: 'ch-badge',
+    category: 'contenido',
     description:
       'Etiqueta de estado compacta con tres variantes. El estado no depende solo del color: cada variante cambia además la forma del punto (relleno, anillo, cuadrado) y agrega su borde, así que se sigue distinguiendo impresa en escala de grises o con daltonismo. <code>statusCue="false"</code> quita el punto cuando el texto ya dice lo mismo.',
     demos: ['<ch-badge>comunidad</ch-badge>', '<ch-badge variant="positive">Disponible</ch-badge>', '<ch-badge variant="warning">placeholder</ch-badge>'],
   },
   {
     tag: 'ch-button',
+    category: 'acciones',
     description:
       'Botón accesible con variantes <code>primary</code>/<code>secondary</code>/<code>ghost</code>/<code>danger</code>, tamaños <code>sm</code>/<code>md</code>/<code>lg</code>, estado <code>loading</code> con <code>ch-spinner</code> y render como enlace con <code>href</code>. Emite <code>chClick</code>.',
     demos: [
@@ -120,6 +142,7 @@ export const gallery = [
   },
   {
     tag: 'ch-card',
+    category: 'contenido',
     description: 'Contenedor de superficie con blur, borde y una línea de acento en hover.',
     demos: [
       '<ch-card>',
@@ -131,6 +154,7 @@ export const gallery = [
   },
   {
     tag: 'ch-checkbox',
+    category: 'formularios',
     description:
       'Casilla de verificación con <code>label</code> asociada, estado <code>checked</code>, estados <code>hint</code>/<code>errorMessage</code> y evento <code>chChange</code>.',
     demos: [
@@ -143,6 +167,7 @@ export const gallery = [
   },
   {
     tag: 'ch-combobox',
+    category: 'formularios',
     description:
       'Campo de texto que filtra una lista de opciones y confirma una elección. Un solo componente cubre selección simple y múltiple: <code>multiple</code> cambia el valor a arreglo, muestra chips removibles y mantiene la lista abierta tras cada elección. Filtra localmente lo que recibe por <code>options</code> — nunca ordena ni pide datos; emite <code>chFilter</code> con la consulta cruda para filtrar en remoto, y <code>chChange</code> al confirmar. Participa de formularios.',
     demos: [
@@ -164,6 +189,7 @@ export const gallery = [
   },
   {
     tag: 'ch-copy-button',
+    category: 'acciones',
     description:
       'Botón que copia <code>value</code> al portapapeles sobre <code>ch-button</code> (hereda <code>variant</code>, <code>size</code>, <code>disabled</code> y <code>label</code>). El contenido del slot es la etiqueta; al copiar muestra <code>copiedLabel</code> y un check durante <code>copiedDuration</code> ms. Emite <code>chCopy</code> al escribir y <code>chCopyError</code> si el portapapeles no está disponible (contexto no seguro) o rechaza.',
     demos: [
@@ -175,6 +201,7 @@ export const gallery = [
   },
   {
     tag: 'ch-confirm-dialog',
+    category: 'capas',
     description:
       'Confirmación construida sobre <code>ch-modal</code>. Declarativo: lo abres con <code>open</code> y manejas el resultado. Garantiza un solo desenlace por interacción (doble clic en confirmar emite una vez), reporta cada salida — Cancelar, Escape, fondo o confirmar — y con <code>tone=&quot;danger&quot;</code> mueve el foco inicial a Cancelar para que Enter no destruya nada. <code>pending</code> mantiene el diálogo abierto y no cuenta como cancelación.',
     demos: [
@@ -192,6 +219,7 @@ export const gallery = [
   },
   {
     tag: 'ch-divider',
+    category: 'contenido',
     description: 'Separador horizontal (por defecto) o vertical con <code>aria-orientation</code>.',
     demos: [
       '<ch-card>',
@@ -208,6 +236,7 @@ export const gallery = [
   },
   {
     tag: 'ch-drawer',
+    category: 'capas',
     description:
       'Panel lateral deslizante sobre el <code>&lt;dialog&gt;</code> nativo, abierto con <code>showModal()</code>: el navegador se encarga del foco, del cierre con <code>Escape</code> y del backdrop, y la página de fondo queda bloqueada. Se ancla a <code>side</code> (<code>start</code>/<code>end</code>/<code>top</code>/<code>bottom</code>) y expone slots <code>header</code>, default y <code>footer</code>. Emite <code>chOpen</code> y <code>chClose</code>.',
     demos: [
@@ -235,6 +264,7 @@ export const gallery = [
   },
   {
     tag: 'ch-description-list',
+    category: 'contenido',
     description:
       'Pares etiqueta/valor sobre un <code>&lt;dl&gt;</code> nativo: agrupa cada par en un <code>&lt;div&gt;</code> (agrupación válida en HTML 5.2) y <code>columns</code> (<code>1</code>–<code>3</code>) controla cuántos pares comparten fila; en pantallas angostas colapsa a una columna.',
     demos: [
@@ -248,6 +278,7 @@ export const gallery = [
   },
   {
     tag: 'ch-emoji',
+    category: 'contenido',
     description:
       'Emoji inline desde el CDN de devsChile. Mapea nombres y alias a través de <code>emoji-map.json</code> y prueba extensiones (.png, .gif, .jpg, .svg) automáticamente. Tamaños: <code>sm</code>, <code>md</code>, <code>lg</code>, <code>xl</code>.',
     demos: [
@@ -260,6 +291,7 @@ export const gallery = [
   },
   {
     tag: 'ch-file-upload',
+    category: 'formularios',
     description:
       'Selector de archivos con zona de drop: un <code>&lt;input type="file"&gt;</code> real oculto tras un botón accesible, más arrastre y soltado sobre el borde punteado. <code>accept</code> filtra tanto el picker nativo como los drops (los rechazados emiten <code>chReject</code>), <code>multiple</code> permite varios, y los archivos elegidos se listan bajo la zona. Emite <code>chChange</code> con el arreglo de <code>File</code>. No es form-associated: el consumidor recibe los archivos y los sube por su cuenta.',
     demos: [
@@ -279,6 +311,7 @@ export const gallery = [
   },
   {
     tag: 'ch-icon',
+    category: 'contenido',
     description:
       'Un glifo de Lucide (ISC) por <code>name</code>, con tres tamaños por token. Es decorativo por defecto: queda fuera del árbol de accesibilidad salvo que le des <code>label</code>, porque casi siempre el texto de al lado ya dice lo que significa. Toma el color de <code>currentColor</code>, así que hereda el del contenedor.',
     demos: [
@@ -290,6 +323,7 @@ export const gallery = [
   },
   {
     tag: 'ch-icon-button',
+    category: 'acciones',
     description:
       'Botón cuyo único contenido es un ícono. El <code>label</code> es obligatorio: un botón sin nombre accesible no lo puede usar ni un lector de pantalla ni un comando de voz, y acá no hay texto al lado que lo salve. Soporta <code>size</code>, <code>disabled</code> y <code>loading</code>; mientras carga emite <code>aria-busy</code> y no dispara <code>chClick</code>, pero sigue siendo enfocable para que el foco no se caiga al <code>body</code>.',
     demos: [
@@ -301,6 +335,7 @@ export const gallery = [
   },
   {
     tag: 'ch-input',
+    category: 'formularios',
     description:
       'Campo de texto con <code>label</code> asociado vía <code>id</code>/<code>for</code>. Emite <code>chInput</code> (cada tecla) y <code>chChange</code> (al confirmar).',
     demos: [
@@ -316,6 +351,7 @@ export const gallery = [
   },
   {
     tag: 'ch-link',
+    category: 'acciones',
     description: 'Enlace accesible con variantes <code>default</code>/<code>muted</code> y estado <code>disabled</code>. Emite <code>chClick</code>.',
     demos: [
       '<ch-link id="demo-link" href="#componentes">Ir a componentes</ch-link>',
@@ -328,6 +364,7 @@ export const gallery = [
   },
   {
     tag: 'ch-table',
+    category: 'contenido',
     description:
       'Grilla de presentación sobre un <code>&lt;table&gt;</code> nativo: el componente dibuja la tabla y el encabezado, y tú entregas las filas como <code>&lt;tr&gt;</code> reales. Las columnas se pasan en <code>columns</code> (como <code>options</code> en <code>ch-select</code>); <code>sortable</code> vuelve clicable el encabezado y emite <code>chSort</code> con <code>{ key, direction }</code> — el orden lo aplicas tú. <code>sort-key</code> y <code>sort-direction</code> son controlados. Si no hay filas muestra <code>empty-state</code>; con el atributo <code>filtered</code> el mensaje cambia a &quot;sin resultados&quot;. Las filas deben crearse como nodos DOM, no como HTML dentro de la etiqueta.',
     demos: ['<ch-table id="demo-table" label="Pedidos" sortable sort-key="cliente" sort-direction="ascending"></ch-table>', '<div id="demo-table-log" class="event-log"></div>'],
@@ -357,6 +394,7 @@ export const gallery = [
   },
   {
     tag: 'ch-number-input',
+    category: 'formularios',
     description:
       'Entrada numérica que separa lo que se ve de lo que se envía. Con <code>format=&quot;clp&quot;</code> muestra <code>1.234.567</code> mientras escribes y envía los dígitos crudos; <code>plain</code> acepta decimales. El estado intermedio (<code>-</code>, <code>1.</code>) se conserva como texto y solo se valida al final. Vacío nunca es cero. Reemplaza a <code>type=&quot;number&quot;</code>, que pierde valores parciales. Soporta <code>min</code>, <code>max</code>, <code>step</code>, <code>required</code> y reset de formulario.',
     demos: [
@@ -367,6 +405,7 @@ export const gallery = [
   },
   {
     tag: 'ch-menu',
+    category: 'navegacion',
     description:
       'Menú de acciones con el patrón <em>menu-button</em> de APG: un disparador por el slot <code>trigger</code> y los ítems en el slot por defecto (usa <code>&lt;button&gt;</code> o <code>&lt;a href&gt;</code> directos para que las flechas los recorran). El disparador recibe <code>aria-haspopup</code>, <code>aria-expanded</code> y <code>aria-controls</code> solos, y los ítems sin <code>role</code> se marcan como <code>menuitem</code>. <code>placement</code> prefiere una esquina (<code>bottom-start</code>, <code>bottom-end</code>, <code>top-start</code>, <code>top-end</code>) y se voltea o corre si no cabe. Teclado completo: flechas, <code>Home</code>/<code>End</code>, <code>Escape</code> devuelve el foco, <code>Tab</code> cierra. Cierra al hacer clic en un ítem, fuera o con <code>Escape</code>; emite <code>chOpen</code> y <code>chClose</code>.',
     demos: [
@@ -385,6 +424,7 @@ export const gallery = [
   },
   {
     tag: 'ch-modal',
+    category: 'capas',
     description:
       'Diálogo modal sobre el <code>&lt;dialog&gt;</code> nativo, abierto con <code>showModal()</code>: el navegador se encarga del foco, de marcar el resto de la página como inerte, del cierre con <code>Escape</code> y del backdrop. Se cierra además al hacer clic fuera del diálogo. Admite <code>size</code> (<code>sm</code>/<code>md</code>/<code>lg</code>) para el ancho máximo, ajustable también con la custom property <code>--ch-modal-width</code>. Emite <code>chOpen</code> y <code>chClose</code>.',
     demos: [
@@ -412,6 +452,7 @@ export const gallery = [
   },
   {
     tag: 'ch-otp-input',
+    category: 'formularios',
     description:
       'Código de un solo uso en un único <code>input</code> nativo, no una caja por dígito: así funcionan el pegado y el autofill de SMS, y el campo tiene un solo tab stop. <code>length</code> fija el largo, <code>inputMode=&quot;numeric&quot;</code> filtra a dígitos, <code>secret</code> lo enmascara. Emite <code>chInput</code> en cada cambio y <code>chComplete</code> una sola vez al llegar a un código completo. Nunca envía el formulario por sí solo.',
     demos: [
@@ -421,6 +462,7 @@ export const gallery = [
   },
   {
     tag: 'ch-pagination',
+    category: 'navegacion',
     description:
       'Paginador controlado: recibe <code>page</code>, <code>pageSize</code> y <code>total</code> y emite <code>chPageChange</code> con la página pedida, sin moverse solo. Mismo modelo que <code>ch-table</code>, así que se conectan sin estado duplicado. Sin lista de números en v1: anterior/siguiente más el resumen del rango visible, que es lo que anuncia el cambio a lectores de pantalla.',
     demos: ['<ch-pagination id="demo-pagination" page="2" page-size="10" total="120"></ch-pagination>', '<div id="demo-pagination-log" class="event-log"></div>'],
@@ -428,6 +470,7 @@ export const gallery = [
   },
   {
     tag: 'ch-page-header',
+    category: 'contenido',
     description:
       'Encabezado de página: título, eyebrow y descripción opcionales, más una zona de acciones por slot. El título es una prop y no un slot para que <code>headingLevel</code> siempre calce con la página y nunca haya dos <code>h1</code>; por defecto es <code>h1</code>. El título va antes que las acciones en el DOM, así el orden de lectura y de foco empieza por él, y las acciones se envuelven en vez de empujar la página de lado a 390px.',
     demos: [
@@ -437,6 +480,7 @@ export const gallery = [
   },
   {
     tag: 'ch-radio',
+    category: 'formularios',
     description: 'Grupo de selección única; las opciones se pasan por <code>options</code>. Emite <code>chChange</code> con el valor elegido.',
     demos: ['<ch-radio id="demo-radio" label="Elige un tema"></ch-radio>', '<div id="demo-radio-log" class="event-log"></div>'],
     bindings: [{ id: 'demo-radio', event: 'chChange', format: 'ev => `chChange: ${ev.detail}`' }],
@@ -451,6 +495,7 @@ export const gallery = [
   },
   {
     tag: 'ch-segmented-control',
+    category: 'formularios',
     description:
       'Control segmentado para alternar entre pocas opciones mutuamente excluyentes. Las opciones se pasan por <code>options</code>; admite <code>size</code> (<code>sm</code>/<code>md</code>) y participa de formularios con <code>name</code>/<code>value</code>. Emite <code>chChange</code> con el valor elegido.',
     demos: ['<ch-segmented-control id="demo-segmented" label="Tipo de movimiento"></ch-segmented-control>', '<div id="demo-segmented-log" class="event-log"></div>'],
@@ -467,6 +512,7 @@ export const gallery = [
   },
   {
     tag: 'ch-select',
+    category: 'formularios',
     description: 'Select estilizado; las opciones se pasan por la prop <code>options</code>. Emite <code>chChange</code>.',
     demos: ['<ch-select id="demo-select" label="País" placeholder="Elige un país"></ch-select>', '<div id="demo-select-log" class="event-log"></div>'],
     bindings: [{ id: 'demo-select', event: 'chChange', format: 'ev => `chChange: ${ev.detail}`' }],
@@ -481,6 +527,7 @@ export const gallery = [
   },
   {
     tag: 'ch-spinner',
+    category: 'feedback',
     description:
       'Indicador de carga en tres tamaños; hereda el color del texto que lo rodea. Con <code>label</code> se anuncia como <code>role="status"</code>, sin él queda decorativo.',
     demos: [
@@ -493,6 +540,7 @@ export const gallery = [
   },
   {
     tag: 'ch-stat',
+    category: 'contenido',
     description:
       'Métrica de dashboard: <code>label</code> en versalitas, <code>value</code> ya formateado por quien consume (nunca se parsea), <code>hint</code> opcional y <code>tone</code> (<code>positive</code>/<code>negative</code>/<code>unavailable</code>). El tono nunca depende solo del color: positivo y negativo agregan un signo visible. En error de carga pasa <code>value="—"</code> con <code>tone="unavailable"</code> en vez de un cero que se leería como medición real.',
     demos: [
@@ -502,6 +550,7 @@ export const gallery = [
   },
   {
     tag: 'ch-switch',
+    category: 'formularios',
     description: 'Interruptor on/off accesible (<code>role="switch"</code>) con <code>label</code> asociada. Emite <code>chChange</code>.',
     demos: [
       '<ch-switch label="Modo oscuro" checked></ch-switch>',
@@ -513,6 +562,7 @@ export const gallery = [
   },
   {
     tag: 'ch-tabs',
+    category: 'navegacion',
     description:
       'Pestañas accesibles (WAI-ARIA) con navegación por flechas; las opciones van por <code>tabs</code> y el panel activo recibe contenido por slot <code>panel-&lt;value&gt;</code>. Emite <code>chChange</code>.',
     demos: ['<ch-tabs id="demo-tabs" label="Secciones"></ch-tabs>', '<div id="demo-tabs-log" class="event-log"></div>'],
@@ -532,6 +582,7 @@ export const gallery = [
   },
   {
     tag: 'ch-timeline',
+    category: 'contenido',
     description:
       'Historial cronológico sobre un <code>&lt;ol&gt;</code> nativo: escribe <code>&lt;li&gt;</code> con fecha preformateada y un estado sin depender del color vía <code>&lt;ch-icon&gt;</code>. Un punto por ítem y un conector entre ítems; el último ítem nunca lleva conector.',
     demos: [
@@ -544,6 +595,7 @@ export const gallery = [
   },
   {
     tag: 'ch-textarea',
+    category: 'formularios',
     description: 'Área de texto con <code>label</code> asociada. Emite <code>chInput</code> (cada tecla) y <code>chChange</code> (al confirmar).',
     demos: ['<ch-textarea id="demo-textarea" label="Mensaje" placeholder="Escribe aquí..." rows="4"></ch-textarea>', '<div id="demo-textarea-log" class="event-log"></div>'],
     bindings: [
@@ -553,6 +605,7 @@ export const gallery = [
   },
   {
     tag: 'ch-toast',
+    category: 'feedback',
     description:
       'Notificación efímera que vive dentro de un <code>ch-toast-region</code>: se descarta sola tras <code>duration</code> ms (5s por defecto en <code>default</code>/<code>positive</code>; <code>warning</code> es persistente salvo que declares <code>duration</code>, y <code>duration="0"</code> la fija). El hover y el foco pausan el temporizador. <code>warning</code> se anuncia con <code>role="alert"</code> y el resto con <code>role="status"</code>. Emite <code>chDismiss</code> antes de retirarse.',
     demos: [
@@ -577,6 +630,7 @@ export const gallery = [
   },
   {
     tag: 'ch-toast-region',
+    category: 'feedback',
     description:
       'Punto de montaje fijo para <code>ch-toast</code>: un <code>role="region"</code> con nombre (<code>label</code>) anclado a una esquina del viewport (<code>position</code>). Monta una sola por página; no captura clics fuera de los avisos. Cada toast lleva su propia semántica de live region (<code>status</code> cortés, <code>alert</code> assertivo en <code>warning</code>).',
     demos: [
@@ -587,6 +641,7 @@ export const gallery = [
   },
   {
     tag: 'ch-tooltip',
+    category: 'capas',
     description:
       'Texto de ayuda que aparece al pasar el mouse, al enfocar con el teclado y, en pantallas táctiles, al tocar el disparador (el toque fuera lo cierra), con cuatro posiciones. El disparador y el texto van por slot (<code>trigger</code> y <code>content</code>) para que queden en el mismo árbol: así el <code>aria-describedby</code> resuelve y el texto llega a los lectores de pantalla. El disparador debe ser un elemento nativo enfocable.',
     demos: [
