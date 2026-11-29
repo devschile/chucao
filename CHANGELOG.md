@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [2.11.0](https://github.com/devschile/chucao/compare/2.10.0...2.11.0) (2026-11-29)
+
+### Features
+
+* **tokens:** tema claro opt-in vía data-theme ([#148](https://github.com/devschile/chucao/issues/148)) ([f68ad3e](https://github.com/devschile/chucao/commit/f68ad3ec4d6b263e9b94c0945f1dc0d387698638))
+
 ## [2.10.0](https://github.com/devschile/chucao/compare/2.9.0...2.10.0) (2026-11-28)
 
 ### Features
