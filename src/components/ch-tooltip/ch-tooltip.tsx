@@ -33,6 +33,14 @@ const GAP = 8;
  * re-measures on scroll, resize and visual-viewport changes, which is what
  * keeps it correct inside a scrolling modal or drawer and when a mobile
  * keyboard shrinks the visible area.
+ *
+ * The bubble is a `popover="manual"` element: while shown it sits in the top
+ * layer, so ancestors with `overflow` cannot clip it and ancestors that
+ * establish a containing block (`transform`, `filter`, `backdrop-filter`,
+ * `contain`, `will-change`) cannot shift it. Being a manual popover it does
+ * not light-dismiss or close on `Escape` — visibility stays driven entirely
+ * by the hover/focus/touch state. On browsers without the Popover API the
+ * bubble keeps its previous in-place rendering.
  */
 @Component({
   tag: 'ch-tooltip',
@@ -76,6 +84,10 @@ export class ChTooltip {
 
   componentDidLoad() {
     this.associate();
+  }
+
+  componentDidRender() {
+    this.syncPopover();
   }
 
   connectedCallback() {
@@ -192,15 +204,39 @@ export class ChTooltip {
   }
 
   /**
+   * Shows or hides the bubble's popover to match the component state. A closed
+   * popover is `display: none`, so the bubble only has a box to measure after
+   * `showPopover()` — the first `position()` therefore has to run here, after
+   * the render that made it visible, rather than in the event handlers.
+   */
+  private syncPopover() {
+    const bubble = this.bubbleEl as (HTMLElement & { showPopover?: () => void; hidePopover?: () => void }) | undefined;
+    if (!bubble || typeof bubble.showPopover !== 'function' || typeof bubble.hidePopover !== 'function') {
+      return;
+    }
+    const open = bubble.matches(':popover-open');
+    if (this.visible) {
+      if (!open) {
+        bubble.showPopover();
+        this.position();
+      }
+    } else if (open) {
+      bubble.hidePopover();
+    }
+  }
+
+  /**
    * Measures the anchor and the bubble and stores the offset that keeps the
-   * bubble inside the viewport. Nothing is measured before the bubble has a
-   * box to measure, so the pre-paint render uses plain CSS.
+   * bubble inside the viewport.
    *
-   * A fixed bubble is positioned against the nearest ancestor that establishes
-   * a containing block (a `transform`, `filter`, `backdrop-filter`, `contain`
-   * or `will-change`), not necessarily the viewport. The probe is fixed at the
-   * containing block's origin, so both the anchor and the viewport are
-   * converted into that same space before `placeOverlay` does its maths.
+   * While the popover is open the bubble renders in the top layer, where
+   * `position: fixed` is always relative to the viewport: ancestor
+   * `transform`/`filter`/`overflow` no longer apply, so the anchor and the
+   * viewport rects feed `placeOverlay` directly. Without Popover API support
+   * the bubble stays in place and `position: fixed` resolves against the
+   * nearest ancestor that establishes a containing block; the probe — fixed
+   * at that block's origin — converts both rects into the same space before
+   * the maths run.
    */
   private position() {
     if (typeof window === 'undefined') {
@@ -217,6 +253,8 @@ export class ChTooltip {
       return;
     }
 
+    const topLayer = typeof (bubble as { showPopover?: () => void }).showPopover === 'function';
+
     const probeRect = probe.getBoundingClientRect();
     const scaleX = probeRect.width || 1;
     const scaleY = probeRect.height || 1;
@@ -227,6 +265,8 @@ export class ChTooltip {
       height: rect.height / scaleY,
     });
 
+    const toSpace = topLayer ? (rect: { top: number; left: number; width: number; height: number }) => rect : inContainingBlock;
+
     const surface = {
       width: bubble.offsetWidth + horizontalMargin(bubble),
       height: bubble.offsetHeight,
@@ -234,9 +274,9 @@ export class ChTooltip {
     const viewport = window.visualViewport;
 
     const { placement, top, left } = placeOverlay({
-      anchor: inContainingBlock(anchorRect),
+      anchor: toSpace(anchorRect),
       surface,
-      viewport: inContainingBlock(
+      viewport: toSpace(
         viewport
           ? { top: viewport.offsetTop, left: viewport.offsetLeft, width: viewport.width, height: viewport.height }
           : { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight },
@@ -283,7 +323,12 @@ export class ChTooltip {
               jumps from the wrong edge on its first frame. */}
           <slot name="trigger" onSlotchange={this.associate}></slot>
           <span
-            ref={el => (this.bubbleEl = el)}
+            ref={el => {
+              this.bubbleEl = el;
+              // `manual`: the bubble must not light-dismiss or close on
+              // Escape — show/hide is owned by the hover/focus/touch state.
+              el?.setAttribute('popover', 'manual');
+            }}
             style={{
               '--ch-tooltip-offset-top': offset ? `${offset.top}px` : null,
               '--ch-tooltip-offset-left': offset ? `${offset.left}px` : null,

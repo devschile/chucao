@@ -172,6 +172,61 @@ describe('ch-tooltip collision', () => {
     expect(after).toBe(before);
   });
 
+  it('is not clipped by an overflow:hidden ancestor and stays hit-testable', async () => {
+    const clip = document.createElement('div');
+    clip.style.cssText = 'overflow:hidden; width:140px; height:48px; position:fixed; top:120px; left:120px;';
+    clip.innerHTML = `
+      <ch-tooltip placement="top">
+        <button slot="trigger">Guardar</button>
+        <span slot="content">Se publica al CDN con cada release</span>
+      </ch-tooltip>
+    `;
+    document.body.append(clip);
+    const element = clip.querySelector('ch-tooltip');
+    const trigger = clip.querySelector('button');
+    await settle();
+
+    trigger.focus();
+    await settle();
+    await new Promise(resolve => setTimeout(resolve, 50));
+
+    const { rect } = bubbleBox(element);
+    const clipRect = clip.getBoundingClientRect();
+
+    // The bubble must spill past the clipping box to be readable at all.
+    expect(rect.top).toBeLessThan(clipRect.top);
+    expect(rect.top).toBeGreaterThanOrEqual(0);
+    expect(rect.bottom).toBeLessThanOrEqual(globalThis.innerHeight + 1);
+
+    // And it must actually be painted there: a clipped box would fail the
+    // hit test and return the container instead of the tooltip's content.
+    const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    expect(hit === element || element.contains(hit)).toBe(true);
+  });
+
+  it('stays visible and anchored above its trigger inside an open ch-modal', async () => {
+    const { modal, element, trigger } = mountInModal();
+    modal.open = true;
+    await settle();
+
+    trigger.focus();
+    await settle();
+    await new Promise(resolve => setTimeout(resolve, 50));
+
+    const triggerRect = trigger.getBoundingClientRect();
+    const { rect } = bubbleBox(element);
+
+    expect(bubbleBox(element).bubble.className).toContain('bubble--visible');
+    expect(rect.bottom).toBeLessThanOrEqual(triggerRect.top + 1);
+    expect(Math.abs(rect.left + rect.width / 2 - (triggerRect.left + triggerRect.width / 2))).toBeLessThanOrEqual(3);
+
+    // The dialog renders in the top layer; the tooltip popover is a flat-tree
+    // descendant of it, so the hit test must reach the tooltip's content
+    // rather than the modal behind it.
+    const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    expect(hit === element || element.contains(hit)).toBe(true);
+  });
+
   it('closes only the tooltip on Escape inside an open modal, and the modal stays open', async () => {
     const { modal, element, trigger } = mountInModal();
     modal.open = true;

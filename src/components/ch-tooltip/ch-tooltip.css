@@ -20,6 +20,13 @@
 
 .bubble {
   position: absolute;
+  /* The bubble is a `popover="manual"` element: while open it sits in the top
+     layer and the UA stylesheet centres it with `inset: 0; margin: auto` and
+     clips it with `overflow: auto`. Reset those so only the placement rules
+     below position it. */
+  inset: auto;
+  margin: 0;
+  overflow: visible;
   z-index: var(--z-index-dropdown);
   width: max-content;
   max-width: min(16rem, calc(100vw - 2 * var(--spacing-2xl)));
