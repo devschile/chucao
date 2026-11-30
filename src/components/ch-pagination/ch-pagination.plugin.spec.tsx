@@ -69,14 +69,7 @@ describe('ch-pagination', () => {
 
   it('localizes the summary and the button names', async () => {
     const { root } = await render(
-      <ch-pagination
-        page={2}
-        pageSize={10}
-        total={45}
-        prevLabel="Página anterior"
-        nextLabel="Página siguiente"
-        summaryTemplate="{first} a {last} de {total} facturas"
-      />,
+      <ch-pagination page={2} pageSize={10} total={45} prevLabel="Página anterior" nextLabel="Página siguiente" summaryTemplate="{first} a {last} de {total} facturas" />,
     );
 
     expect(root.shadowRoot.querySelector('.pager__summary').textContent).toBe('11 a 20 de 45 facturas');

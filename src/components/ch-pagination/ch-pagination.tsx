@@ -97,10 +97,7 @@ export class ChPagination {
 
   /** Fills `summaryTemplate` with this page's row range. */
   private get summary(): string {
-    return this.summaryTemplate
-      .replaceAll('{first}', String(this.firstRow))
-      .replaceAll('{last}', String(this.lastRow))
-      .replaceAll('{total}', String(this.total));
+    return this.summaryTemplate.replaceAll('{first}', String(this.firstRow)).replaceAll('{last}', String(this.lastRow)).replaceAll('{total}', String(this.total));
   }
 
   render() {
