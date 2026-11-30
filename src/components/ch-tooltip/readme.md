@@ -31,6 +31,14 @@ re-measures on scroll, resize and visual-viewport changes, which is what
 keeps it correct inside a scrolling modal or drawer and when a mobile
 keyboard shrinks the visible area.
 
+The bubble is a `popover="manual"` element: while shown it sits in the top
+layer, so ancestors with `overflow` cannot clip it and ancestors that
+establish a containing block (`transform`, `filter`, `backdrop-filter`,
+`contain`, `will-change`) cannot shift it. Being a manual popover it does
+not light-dismiss or close on `Escape` — visibility stays driven entirely
+by the hover/focus/touch state. On browsers without the Popover API the
+bubble keeps its previous in-place rendering.
+
 ## Properties
 
 | Property    | Attribute   | Description                                                                                                            | Type                                     | Default |
