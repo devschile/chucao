@@ -39,6 +39,22 @@ export class ChPagination {
   /** Accessible name for the navigation landmark. */
   @Prop() label = 'Pagination';
 
+  /** Accessible name of the previous-page button. */
+  @Prop() prevLabel = 'Previous page';
+
+  /** Accessible name of the next-page button. */
+  @Prop() nextLabel = 'Next page';
+
+  /** Shown instead of the summary when there are no rows at all. */
+  @Prop() emptyLabel = 'No results';
+
+  /**
+   * Position summary. `{first}`, `{last}` and `{total}` are replaced with the
+   * row range on this page and the row count. Consumers in another language
+   * pass their own template rather than the library hardcoding English.
+   */
+  @Prop() summaryTemplate = '{first}–{last} of {total}';
+
   /** Size of the controls. */
   @Prop() size: ChPaginationSize = 'md';
 
@@ -79,6 +95,11 @@ export class ChPagination {
     this.chPageChange.emit({ page: next, pageSize: this.pageSize });
   }
 
+  /** Fills `summaryTemplate` with this page's row range. */
+  private get summary(): string {
+    return this.summaryTemplate.replaceAll('{first}', String(this.firstRow)).replaceAll('{last}', String(this.lastRow)).replaceAll('{total}', String(this.total));
+  }
+
   render() {
     const count = this.pageCount;
     const atStart = this.page <= 1;
@@ -88,13 +109,13 @@ export class ChPagination {
     return (
       <Host>
         <nav class={{ pager: true, [`pager--${this.size}`]: true }} aria-label={this.label}>
-          <button class="pager__button" type="button" disabled={blocked || atStart} onClick={() => this.go(this.page - 1)} aria-label="Previous page">
+          <button class="pager__button" type="button" disabled={blocked || atStart} onClick={() => this.go(this.page - 1)} aria-label={this.prevLabel}>
             <span aria-hidden="true">‹</span>
           </button>
           <p class="pager__summary" id={this.labelId} aria-live="polite">
-            {count === 0 ? 'No results' : `${this.firstRow}–${this.lastRow} of ${this.total}`}
+            {count === 0 ? this.emptyLabel : this.summary}
           </p>
-          <button class="pager__button" type="button" disabled={blocked || atEnd} onClick={() => this.go(this.page + 1)} aria-label="Next page">
+          <button class="pager__button" type="button" disabled={blocked || atEnd} onClick={() => this.go(this.page + 1)} aria-label={this.nextLabel}>
             <span aria-hidden="true">›</span>
           </button>
         </nav>

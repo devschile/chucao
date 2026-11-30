@@ -9,6 +9,7 @@
  */
 export type ChIconName =
   | 'alert'
+  | 'arrowLeft'
   | 'arrowRight'
   | 'check'
   | 'chevronDown'
@@ -17,14 +18,17 @@ export type ChIconName =
   | 'copy'
   | 'delete'
   | 'download'
+  | 'edit'
   | 'error'
   | 'externalLink'
   | 'info'
   | 'menu'
   | 'plus'
   | 'search'
+  | 'sparkles'
   | 'spinner'
   | 'success'
+  | 'undo'
   | 'upload';
 
 export interface ChIconShape {
@@ -37,6 +41,10 @@ export const chIcons: Record<ChIconName, ChIconShape[]> = {
     { tag: 'path', attrs: { d: 'm21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3' } },
     { tag: 'path', attrs: { d: 'M12 9v4' } },
     { tag: 'path', attrs: { d: 'M12 17h.01' } },
+  ],
+  arrowLeft: [
+    { tag: 'path', attrs: { d: 'M19 12H5' } },
+    { tag: 'path', attrs: { d: 'm12 19-7-7 7-7' } },
   ],
   arrowRight: [
     { tag: 'path', attrs: { d: 'M5 12h14' } },
@@ -64,6 +72,10 @@ export const chIcons: Record<ChIconName, ChIconShape[]> = {
     { tag: 'path', attrs: { d: 'M12 15V3' } },
     { tag: 'path', attrs: { d: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4' } },
     { tag: 'path', attrs: { d: 'm7 10 5 5 5-5' } },
+  ],
+  edit: [
+    { tag: 'path', attrs: { d: 'M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z' } },
+    { tag: 'path', attrs: { d: 'm15 5 4 4' } },
   ],
   error: [
     { tag: 'circle', attrs: { cx: '12', cy: '12', r: '10' } },
@@ -93,6 +105,18 @@ export const chIcons: Record<ChIconName, ChIconShape[]> = {
     { tag: 'path', attrs: { d: 'm21 21-4.34-4.34' } },
     { tag: 'circle', attrs: { cx: '11', cy: '11', r: '8' } },
   ],
+  sparkles: [
+    {
+      tag: 'path',
+      attrs: {
+        d: 'M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z',
+      },
+    },
+    { tag: 'path', attrs: { d: 'M20 3v4' } },
+    { tag: 'path', attrs: { d: 'M22 5h-4' } },
+    { tag: 'path', attrs: { d: 'M4 17v2' } },
+    { tag: 'path', attrs: { d: 'M5 18H3' } },
+  ],
   spinner: [
     { tag: 'path', attrs: { d: 'M12 2v4' } },
     { tag: 'path', attrs: { d: 'm16.2 7.8 2.9-2.9' } },
@@ -106,6 +130,10 @@ export const chIcons: Record<ChIconName, ChIconShape[]> = {
   success: [
     { tag: 'circle', attrs: { cx: '12', cy: '12', r: '10' } },
     { tag: 'path', attrs: { d: 'm16 9-5.5 5.5L8 12' } },
+  ],
+  undo: [
+    { tag: 'path', attrs: { d: 'M9 14 4 9l5-5' } },
+    { tag: 'path', attrs: { d: 'M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11' } },
   ],
   upload: [
     { tag: 'path', attrs: { d: 'M12 3v12' } },

@@ -77,7 +77,15 @@ export class ChMenu {
 
   @State() private resolvedPlacement?: ChOverlayPlacement;
 
+  /**
+   * Whether the client has mounted. `associate` writes to a slotted node, and
+   * during hydration the framework has not produced those children yet, so it
+   * waits for `componentDidLoad` (already the eager first call below).
+   */
+  private mounted = false;
+
   componentDidLoad() {
+    this.mounted = true;
     this.watchViewport();
     // slotchange does not fire for the initial assignment in every
     // environment, so wire the trigger and decorate items eagerly too.
@@ -273,8 +281,16 @@ export class ChMenu {
    * Points the trigger at the panel and keeps `aria-expanded` in sync. Runs
    * on `slotchange` because a framework re-render can replace the slotted
    * node, and on every open change.
+   *
+   * `associate` writes to a slotted node, so it waits for the DOM to be there:
+   * during SSR the children do not exist, and on the client's first paint the
+   * framework has not hydrated them yet, so writing would make the server and
+   * client markup differ. `componentDidLoad` makes the first call.
    */
   private associate = () => {
+    if (typeof window === 'undefined' || !this.mounted) {
+      return;
+    }
     const trigger = this.slotted('trigger') as HTMLElement | undefined;
     this.triggerEl = trigger;
     if (!trigger) {

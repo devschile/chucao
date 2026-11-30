@@ -60,4 +60,12 @@ describe('ch-icon', () => {
     expect(svg(root).getAttribute('stroke')).toBe('currentColor');
     expect(svg(root).getAttribute('stroke-width')).toBe('2');
   });
+
+  it('draws the action glyphs used by row-action buttons', async () => {
+    for (const name of ['edit', 'arrowLeft', 'undo', 'sparkles'] as const) {
+      const { root } = await render(<ch-icon name={name}></ch-icon>);
+
+      expect(svg(root).children.length).toBeGreaterThan(0);
+    }
+  });
 });
