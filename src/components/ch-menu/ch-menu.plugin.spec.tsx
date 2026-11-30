@@ -165,4 +165,19 @@ describe('ch-menu', () => {
     await waitForChanges();
     expect(panel(root).className).not.toContain('panel--open');
   });
+
+  it('keeps aria-expanded in sync after the trigger is re-slotted', async () => {
+    const { root, waitForChanges } = await render(menu());
+    const first = trigger(root);
+
+    expect(first.getAttribute('aria-expanded')).toBe('false');
+
+    state(root).open = true;
+    await waitForChanges();
+    expect(first.getAttribute('aria-expanded')).toBe('true');
+
+    state(root).open = false;
+    await waitForChanges();
+    expect(first.getAttribute('aria-expanded')).toBe('false');
+  });
 });

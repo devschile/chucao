@@ -66,4 +66,28 @@ describe('ch-pagination', () => {
 
     expect(root.shadowRoot.querySelector('nav').getAttribute('aria-label')).toBe('Resultados');
   });
+
+  it('localizes the summary and the button names', async () => {
+    const { root } = await render(
+      <ch-pagination
+        page={2}
+        pageSize={10}
+        total={45}
+        prevLabel="Página anterior"
+        nextLabel="Página siguiente"
+        summaryTemplate="{first} a {last} de {total} facturas"
+      />,
+    );
+
+    expect(root.shadowRoot.querySelector('.pager__summary').textContent).toBe('11 a 20 de 45 facturas');
+    const buttons = root.shadowRoot.querySelectorAll('button');
+    expect(buttons[0].getAttribute('aria-label')).toBe('Página anterior');
+    expect(buttons[1].getAttribute('aria-label')).toBe('Página siguiente');
+  });
+
+  it('uses emptyLabel when there are no rows', async () => {
+    const { root } = await render(<ch-pagination page={1} pageSize={10} total={0} emptyLabel="Sin resultados" />);
+
+    expect(root.shadowRoot.querySelector('.pager__summary').textContent).toBe('Sin resultados');
+  });
 });

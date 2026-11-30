@@ -44,6 +44,12 @@
   align-items: center;
   justify-content: center;
   flex: none;
+  /*
+   * Pinned to the end edge even when the consumer slots no heading: with an
+   * empty heading slot the button is the only laid-out child, and
+   * `space-between` would otherwise drop it on the left.
+   */
+  margin-inline-start: auto;
   padding: var(--spacing-2xs) var(--spacing-md);
   border: 0;
   border-radius: var(--radius);
