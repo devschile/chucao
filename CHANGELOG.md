@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [2.11.1](https://github.com/devschile/chucao/compare/2.11.0...2.11.1) (2026-11-30)
+
+### Bug Fixes
+
+* **ch-tooltip:** render bubble as manual popover to escape clipping ([#161](https://github.com/devschile/chucao/issues/161)) ([12422de](https://github.com/devschile/chucao/commit/12422decaf20a703e835d4c03612c62419fb9d20)), closes [#157](https://github.com/devschile/chucao/issues/157)
+* pin modal close, localize pagination, add action glyphs, defer menu ARIA ([#160](https://github.com/devschile/chucao/issues/160)) ([e4d0308](https://github.com/devschile/chucao/commit/e4d0308ea2eb6544cd125b1dcdf667ef48e83e61)), closes [#152](https://github.com/devschile/chucao/issues/152) [#153](https://github.com/devschile/chucao/issues/153) [#156](https://github.com/devschile/chucao/issues/156) [#158](https://github.com/devschile/chucao/issues/158)
+
 ## [2.11.0](https://github.com/devschile/chucao/compare/2.10.0...2.11.0) (2026-11-29)
 
 ### Features
