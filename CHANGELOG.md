@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [2.12.0](https://github.com/devschile/chucao/compare/2.11.1...2.12.0) (2026-12-01)
+
+### Features
+
+* **ch-table:** footer slot y encabezados enriquecidos ([#150](https://github.com/devschile/chucao/issues/150), [#151](https://github.com/devschile/chucao/issues/151)) ([#162](https://github.com/devschile/chucao/issues/162)) ([f520639](https://github.com/devschile/chucao/commit/f520639188b10235507b8b6c69bfdf5a44cacfd5))
+
 ## [2.11.1](https://github.com/devschile/chucao/compare/2.11.0...2.11.1) (2026-11-30)
 
 ### Bug Fixes
