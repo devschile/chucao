@@ -128,11 +128,11 @@ export class ChTable {
   @Prop({ reflect: true }) filtered = false;
 
   /**
-   * Elements slotted per column as `slot="header-<key>"`, keyed by column key.
-   * Collected from the light DOM rather than through shadow slots so only the
-   * columns that were actually given content get one rendered.
+   * Keys of the columns that were given `slot="header-<key>"` content. Kept as
+   * keys, not nodes: the content projects through a real `<slot>` in the shadow
+   * header, so only the presence of a slot name matters here.
    */
-  @State() private headers: Record<string, Element> = {};
+  @State() private overlayColumns: string[] = [];
 
   /** Whether the `footer` slot carries content, so no empty `<tfoot>` renders. */
   @State() private hasFooter = false;
@@ -147,14 +147,14 @@ export class ChTable {
 
   @Watch('columns')
   protected collectHeaders(): void {
-    const headers: Record<string, Element> = {};
+    const keys: string[] = [];
     for (const element of Array.from(this.host.children)) {
       const key = element.getAttribute('slot')?.replace(/^header-/, '');
-      if (key && !(key in headers)) {
-        headers[key] = element;
+      if (key && !keys.includes(key)) {
+        keys.push(key);
       }
     }
-    this.headers = headers;
+    this.overlayColumns = keys;
     this.hasFooter = Array.from(this.host.children).some(child => child.getAttribute('slot') === 'footer');
   }
 
@@ -242,21 +242,26 @@ export class ChTable {
   };
 
   /**
-   * The column's label, or the element the consumer slotted as its
-   * `header-<key>` content. The slot element is a real child of the host, so
-   * it renders natively inside the shadow tree and inherits the header's
-   * typography; `aria-hidden` keeps the accessible name the plain `label`.
+   * The column's label, replaced by the consumer's `slot="header-<key>"`
+   * content when there is any. The projection is a real `<slot>`, so the node
+   * stays a light-DOM child of the table and the shadow header falls back to
+   * the plain `label` when nothing was assigned.
+   *
+   * The header keeps `label` as its accessible name: the slotted content is
+   * visually hidden from assistive technology and the plain label is rendered
+   * alongside it, visually hidden too, so a rich header never leaves the
+   * column unnamed. `label` is required for exactly this reason.
    */
   private renderHeaderContent(column: ChTableSortColumn) {
-    const slotted = this.headers[column.key];
-    if (!slotted) {
+    if (!this.overlayColumns.includes(column.key)) {
       return column.label;
     }
-    return (
+    return [
       <span class="header__content" aria-hidden="true">
-        {slotted}
-      </span>
-    );
+        <slot name={`header-${column.key}`}>{column.label}</slot>
+      </span>,
+      <span class="visually-hidden">{column.label}</span>,
+    ];
   }
 
   private renderHeaderCell(column: ChTableSortColumn) {
@@ -274,9 +279,7 @@ export class ChTable {
     return (
       <th scope="col" class="cell cell--header" aria-sort={direction}>
         <button type="button" class="sort" onClick={() => this.handleSort(column.key)} onKeyDown={ev => this.handleHeaderKeydown(ev, column.key)}>
-          <span class="header__content" aria-hidden={this.headers[column.key] ? 'true' : null}>
-            {this.renderHeaderContent(column)}
-          </span>
+          {this.renderHeaderContent(column)}
           <span class="sort__cue" aria-hidden="true">
             {this.sortCue(active)}
           </span>

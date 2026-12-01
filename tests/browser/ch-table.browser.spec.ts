@@ -195,10 +195,12 @@ describe('ch-table', () => {
 
     const firstHeader = table.shadowRoot.querySelector('th') as HTMLElement;
     const slotted = document.getElementById('rich-header') as HTMLElement;
-    // A slotted node stays a light-DOM child, so its own box is not the painted
-    // one: what has to be laid out is the header cell that hosts it.
-    expect(slotted.isConnected).toBe(true);
-    expect(firstHeader.contains(slotted)).toBe(true);
+    // A projected node stays a light-DOM child of the table, so `contains()`
+    // on the shadow header never sees it; what proves projection is the slot
+    // reporting it as assigned and the cell laying out.
+    const slot = firstHeader.querySelector('slot[name="header-name"]') as HTMLSlotElement;
+    expect(slot).not.toBeNull();
+    expect(slot.assignedElements()).toEqual([slotted]);
     expect(firstHeader.getBoundingClientRect().width).toBeGreaterThan(0);
     expect(firstHeader.querySelector('button')).not.toBeNull();
 

@@ -122,14 +122,14 @@ describe('ch-table', () => {
     await new Promise(resolve => setTimeout(resolve, 0));
 
     const [first, second] = Array.from(root.shadowRoot.querySelectorAll('th'));
-    // The slotted element is not cloned into the shadow tree; what matters is
-    // that the header shows the slotted content's own wrapper and that the
-    // column's accessible name stays the plain label rather than the slotted
-    // markup's text.
-    const content = first.querySelector('.header__content');
-    expect(content?.getAttribute('aria-hidden')).toBe('true');
-    expect(first.textContent).toBe('');
-    // The unslotted column keeps rendering its label directly.
+    // A real `header-<key>` slot projects the consumer's node, and its fallback
+    // is the plain label for the case where nothing was assigned.
+    const slot = first.querySelector('slot[name="header-name"]') as HTMLSlotElement;
+    expect(slot).not.toBeNull();
+    expect(slot.parentElement?.getAttribute('aria-hidden')).toBe('true');
+    expect(slot.textContent).toBe('Cliente');
+    // The unslotted column renders its label directly, with no slot at all.
+    expect(second.querySelector('slot')).toBeNull();
     expect(second.textContent).toBe('Estado');
   });
 
