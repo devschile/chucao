@@ -111,8 +111,17 @@ customElements.whenDefined('ch-table').then(() => {
     table.columns = [
       { key: 'cliente', label: 'Cliente' },
       { key: 'estado', label: 'Estado' },
-      { key: 'total', label: 'Total' },
+      { key: 'total', label: 'Total neto' },
     ];
+    // Contenido de encabezado más rico que el texto plano: se reemplaza la
+    // etiqueta de esa columna, pero `label` sigue siendo el nombre accesible.
+    const caption = document.createElement('span');
+    caption.setAttribute('slot', 'header-total');
+    caption.textContent = 'Total ';
+    const unit = document.createElement('small');
+    unit.textContent = 'sin IVA';
+    caption.appendChild(unit);
+    table.appendChild(caption);
     const filas = [
       ['Aurora SpA', 'En despacho', '$12.400'],
       ['Bosque Ltda', 'Pendiente', '$3.900'],
@@ -127,6 +136,15 @@ customElements.whenDefined('ch-table').then(() => {
       }
       table.appendChild(tr);
     }
+    // Fila de totales en un <tfoot> real, alineada con las columnas.
+    const totales = document.createElement('tr');
+    totales.setAttribute('slot', 'footer');
+    for (const celda of ['Total', '3 pedidos', '$64.300']) {
+      const td = document.createElement('td');
+      td.textContent = celda;
+      totales.appendChild(td);
+    }
+    table.appendChild(totales);
   }
   bind('demo-table', [{ name: 'chSort', format: ev => `chSort: ${ev.detail.key} ${ev.detail.direction}` }]);
 });

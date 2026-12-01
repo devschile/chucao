@@ -251,7 +251,7 @@
             <li
               class="side-item"
               data-name="ch-table"
-              data-desc="Grilla de presentación sobre un &lt;table&gt; nativo: el componente dibuja la tabla y el encabezado, y tú entregas las filas como &lt;tr&gt; reales. Las columnas se pasan en columns (como options en ch-select); sortable vuelve clicable el encabezado y emite chSort con { key, direction } — el orden lo aplicas tú. sort-key y sort-direction son controlados. Si no hay filas muestra empty-state; con el atributo filtered el mensaje cambia a &amp;quot;sin resultados&amp;quot;. Las filas deben crearse como nodos DOM, no como HTML dentro de la etiqueta."
+              data-desc="Grilla de presentación sobre un &lt;table&gt; nativo: el componente dibuja la tabla y el encabezado, y tú entregas las filas como &lt;tr&gt; reales. Las columnas se pasan en columns (como options en ch-select); sortable vuelve clicable el encabezado y emite chSort con { key, direction } — el orden lo aplicas tú. sort-key y sort-direction son controlados. Un encabezado acepta contenido más rico que el texto con un hijo slot=&amp;quot;header-&lt;key&gt;&amp;quot;: reemplaza la etiqueta de esa columna, y label sigue siendo el nombre accesible. Los totales van en el slot footer como &lt;tr&gt;&lt;td&gt; nativos dentro de un &lt;tfoot&gt; real, así quedan alineados con las columnas. Si no hay filas muestra empty-state; con el atributo filtered el mensaje cambia a &amp;quot;sin resultados&amp;quot;. Las filas deben crearse como nodos DOM, no como HTML dentro de la etiqueta."
             >
               <a class="side-link" href="#ch-table">ch-table</a>
             </li>
@@ -1064,8 +1064,11 @@
               Grilla de presentación sobre un <code>&lt;table&gt;</code> nativo: el componente dibuja la tabla y el encabezado, y tú entregas las filas como
               <code>&lt;tr&gt;</code> reales. Las columnas se pasan en <code>columns</code> (como <code>options</code> en <code>ch-select</code>); <code>sortable</code> vuelve
               clicable el encabezado y emite <code>chSort</code> con <code>{ key, direction }</code> — el orden lo aplicas tú. <code>sort-key</code> y
-              <code>sort-direction</code> son controlados. Si no hay filas muestra <code>empty-state</code>; con el atributo <code>filtered</code> el mensaje cambia a &quot;sin
-              resultados&quot;. Las filas deben crearse como nodos DOM, no como HTML dentro de la etiqueta.
+              <code>sort-direction</code> son controlados. Un encabezado acepta contenido más rico que el texto con un hijo <code>slot=&quot;header-&lt;key&gt;&quot;</code>:
+              reemplaza la etiqueta de esa columna, y <code>label</code> sigue siendo el nombre accesible. Los totales van en el slot <code>footer</code> como
+              <code>&lt;tr&gt;&lt;td&gt;</code> nativos dentro de un <code>&lt;tfoot&gt;</code> real, así quedan alineados con las columnas. Si no hay filas muestra
+              <code>empty-state</code>; con el atributo <code>filtered</code> el mensaje cambia a &quot;sin resultados&quot;. Las filas deben crearse como nodos DOM, no como HTML
+              dentro de la etiqueta.
             </p>
             <div class="comp-demo">
               <ch-table id="demo-table" label="Pedidos" sortable sort-key="cliente" sort-direction="ascending"></ch-table>

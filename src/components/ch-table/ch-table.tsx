@@ -6,7 +6,12 @@ export type ChTableSortDirection = 'ascending' | 'descending';
 export interface ChTableSortColumn {
   /** Identifies the column in `chSort` events. */
   key: string;
-  /** Visible header text. */
+  /**
+   * Visible header text. Required, and also the accessible name of a
+   * `header` slot: the slot is enhanced content, never a replacement, so a
+   * column can be labelled for assistive technology without documenting it
+   * twice.
+   */
   label: string;
   /** Whether the header offers sorting. Defaults to `true` when the table is sortable. */
   sortable?: boolean;
@@ -35,7 +40,32 @@ let tableIds = 0;
  * table.columns = [
  *   { key: 'name', label: 'Cliente' },
  *   { key: 'status', label: 'Estado' },
- * ];
+ * ]
+ * ```
+ *
+ * A column header can carry richer content than its text: a `<span
+ * slot="header-name">` child of the table replaces that column's label with
+ * anything, inside the sort button when the column is sortable. `label` stays
+ * required and stays the accessible name, so the header is never unlabelled
+ * for a screen reader. Only one element per column key; the first wins.
+ *
+ * Totals and other column-aligned footer content go in the `footer` slot as
+ * native `<tr><td>` cells, rendered inside a real `<tfoot>` so the cells line
+ * up with the columns and stay part of the table for assistive technology.
+ *
+ * ```html
+ * <ch-table label="Caja">
+ *   <span slot="header-name">Neto <small>sin IVA</small></span>
+ *   <tr><td>Aurora SpA</td><td>$12.400</td></tr>
+ *   <tr slot="footer"><td>Total</td><td>$16.300</td></tr>
+ * </ch-table>
+ * ```
+ *
+ * ```js
+ * table.columns = [
+ *   { key: 'name', label: 'Cliente' },
+ *   { key: 'total', label: 'Total neto' },
+ * ]
  * ```
  *
  * Columns come from the `columns` prop, like `ch-select`'s `options` — there is
@@ -97,12 +127,35 @@ export class ChTable {
    */
   @Prop({ reflect: true }) filtered = false;
 
+  /**
+   * Keys of the columns that were given `slot="header-<key>"` content. Kept as
+   * keys, not nodes: the content projects through a real `<slot>` in the shadow
+   * header, so only the presence of a slot name matters here.
+   */
+  @State() private overlayColumns: string[] = [];
+
+  /** Whether the `footer` slot carries content, so no empty `<tfoot>` renders. */
+  @State() private hasFooter = false;
+
   /** Emitted when a sortable header is activated. The consumer applies the sort. */
   @Event() chSort: EventEmitter<{ key: string; direction: ChTableSortDirection }>;
 
   @Watch('filtered')
   protected onFiltered(): void {
     this.measure();
+  }
+
+  @Watch('columns')
+  protected collectHeaders(): void {
+    const keys: string[] = [];
+    for (const element of Array.from(this.host.children)) {
+      const key = element.getAttribute('slot')?.replace(/^header-/, '');
+      if (key && !keys.includes(key)) {
+        keys.push(key);
+      }
+    }
+    this.overlayColumns = keys;
+    this.hasFooter = Array.from(this.host.children).some(child => child.getAttribute('slot') === 'footer');
   }
 
   @Watch('sortKey')
@@ -117,6 +170,10 @@ export class ChTable {
   @State() private rerender = false;
 
   private observer?: MutationObserver;
+
+  componentWillLoad() {
+    this.collectHeaders();
+  }
 
   componentDidLoad() {
     this.measure();
@@ -184,12 +241,35 @@ export class ChTable {
     this.handleSort(key);
   };
 
+  /**
+   * The column's label, replaced by the consumer's `slot="header-<key>"`
+   * content when there is any. The projection is a real `<slot>`, so the node
+   * stays a light-DOM child of the table and the shadow header falls back to
+   * the plain `label` when nothing was assigned.
+   *
+   * The header keeps `label` as its accessible name: the slotted content is
+   * visually hidden from assistive technology and the plain label is rendered
+   * alongside it, visually hidden too, so a rich header never leaves the
+   * column unnamed. `label` is required for exactly this reason.
+   */
+  private renderHeaderContent(column: ChTableSortColumn) {
+    if (!this.overlayColumns.includes(column.key)) {
+      return column.label;
+    }
+    return [
+      <span class="header__content" aria-hidden="true">
+        <slot name={`header-${column.key}`}>{column.label}</slot>
+      </span>,
+      <span class="visually-hidden">{column.label}</span>,
+    ];
+  }
+
   private renderHeaderCell(column: ChTableSortColumn) {
     const sortable = this.sortable && column.sortable !== false;
     if (!sortable) {
       return (
         <th scope="col" class="cell cell--header">
-          {column.label}
+          {this.renderHeaderContent(column)}
         </th>
       );
     }
@@ -199,7 +279,7 @@ export class ChTable {
     return (
       <th scope="col" class="cell cell--header" aria-sort={direction}>
         <button type="button" class="sort" onClick={() => this.handleSort(column.key)} onKeyDown={ev => this.handleHeaderKeydown(ev, column.key)}>
-          <span>{column.label}</span>
+          {this.renderHeaderContent(column)}
           <span class="sort__cue" aria-hidden="true">
             {this.sortCue(active)}
           </span>
@@ -222,6 +302,13 @@ export class ChTable {
             <thead>
               <tr>{this.columns.map(column => this.renderHeaderCell(column))}</tr>
             </thead>
+            {/* Only rendered when filled: an empty `<tfoot>` is a stray rule
+                under the last row and an extra node for assistive technology. */}
+            {this.hasFooter && (
+              <tfoot class="table__footer">
+                <slot name="footer"></slot>
+              </tfoot>
+            )}
             <tbody>
               <slot></slot>
             </tbody>

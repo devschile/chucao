@@ -77,4 +77,73 @@ describe('ch-table', () => {
 
     expect(root.shadowRoot.querySelector('.table__empty-message').textContent).toBe('No results for these filters.');
   });
+
+  it('renders no footer row unless the footer slot is filled', async () => {
+    const { root } = await render(<ch-table label="Pedidos" columns={columns} />);
+    await new Promise(resolve => setTimeout(resolve, 0));
+
+    expect(root.shadowRoot.querySelector('tfoot')).toBeNull();
+  });
+
+  it('renders a tfoot holding the footer slot when footer content is slotted', async () => {
+    const { root } = await render(
+      <ch-table label="Pedidos" columns={columns}>
+        <tr>
+          <td>Aurora SpA</td>
+          <td>En despacho</td>
+        </tr>
+        <tr slot="footer">
+          <td>Total</td>
+          <td>1</td>
+        </tr>
+      </ch-table>,
+    );
+    await new Promise(resolve => setTimeout(resolve, 0));
+
+    const tfoot = root.shadowRoot.querySelector('tfoot');
+    expect(tfoot).not.toBeNull();
+    expect(tfoot.querySelector('slot[name="footer"]')).not.toBeNull();
+    // A footer row is not a body row, so it must not count towards the body.
+    expect(root.classList.contains('table--empty')).toBe(false);
+  });
+
+  it('keeps the plain label as the accessible name and renders slotted header content', async () => {
+    const { root } = await render(
+      <ch-table label="Pedidos" columns={columns}>
+        <span slot="header-name">
+          Cliente <small>RUT</small>
+        </span>
+        <tr>
+          <td>Aurora SpA</td>
+          <td>En despacho</td>
+        </tr>
+      </ch-table>,
+    );
+    await new Promise(resolve => setTimeout(resolve, 0));
+
+    const [first, second] = Array.from(root.shadowRoot.querySelectorAll('th'));
+    // A real `header-<key>` slot projects the consumer's node, and its fallback
+    // is the plain label for the case where nothing was assigned.
+    const slot = first.querySelector('slot[name="header-name"]') as HTMLSlotElement;
+    expect(slot).not.toBeNull();
+    expect(slot.parentElement?.getAttribute('aria-hidden')).toBe('true');
+    expect(slot.textContent).toBe('Cliente');
+    // The unslotted column renders its label directly, with no slot at all.
+    expect(second.querySelector('slot')).toBeNull();
+    expect(second.textContent).toBe('Estado');
+  });
+
+  it('keeps slotted header content inside the sort button when the column sorts', async () => {
+    const { root } = await render(
+      <ch-table label="Pedidos" columns={columns} sortable>
+        <span slot="header-name">Cliente</span>
+      </ch-table>,
+    );
+    await new Promise(resolve => setTimeout(resolve, 0));
+
+    const button = root.shadowRoot.querySelector('th button') as HTMLButtonElement;
+    expect(button.querySelector('.header__content')).not.toBeNull();
+    expect(root.shadowRoot.querySelectorAll('button').length).toBe(1);
+    expect(root.shadowRoot.querySelector('th').getAttribute('aria-sort')).toBe('none');
+  });
 });

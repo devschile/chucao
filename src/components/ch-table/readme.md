@@ -27,7 +27,32 @@ decides. Sorting is controlled: the table reflects the `sortKey` and
 table.columns = [
   { key: 'name', label: 'Cliente' },
   { key: 'status', label: 'Estado' },
-];
+]
+```
+
+A column header can carry richer content than its text: a `<span
+slot="header-name">` child of the table replaces that column's label with
+anything, inside the sort button when the column is sortable. `label` stays
+required and stays the accessible name, so the header is never unlabelled
+for a screen reader. Only one element per column key; the first wins.
+
+Totals and other column-aligned footer content go in the `footer` slot as
+native `<tr><td>` cells, rendered inside a real `<tfoot>` so the cells line
+up with the columns and stay part of the table for assistive technology.
+
+```html
+<ch-table label="Caja">
+  <span slot="header-name">Neto <small>sin IVA</small></span>
+  <tr><td>Aurora SpA</td><td>$12.400</td></tr>
+  <tr slot="footer"><td>Total</td><td>$16.300</td></tr>
+</ch-table>
+```
+
+```js
+table.columns = [
+  { key: 'name', label: 'Cliente' },
+  { key: 'total', label: 'Total neto' },
+]
 ```
 
 Columns come from the `columns` prop, like `ch-select`'s `options` — there is
@@ -67,10 +92,11 @@ measured in real Chromium.
 
 ## Slots
 
-| Slot      | Description      |
-| --------- | ---------------- |
-|           | The default slot |
-| `"empty"` |                  |
+| Slot       | Description      |
+| ---------- | ---------------- |
+|            | The default slot |
+| `"empty"`  |                  |
+| `"footer"` |                  |
 
 
 ----------------------------------------------

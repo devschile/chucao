@@ -148,6 +148,10 @@ React, Vue, and Svelte integration.
 - Pass `label` to `ch-modal`, `ch-drawer`, `ch-button` (icon-only),
   `ch-input`, `ch-select`. A `ch-spinner` without a label is decorative.
 - Use `slot="trigger"` for `ch-tooltip` and `ch-modal` activators.
+- Put `ch-table` totals and other column-aligned footer rows in the
+  `footer` slot as native `<tr>` elements, and richer header content in a
+  `slot="header-<column-key>"` child — `label` stays required and stays the
+  accessible name.
 - Listen to `chClick`, `chChange`, `chInput` events.
 
 ### DON'T
