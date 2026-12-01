@@ -366,7 +366,7 @@ export const gallery = [
     tag: 'ch-table',
     category: 'contenido',
     description:
-      'Grilla de presentación sobre un <code>&lt;table&gt;</code> nativo: el componente dibuja la tabla y el encabezado, y tú entregas las filas como <code>&lt;tr&gt;</code> reales. Las columnas se pasan en <code>columns</code> (como <code>options</code> en <code>ch-select</code>); <code>sortable</code> vuelve clicable el encabezado y emite <code>chSort</code> con <code>{ key, direction }</code> — el orden lo aplicas tú. <code>sort-key</code> y <code>sort-direction</code> son controlados. Si no hay filas muestra <code>empty-state</code>; con el atributo <code>filtered</code> el mensaje cambia a &quot;sin resultados&quot;. Las filas deben crearse como nodos DOM, no como HTML dentro de la etiqueta.',
+      'Grilla de presentación sobre un <code>&lt;table&gt;</code> nativo: el componente dibuja la tabla y el encabezado, y tú entregas las filas como <code>&lt;tr&gt;</code> reales. Las columnas se pasan en <code>columns</code> (como <code>options</code> en <code>ch-select</code>); <code>sortable</code> vuelve clicable el encabezado y emite <code>chSort</code> con <code>{ key, direction }</code> — el orden lo aplicas tú. <code>sort-key</code> y <code>sort-direction</code> son controlados. Un encabezado acepta contenido más rico que el texto con un hijo <code>slot=&quot;header-&lt;key&gt;&quot;</code>: reemplaza la etiqueta de esa columna, y <code>label</code> sigue siendo el nombre accesible. Los totales van en el slot <code>footer</code> como <code>&lt;tr&gt;&lt;td&gt;</code> nativos dentro de un <code>&lt;tfoot&gt;</code> real, así quedan alineados con las columnas. Si no hay filas muestra <code>empty-state</code>; con el atributo <code>filtered</code> el mensaje cambia a &quot;sin resultados&quot;. Las filas deben crearse como nodos DOM, no como HTML dentro de la etiqueta.',
     demos: ['<ch-table id="demo-table" label="Pedidos" sortable sort-key="cliente" sort-direction="ascending"></ch-table>', '<div id="demo-table-log" class="event-log"></div>'],
     bindings: [{ id: 'demo-table', event: 'chSort', format: 'ev => `chSort: ${ev.detail.key} ${ev.detail.direction}`' }],
     init: `const table = document.getElementById('demo-table');
@@ -374,8 +374,17 @@ export const gallery = [
     table.columns = [
       { key: 'cliente', label: 'Cliente' },
       { key: 'estado', label: 'Estado' },
-      { key: 'total', label: 'Total' },
+      { key: 'total', label: 'Total neto' },
     ];
+    // Contenido de encabezado más rico que el texto plano: se reemplaza la
+    // etiqueta de esa columna, pero \`label\` sigue siendo el nombre accesible.
+    const caption = document.createElement('span');
+    caption.setAttribute('slot', 'header-total');
+    caption.textContent = 'Total ';
+    const unit = document.createElement('small');
+    unit.textContent = 'sin IVA';
+    caption.appendChild(unit);
+    table.appendChild(caption);
     const filas = [
       ['Aurora SpA', 'En despacho', '$12.400'],
       ['Bosque Ltda', 'Pendiente', '$3.900'],
@@ -390,6 +399,15 @@ export const gallery = [
       }
       table.appendChild(tr);
     }
+    // Fila de totales en un <tfoot> real, alineada con las columnas.
+    const totales = document.createElement('tr');
+    totales.setAttribute('slot', 'footer');
+    for (const celda of ['Total', '3 pedidos', '$64.300']) {
+      const td = document.createElement('td');
+      td.textContent = celda;
+      totales.appendChild(td);
+    }
+    table.appendChild(totales);
   }`,
   },
   {

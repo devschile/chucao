@@ -57,8 +57,9 @@ const COLUMNS = [
  * same rule and `ch-table` documents it.
  */
 function rows(cells: string[][]): HTMLTableRowElement[] {
-  return cells.map(values => {
+  return cells.map((values, rowIndex) => {
     const row = document.createElement('tr');
+    row.id = `body-${rowIndex}`;
     for (const value of values) {
       const cellEl = document.createElement('td');
       cellEl.textContent = value;
@@ -176,5 +177,61 @@ describe('ch-table', () => {
     const table = await mount('filtered', []);
 
     expect(table.shadowRoot.querySelector('.table__empty-message').textContent).toBe('No results for these filters.');
+  });
+
+  it('paints slotted header content and keeps the column accessible name its label', async () => {
+    await customElements.whenDefined('ch-table');
+    const table = document.createElement('ch-table') as HTMLElement & { columns: typeof COLUMNS };
+    table.setAttribute('label', 'Pedidos');
+    table.setAttribute('sortable', '');
+    table.columns = COLUMNS;
+    const richHeader = document.createElement('span');
+    richHeader.setAttribute('slot', 'header-name');
+    richHeader.id = 'rich-header';
+    richHeader.textContent = 'Cliente neto';
+    table.append(richHeader, ...ROWS());
+    document.body.append(table);
+    await settle();
+
+    const firstHeader = table.shadowRoot.querySelector('th') as HTMLElement;
+    const slotted = document.getElementById('rich-header') as HTMLElement;
+    // A slotted node stays a light-DOM child, so its own box is not the painted
+    // one: what has to be laid out is the header cell that hosts it.
+    expect(slotted.isConnected).toBe(true);
+    expect(firstHeader.contains(slotted)).toBe(true);
+    expect(firstHeader.getBoundingClientRect().width).toBeGreaterThan(0);
+    expect(firstHeader.querySelector('button')).not.toBeNull();
+
+    const nodes = await axNodes();
+    const columnHeaders = nodes.filter(node => node.role === 'columnheader').map(node => node.name);
+    expect(columnHeaders).toEqual(['Cliente', 'Estado']);
+  });
+
+  it('aligns footer cells with the columns inside a real tfoot', async () => {
+    await customElements.whenDefined('ch-table');
+    const table = document.createElement('ch-table') as HTMLElement & { columns: typeof COLUMNS };
+    table.setAttribute('label', 'Pedidos');
+    table.columns = COLUMNS;
+    const footerRow = document.createElement('tr');
+    footerRow.setAttribute('slot', 'footer');
+    footerRow.id = 'footer';
+    for (const value of ['Total', '2']) {
+      const cellEl = document.createElement('td');
+      cellEl.textContent = value;
+      footerRow.append(cellEl);
+    }
+    table.append(...ROWS(), footerRow);
+    document.body.append(table);
+    await settle();
+
+    expect(table.shadowRoot.querySelector('tfoot')).not.toBeNull();
+
+    const footerCells = Array.from(document.getElementById('footer').children);
+    const bodyCells = Array.from(document.getElementById('body-0').children);
+    expect(footerCells.map(cellEl => cellEl.getBoundingClientRect().left)).toEqual(bodyCells.map(cellEl => cellEl.getBoundingClientRect().left));
+
+    const nodes = await axNodes();
+    const cellNames = nodes.filter(node => node.role === 'cell').map(node => node.name);
+    expect(cellNames).toContain('Total');
   });
 });

@@ -70,6 +70,29 @@
   background: var(--color-surface-hover);
 }
 
+/* A slotted header element replaced the column label. It sits inside the sort
+ * button, so it must stay inline-level and never become a second focusable
+ * stop or steal the click target from the button. `aria-hidden` on the wrapper
+ * keeps the column's accessible name its plain `label`. */
+.header__content {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--spacing-xs);
+}
+
+/* Totals read as a conclusion to the rows, not as another row: heavier weight
+ * and a rule above, both from tokens so they follow the theme. */
+.table__footer .cell,
+.table__footer td,
+.table__footer th {
+  padding: var(--spacing-md) var(--spacing-lg);
+  text-align: left;
+  vertical-align: top;
+  font-weight: var(--typography-weight-semibold);
+  border-top: var(--border-width) solid var(--color-border-default);
+  border-bottom: 0;
+}
+
 /* The last body row loses its rule; the scroll box border closes the table. */
 tbody tr:last-child td {
   border-bottom: 0;
