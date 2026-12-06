@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [2.14.0](https://github.com/devschile/chucao/compare/2.13.0...2.14.0) (2026-12-06)
+
+### Features
+
+* **ch-combobox:** commit typed values with allowCustom ([#172](https://github.com/devschile/chucao/issues/172)) ([9b56cf2](https://github.com/devschile/chucao/commit/9b56cf28c8954e9d53179c258a013d13be572ba9)), closes [#154](https://github.com/devschile/chucao/issues/154)
+* **skill:** publish @devschile/chucao-skill agent skill ([#166](https://github.com/devschile/chucao/issues/166)) ([c006e22](https://github.com/devschile/chucao/commit/c006e22d585a695a0810471dfefd293a9c394100))
+
+### Bug Fixes
+
+* **release-mcp:** write the npm token where pnpm publish reads it ([#167](https://github.com/devschile/chucao/issues/167)) ([1bf1ec9](https://github.com/devschile/chucao/commit/1bf1ec98fe1ad809efa584e6f7514249e9debe5c))
+
 ## [2.13.0](https://github.com/devschile/chucao/compare/2.12.0...2.13.0) (2026-12-06)
 
 ### Features
