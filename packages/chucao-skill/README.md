@@ -4,10 +4,10 @@
 
 ## Install
 
-Install a published version from its npm tarball URL. Replace `0.1.0` with the version you want:
+Install a published version from its npm tarball URL. Replace `0.1.1` with the version you want:
 
 ```sh
-npx skills add https://registry.npmjs.org/@devschile/chucao-skill/-/chucao-skill-0.1.0.tgz
+npx skills add https://registry.npmjs.org/@devschile/chucao-skill/-/chucao-skill-0.1.1.tgz
 ```
 
 To track the version in the repository instead:
