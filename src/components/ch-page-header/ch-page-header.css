@@ -12,6 +12,23 @@
   border-bottom: var(--border-width) solid var(--border);
 }
 
+:host([sticky]) {
+  position: sticky;
+  top: var(--ch-page-header-top, 0px);
+  z-index: var(--ch-page-header-z-index, 1);
+  background: var(--surface);
+  background: color-mix(in oklab, var(--surface) 80%, transparent);
+  backdrop-filter: blur(var(--effect-blur));
+}
+
+:host([bleed]) {
+  margin-inline: calc(-1 * var(--ch-page-header-bleed, 0px));
+}
+
+:host([bleed]) .header {
+  padding-inline: var(--ch-page-header-bleed, 0px);
+}
+
 .header-text {
   display: flex;
   flex-direction: column;
@@ -72,8 +89,19 @@
     flex-direction: column;
   }
 
+  .header-text {
+    flex-basis: auto;
+  }
+
   .header-actions {
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :host([sticky]) {
+    background: linear-gradient(var(--surface), var(--surface)) var(--color-background-base);
+    backdrop-filter: none;
   }
 }
 

@@ -71,4 +71,14 @@ describe('ch-page-header', () => {
 
     expect(root.shadowRoot.querySelector('.header').className).toContain('header--stacked');
   });
+
+  it('reflects sticky and bleed without adding a landmark', async () => {
+    const { root } = await render(<ch-page-header title="Proyectos" sticky={true} bleed={true}></ch-page-header>);
+
+    expect(root.hasAttribute('sticky')).toBe(true);
+    expect(root.hasAttribute('bleed')).toBe(true);
+    expect(root.hasAttribute('role')).toBe(false);
+    expect(root.shadowRoot.querySelector('.header').tagName).toBe('DIV');
+    expect(root.shadowRoot.querySelector('.header').hasAttribute('role')).toBe(false);
+  });
 });

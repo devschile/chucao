@@ -12,6 +12,9 @@ export type ChPageHeaderHeadingLevel = 'h1' | 'h2' | 'h3';
  * here the level is explicit and defaults to `h1`. The actions wrap rather than
  * push the page sideways at 390px, and the DOM order keeps the heading before
  * the actions so reading and focus order still start with the title.
+ *
+ * With `sticky`, the host uses `position: sticky` at the top of the scroll
+ * container. The consumer sets up that container.
  */
 @Component({
   tag: 'ch-page-header',
@@ -47,6 +50,20 @@ export class ChPageHeader {
    * actions are too wide to sit on the same row even after wrapping.
    */
   @Prop() actionsStacked = false;
+
+  /**
+   * Pins the header to the top of its scroll container with a blurred backdrop.
+   * Set `--ch-page-header-top` (default `0px`) to leave room for a fixed app bar.
+   * Set `--ch-page-header-z-index` (default `1`) to adjust the stacking order.
+   */
+  @Prop({ reflect: true }) sticky = false;
+
+  /**
+   * Lets the header reach past the scroll container's inline padding while
+   * keeping its content aligned. Set `--ch-page-header-bleed` to that padding
+   * amount; the default bleed is `0`.
+   */
+  @Prop({ reflect: true }) bleed = false;
 
   render() {
     const Heading = this.headingLevel;
