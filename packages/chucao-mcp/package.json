@@ -1,6 +1,6 @@
 {
   "name": "@devschile/chucao-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Read-only stdio MCP server for the Chucao design system",
   "type": "module",
   "bin": {
