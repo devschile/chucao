@@ -139,6 +139,59 @@ import '@devschile/chucao/dist/chucao/chucao.esm.js';
 See [`using-the-library.md`](using-the-library.md) for standalone imports,
 React, Vue, and Svelte integration.
 
+### Agent skill
+
+[`@devschile/chucao-skill`](https://github.com/devschile/chucao/tree/main/packages/chucao-skill) packages
+the Chucao rules as a short `SKILL.md` with task-specific references. It does not install the UI
+library. The [`llms.txt` index](https://devschile.github.io/chucao/llms.txt) also links to this guide and
+the published component documentation.
+
+Use the versioned npm tarball URL after that version is published (replace `0.1.0` with your chosen version), or install directly from the repository:
+
+```sh
+npx skills add https://registry.npmjs.org/@devschile/chucao-skill/-/chucao-skill-0.1.0.tgz
+npx skills add https://github.com/devschile/chucao/tree/main/packages/chucao-skill
+```
+
+Use one of the commands above. `skills add` does not resolve a bare npm package name.
+To manage the skill as an npm dependency instead:
+
+```sh
+npm install -D @devschile/chucao-skill
+npx skills sync -y
+```
+
+### Claude Code
+
+Append `-a claude-code` to the `skills add` or `skills sync` command. Ask Claude to use
+`chucao-skill` when generating Chucao UI.
+
+### Cursor
+
+Append `-a cursor` to the `skills add` or `skills sync` command. If you prefer to
+invoke the installed skill from a Cursor rule, add `.cursor/rules/chucao.mdc`:
+
+```mdc
+---
+description: Build or review UI using Chucao
+alwaysApply: false
+---
+
+Read .agents/skills/chucao-skill/SKILL.md before generating Chucao UI. Use its
+reference links only when the task calls for them.
+```
+
+### GitHub Copilot
+
+Append `-a github-copilot` to the `skills add` or `skills sync` command. Refer to
+`chucao-skill` in your prompt; for example, “Use chucao-skill to build a settings
+card with Chucao tokens.”
+
+### Live lookups
+
+The skill contains authored rules, not a live API. For live component, token, and
+documentation lookups, see the read-only [`@devschile/chucao-mcp` server (issue #60)](https://github.com/devschile/chucao/issues/60).
+
 ## Prompt guide
 
 ### DO
@@ -147,7 +200,8 @@ React, Vue, and Svelte integration.
 - Reference tokens via `var(--token-name)`.
 - Pass `label` to `ch-modal`, `ch-drawer`, `ch-button` (icon-only),
   `ch-input`, `ch-select`. A `ch-spinner` without a label is decorative.
-- Use `slot="trigger"` for `ch-tooltip` and `ch-modal` activators.
+- Use `slot="trigger"` for `ch-tooltip`. Open `ch-modal` from an external
+  control by setting its `open` property.
 - Put `ch-table` totals and other column-aligned footer rows in the
   `footer` slot as native `<tr>` elements, and richer header content in a
   `slot="header-<column-key>"` child — `label` stays required and stays the
@@ -156,7 +210,7 @@ React, Vue, and Svelte integration.
 
 ### DON'T
 
-- Invent tags: `<chucao-button>`, `<stencil-button>`, `<ch-icon>` do not
+- Invent tags: `<chucao-button>`, `<stencil-button>`, `<ch-magic-card>` do not
   exist.
 - Leave an unnamed `ch-modal`, `ch-drawer` or icon-only `ch-button`: development builds warn.
 - Hardcode colors or spacing values — use `var(--color-*)`,
@@ -194,12 +248,3 @@ APIs, `list_tokens` and `get_tokens` to look up CSS variables, and
 theme; pass `{"theme":"light"}` for the light theme. The server reads these
 artifacts from its installed `@devschile/chucao` dependency and does not contact
 a remote service.
-
-## AI surfaces (planned)
-
-The following surfaces are planned but not yet available:
-
-- **`llms.txt`** — machine-readable index of this documentation
-  ([#56](https://github.com/devschile/chucao/issues/56)).
-- **Agent skill** — installable via `npx skills add`
-  ([#59](https://github.com/devschile/chucao/issues/59)).

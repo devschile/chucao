@@ -1,0 +1,49 @@
+name: Release agent skill
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-skill
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.17.0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify the skill
+        run: pnpm run generate:skill --check
+
+      - name: Publish the skill if this version is not on npm yet
+        working-directory: packages/chucao-skill
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./package.json').version")
+          if npm view "@devschile/chucao-skill@$version" version >/dev/null 2>&1; then
+            echo "already published, skipping"
+          else
+            test -n "${NODE_AUTH_TOKEN:-}" || { echo "::error::NPM_TOKEN is empty or missing"; exit 1; }
+            printf '%s\n' '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}' > "$RUNNER_TEMP/chucao-skill.npmrc"
+            NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/chucao-skill.npmrc" pnpm publish --no-git-checks --access public
+          fi
