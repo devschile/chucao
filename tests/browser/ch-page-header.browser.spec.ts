@@ -1,10 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cdp } from 'vitest/browser';
+import '/dist/chucao/chucao.css';
 import '/dist/components/ch-page-header.js';
 
 async function mount(attributes = '') {
   const scrollport = document.createElement('div');
-  scrollport.style.cssText = 'height: 240px; overflow: auto; padding-inline: 24px; --surface: #204060; --effect-blur: 10px; --spacing-2xl: 16px;';
+  scrollport.style.cssText = 'height: 240px; overflow: auto; padding-inline: 24px;';
   scrollport.innerHTML = `
     <ch-page-header title="Projects" ${attributes}></ch-page-header>
     <div style="height: 800px">Content</div>
@@ -15,9 +16,17 @@ async function mount(attributes = '') {
   return { scrollport, header };
 }
 
+function alphaOf(color: string) {
+  const context = document.createElement('canvas').getContext('2d');
+  context.fillStyle = color;
+  context.fillRect(0, 0, 1, 1);
+  return context.getImageData(0, 0, 1, 1).data[3] / 255;
+}
+
 describe('ch-page-header app bar', () => {
   afterEach(async () => {
     document.body.innerHTML = '';
+    document.documentElement.removeAttribute('data-theme');
     await cdp().send('Emulation.setEmulatedMedia', { features: [] });
   });
 
@@ -94,13 +103,15 @@ describe('ch-page-header app bar', () => {
     expect(header.shadowRoot.querySelector('h1').getBoundingClientRect().left).toBeCloseTo(scrollport.lastElementChild.getBoundingClientRect().left);
   });
 
-  it('uses an opaque backdrop with reduced transparency', async () => {
+  it.each(['dark', 'light'])('uses an opaque backdrop with reduced transparency in the %s theme', async theme => {
+    document.documentElement.dataset.theme = theme;
     await cdp().send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }] });
     expect(matchMedia('(prefers-reduced-transparency: reduce)').matches).toBe(true);
     const { header } = await mount('sticky');
     const style = getComputedStyle(header);
 
-    expect(style.backgroundColor).toBe('rgb(32, 64, 96)');
+    expect(alphaOf(style.getPropertyValue('--surface'))).toBeLessThan(1);
+    expect(alphaOf(style.backgroundColor)).toBe(1);
     expect(style.backdropFilter).toBe('none');
   });
 

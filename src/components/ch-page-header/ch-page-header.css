@@ -96,7 +96,7 @@
 
 @media (prefers-reduced-transparency: reduce) {
   :host([sticky]) {
-    background: var(--surface);
+    background: linear-gradient(var(--surface), var(--surface)) var(--color-background-base);
     backdrop-filter: none;
   }
 }

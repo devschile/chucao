@@ -316,6 +316,16 @@ section > p.lead {
   min-width: 0;
 }
 
+.page-header-demo {
+  max-block-size: 12rem;
+}
+
+@media (max-width: 30rem) {
+  .page-header-demo {
+    max-block-size: 28rem;
+  }
+}
+
 .comp-code {
   margin: 0;
   font-family: var(--font-heading);
