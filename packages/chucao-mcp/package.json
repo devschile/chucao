@@ -23,6 +23,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "check:bin": "bash scripts/check-bin.sh",
     "test": "vitest run"
   },
   "dependencies": {

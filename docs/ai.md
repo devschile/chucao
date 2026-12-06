@@ -168,7 +168,8 @@ React, Vue, and Svelte integration.
 
 ## MCP server
 
-Use Node.js 24 or later to run Chucao's read-only stdio MCP server:
+Chucao's read-only stdio MCP server requires Node.js 24 or newer. It exits
+with an error on older versions.
 
 ```sh
 npx -y @devschile/chucao-mcp
@@ -188,8 +189,9 @@ For clients that accept an `mcpServers` configuration:
 ```
 
 Use `list_components` and `get_component` to discover valid tags and their
-APIs, `list_tokens` and `get_tokens` to look up default-theme CSS variables,
-and `search_docs` to find relevant passages. The server reads these artifacts
+APIs, `list_tokens` and `get_tokens` to look up CSS variables, and
+`search_docs` to find relevant passages. Both token tools default to the dark
+theme; pass `{"theme":"light"}` for the light theme. The server reads these artifacts
 from its installed `@devschile/chucao` dependency and does not contact a remote
 service.
 

@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
+import { createRequire, findPackageJSON } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 
 const libraryName = '@devschile/chucao';
@@ -16,11 +16,22 @@ export function libraryRoot() {
     if (existsSync(join(checkout, 'pnpm-workspace.yaml')) && existsSync(join(checkout, 'src/components'))) {
       return checkout;
     }
+    if (error.code === 'ERR_PACKAGE_PATH_NOT_EXPORTED') {
+      const manifest = findPackageJSON(libraryName, import.meta.url);
+      if (manifest) {
+        return dirname(manifest);
+      }
+    }
     throw new Error(`Could not resolve the ${libraryName} documentation package`, { cause: error });
   }
 }
 
 const componentReadme = (name: string) => `src/components/${name}/readme.md`;
+const tokenFiles = {
+  dark: { css: 'src/tokens/tokens.css', descriptions: 'chucao-tokens.json' },
+  light: { css: 'src/global/themes/light.css', descriptions: 'chucao-tokens.light.json' },
+};
+type Theme = keyof typeof tokenFiles;
 
 function sections(markdown: string, levels: RegExp) {
   const result = [{ heading: '', lines: [] as string[] }];
@@ -94,13 +105,20 @@ function tokenDescriptions(node: unknown, path: string[] = [], descriptions = ne
 
 export function createCatalog(root: string) {
   const read = (file: string) => readFileSync(join(root, file), 'utf8');
-  const listComponents = () =>
-    readdirSync(join(root, 'src/components'), { withFileTypes: true })
+  const listComponents = () => {
+    const path = join(root, 'src/components');
+    const entries = existsSync(path) ? readdirSync(path, { withFileTypes: true }) : [];
+    const names = entries
       .filter(entry => entry.isDirectory() && entry.name.startsWith('ch-') && existsSync(join(root, componentReadme(entry.name))))
       .map(entry => entry.name)
       .toSorted();
+    if (names.length === 0) {
+      throw new Error('The installed @devschile/chucao has no component readmes; upgrade to >=2.13.0.');
+    }
+    return names;
+  };
 
-  const tokenValues = () => [...read('src/tokens/tokens.css').matchAll(/^\s*(--[a-z0-9-]+):\s*([^;]+);/gm)].map(([, name, value]) => ({ name, value: value.trim() }));
+  const tokenValues = (theme: Theme) => [...read(tokenFiles[theme].css).matchAll(/^\s*(--[a-z0-9-]+):\s*([^;]+);/gm)].map(([, name, value]) => ({ name, value: value.trim() }));
 
   return {
     listComponents,
@@ -111,12 +129,12 @@ export function createCatalog(root: string) {
       }
       return { name, ...componentDetails(read(componentReadme(name))) };
     },
-    listTokens() {
-      return tokenValues().map(({ name }) => name);
+    listTokens(theme: Theme = 'dark') {
+      return tokenValues(theme).map(({ name }) => name);
     },
-    getTokens(name?: string) {
-      const descriptions = tokenDescriptions(JSON.parse(read('chucao-tokens.json')));
-      const tokens = tokenValues().map(({ name: tokenName, value }) => ({ name: tokenName, value, description: descriptions.get(tokenName) ?? null }));
+    getTokens(name?: string, theme: Theme = 'dark') {
+      const descriptions = tokenDescriptions(JSON.parse(read(tokenFiles[theme].descriptions)));
+      const tokens = tokenValues(theme).map(({ name: tokenName, value }) => ({ name: tokenName, value, description: descriptions.get(tokenName) ?? null }));
       if (name === undefined) {
         return tokens;
       }
@@ -149,7 +167,7 @@ export function createCatalog(root: string) {
           const start = Math.max(0, index - 60);
           const end = start + Math.max(200, needle.length + 60);
           const snippet = body ? `${start > 0 ? '…' : ''}${body.slice(start, end)}${end < body.length ? '…' : ''}` : heading;
-          return [{ file, heading, snippet, headingMatch }];
+          return [{ file, heading: heading || 'Overview', snippet, headingMatch }];
         }),
       );
       return matches
