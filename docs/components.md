@@ -402,3 +402,23 @@ identified and documented these conventions.
   CTAs), or style the internal element via `ch-link::part(link)`.
   `ch-divider` renders a native `<hr>` with
   `horizontal` (default) / `vertical` orientations and `aria-orientation`.
+
+## Page header
+
+`ch-page-header` is a regular heading block by default. Add `sticky` to pin it
+within a scroll container you size and make scrollable. The backdrop is
+translucent and blurred unless the user prefers reduced transparency or motion.
+Set `--ch-page-header-top` (default `0`) on the header if it needs to sit below
+another app bar.
+
+Add `bleed` and set `--ch-page-header-bleed` to the container's inline padding
+(default `0`). The header reaches the container edges while its title and
+actions stay aligned with the content below it. The two props can be used
+independently and do not change the heading level or add a landmark.
+
+```html
+<div style="max-block-size: 20rem; overflow: auto; padding-inline: var(--spacing-2xl)">
+  <ch-page-header title="Projects" sticky bleed style="--ch-page-header-bleed: var(--spacing-2xl)"></ch-page-header>
+  <div style="min-block-size: 30rem">Project list</div>
+</div>
+```
