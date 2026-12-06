@@ -5,6 +5,10 @@ on:
 
 permissions:
   contents: read
+  # Trusted Publishing: `pnpm publish` exchanges this OIDC token for a
+  # short-lived npm credential, so no NPM_TOKEN secret is involved. npm
+  # refuses the exchange without it and falls back to stored credentials.
+  id-token: write
 
 concurrency:
   group: release-mcp
@@ -57,21 +61,14 @@ jobs:
 
       - name: Publish MCP if this version is not on npm yet
         working-directory: packages/chucao-mcp
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           set -euo pipefail
           version=$(node -p "require('./package.json').version")
           if npm view "@devschile/chucao-mcp@$version" version >/dev/null 2>&1; then
             echo "already published, skipping"
           else
-            # `pnpm publish` runs from this package directory, so `setup-node`'s
-            # generated .npmrc ($NPM_CONFIG_USERCONFIG, in $RUNNER_TEMP) is not
-            # where it looks: a subdirectory publish did not pick up the token
-            # and npm answered the PUT with 404. Write it to $HOME/.npmrc the
-            # same way release.yml does.
-            test -n "${NODE_AUTH_TOKEN:-}" || { echo "::error::NPM_TOKEN is empty or missing"; exit 1; }
-            printf '//registry.npmjs.org/:_authToken=%s\n' "$NODE_AUTH_TOKEN" >> "$HOME/.npmrc"
-            npm whoami
+            # Authenticates with Trusted Publishing: `id-token: write` above
+            # lets pnpm trade the workflow's OIDC token for a short-lived npm
+            # credential, so there is no stored secret to leak or expire.
             pnpm publish --no-git-checks --access public
           fi
