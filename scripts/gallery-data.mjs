@@ -169,20 +169,24 @@ export const gallery = [
     tag: 'ch-combobox',
     category: 'formularios',
     description:
-      'Campo de texto que filtra una lista de opciones y confirma una elección. Un solo componente cubre selección simple y múltiple: <code>multiple</code> cambia el valor a arreglo, muestra chips removibles y mantiene la lista abierta tras cada elección. Filtra localmente lo que recibe por <code>options</code> — nunca ordena ni pide datos; emite <code>chFilter</code> con la consulta cruda para filtrar en remoto, y <code>chChange</code> al confirmar. Participa de formularios.',
+      'Campo de texto que filtra una lista de opciones y confirma una elección. Un solo componente cubre selección simple y múltiple: <code>multiple</code> cambia el valor a arreglo, muestra chips removibles y mantiene la lista abierta tras cada elección. Con <code>allowCustom</code> acepta texto libre: lo escrito que no coincide con ninguna opción se confirma con Enter (y al salir del campo, en modo simple) y se emite <code>chCustom</code> para distinguir un valor nuevo de una opción elegida. Filtra localmente lo que recibe por <code>options</code> — nunca ordena ni pide datos; emite <code>chFilter</code> con la consulta cruda para filtrar en remoto, y <code>chChange</code> al confirmar. Participa de formularios.',
     demos: [
       '<ch-combobox id="demo-combobox" label="Cliente" placeholder="Escribe para filtrar"></ch-combobox>',
       '<ch-combobox id="demo-combobox-multi" label="Clientes" multiple placeholder="Agrega clientes"></ch-combobox>',
+      '<ch-combobox id="demo-combobox-custom" label="Proveedor (acepta valores nuevos)" allow-custom placeholder="Escribe y pulsa Enter"></ch-combobox>',
       '<div id="demo-combobox-log" class="event-log"></div>',
     ],
-    bindings: [{ id: 'demo-combobox', event: 'chChange', format: 'ev => `chChange: ${ev.detail}`' }],
+    bindings: [
+      { id: 'demo-combobox', event: 'chChange', format: 'ev => `chChange: ${ev.detail}`' },
+      { id: 'demo-combobox-custom', event: 'chCustom', format: 'ev => `chCustom: ${ev.detail}`' },
+    ],
     init: `const clientes = [
       { label: 'Aurora SpA', value: 'aurora' },
       { label: 'Bosque Ltda', value: 'bosque' },
       { label: 'Cóndor SpA', value: 'condor' },
       { label: 'Delta Servicios', value: 'delta' },
     ];
-  for (const id of ['demo-combobox', 'demo-combobox-multi']) {
+  for (const id of ['demo-combobox', 'demo-combobox-multi', 'demo-combobox-custom']) {
     const combo = document.getElementById(id);
     if (combo) combo.options = clientes;
   }`,

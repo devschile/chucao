@@ -9,50 +9,50 @@ and code generators.
 Chucao exposes exactly 42 components. Nothing else exists — do not invent
 tags.
 
-| Tag                    | Purpose                                      |
-| ---------------------- | -------------------------------------------- |
-| `ch-accordion`         | Collapsible content sections                 |
-| `ch-alert`             | Status messages (default, positive, warning) |
-| `ch-badge`             | Small status indicators                      |
-| `ch-button`            | Interactive button                           |
-| `ch-card`              | Content container                            |
-| `ch-checkbox`          | Checkbox input                               |
-| `ch-cluster`           | Horizontal wrapping flow                     |
-| `ch-combobox`          | Filterable picker, single or multiple        |
-| `ch-copy-button`       | Copies `value` to the clipboard              |
-| `ch-confirm-dialog`    | Confirmation over `ch-modal`, one outcome    |
-| `ch-description-list`  | Label/value pairs on a native `<dl>`         |
-| `ch-divider`           | Visual separator                             |
-| `ch-drawer`            | Sliding side panel                           |
-| `ch-emoji`             | Inline emoji from the devsChile CDN          |
-| `ch-file-upload`       | File picker with drag & drop zone            |
-| `ch-empty-state`       | Empty / no-results block                     |
-| `ch-grid`              | Responsive equal-cell grid                   |
-| `ch-icon`              | Single Lucide glyph                          |
-| `ch-icon-button`       | Icon-only button, label required             |
-| `ch-input`             | Text input field                             |
-| `ch-link`              | Hyperlink                                    |
-| `ch-menu`              | Action menu behind a trigger                 |
-| `ch-modal`             | Dialog overlay                               |
-| `ch-number-input`      | Numeric input with canonical value (CLP)     |
-| `ch-otp-input`         | One-time code input, single field            |
-| `ch-pagination`        | Controlled pager: prev/next and range        |
-| `ch-page-header`       | Page title, description and actions          |
-| `ch-radio`             | Radio button                                 |
-| `ch-segmented-control` | Compact segmented selector                   |
-| `ch-select`            | Dropdown select                              |
-| `ch-skeleton`          | Loading placeholder                          |
-| `ch-spinner`           | Loading indicator                            |
-| `ch-stat`              | Dashboard metric with a tonal sign cue       |
-| `ch-stack`             | Vertical flow                                |
-| `ch-switch`            | Toggle switch                                |
-| `ch-table`             | Data grid over a native `<table>`            |
-| `ch-tabs`              | Tabbed interface                             |
-| `ch-textarea`          | Multiline text input                         |
-| `ch-timeline`          | Chronological history on a native `<ol>`     |
-| `ch-toast`             | Transient notification, lives in a region    |
-| `ch-toast-region`      | Fixed mount point for `ch-toast`             |
-| `ch-tooltip`           | Contextual help text                         |
+| Tag                    | Purpose                                        |
+| ---------------------- | ---------------------------------------------- |
+| `ch-accordion`         | Collapsible content sections                   |
+| `ch-alert`             | Status messages (default, positive, warning)   |
+| `ch-badge`             | Small status indicators                        |
+| `ch-button`            | Interactive button                             |
+| `ch-card`              | Content container                              |
+| `ch-checkbox`          | Checkbox input                                 |
+| `ch-cluster`           | Horizontal wrapping flow                       |
+| `ch-combobox`          | Filterable picker, single, multiple, free text |
+| `ch-copy-button`       | Copies `value` to the clipboard                |
+| `ch-confirm-dialog`    | Confirmation over `ch-modal`, one outcome      |
+| `ch-description-list`  | Label/value pairs on a native `<dl>`           |
+| `ch-divider`           | Visual separator                               |
+| `ch-drawer`            | Sliding side panel                             |
+| `ch-emoji`             | Inline emoji from the devsChile CDN            |
+| `ch-file-upload`       | File picker with drag & drop zone              |
+| `ch-empty-state`       | Empty / no-results block                       |
+| `ch-grid`              | Responsive equal-cell grid                     |
+| `ch-icon`              | Single Lucide glyph                            |
+| `ch-icon-button`       | Icon-only button, label required               |
+| `ch-input`             | Text input field                               |
+| `ch-link`              | Hyperlink                                      |
+| `ch-menu`              | Action menu behind a trigger                   |
+| `ch-modal`             | Dialog overlay                                 |
+| `ch-number-input`      | Numeric input with canonical value (CLP)       |
+| `ch-otp-input`         | One-time code input, single field              |
+| `ch-pagination`        | Controlled pager: prev/next and range          |
+| `ch-page-header`       | Page title, description and actions            |
+| `ch-radio`             | Radio button                                   |
+| `ch-segmented-control` | Compact segmented selector                     |
+| `ch-select`            | Dropdown select                                |
+| `ch-skeleton`          | Loading placeholder                            |
+| `ch-spinner`           | Loading indicator                              |
+| `ch-stat`              | Dashboard metric with a tonal sign cue         |
+| `ch-stack`             | Vertical flow                                  |
+| `ch-switch`            | Toggle switch                                  |
+| `ch-table`             | Data grid over a native `<table>`              |
+| `ch-tabs`              | Tabbed interface                               |
+| `ch-textarea`          | Multiline text input                           |
+| `ch-timeline`          | Chronological history on a native `<ol>`       |
+| `ch-toast`             | Transient notification, lives in a region      |
+| `ch-toast-region`      | Fixed mount point for `ch-toast`               |
+| `ch-tooltip`           | Contextual help text                           |
 
 ## Rules
 
@@ -85,6 +85,7 @@ event they wrap:
 | `ch-select`            | `chChange`    | Selection changed     |
 | `ch-combobox`          | `chChange`    | Value committed       |
 | `ch-combobox`          | `chFilter`    | Query typed           |
+| `ch-combobox`          | `chCustom`    | Typed value committed |
 | `ch-checkbox`          | `chChange`    | Checked state changed |
 | `ch-switch`            | `chChange`    | Toggled               |
 | `ch-radio`             | `chChange`    | Selected              |

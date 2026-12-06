@@ -45,11 +45,12 @@ customElements.whenDefined('ch-combobox').then(() => {
     { label: 'Cóndor SpA', value: 'condor' },
     { label: 'Delta Servicios', value: 'delta' },
   ];
-  for (const id of ['demo-combobox', 'demo-combobox-multi']) {
+  for (const id of ['demo-combobox', 'demo-combobox-multi', 'demo-combobox-custom']) {
     const combo = document.getElementById(id);
     if (combo) combo.options = clientes;
   }
   bind('demo-combobox', [{ name: 'chChange', format: ev => `chChange: ${ev.detail}` }]);
+  bind('demo-combobox-custom', [{ name: 'chCustom', format: ev => `chCustom: ${ev.detail}` }]);
 });
 
 customElements.whenDefined('ch-copy-button').then(() => {

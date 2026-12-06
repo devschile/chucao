@@ -21,7 +21,7 @@ Open the linked generated README for the component you use to confirm the curren
 - [`ch-card`](https://devschile.github.io/chucao/components/ch-card/): Content container
 - [`ch-checkbox`](https://devschile.github.io/chucao/components/ch-checkbox/): Checkbox input
 - [`ch-cluster`](https://devschile.github.io/chucao/components/ch-cluster/): Horizontal wrapping flow
-- [`ch-combobox`](https://devschile.github.io/chucao/components/ch-combobox/): Filterable picker, single or multiple
+- [`ch-combobox`](https://devschile.github.io/chucao/components/ch-combobox/): Filterable picker, single, multiple, free text
 - [`ch-confirm-dialog`](https://devschile.github.io/chucao/components/ch-confirm-dialog/): Confirmation over `ch-modal`, one outcome
 - [`ch-copy-button`](https://devschile.github.io/chucao/components/ch-copy-button/): Copies `value` to the clipboard
 - [`ch-description-list`](https://devschile.github.io/chucao/components/ch-description-list/): Label/value pairs on a native `<dl>`
