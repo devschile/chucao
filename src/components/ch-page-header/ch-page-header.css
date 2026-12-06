@@ -89,6 +89,10 @@
     flex-direction: column;
   }
 
+  .header-text {
+    flex-basis: auto;
+  }
+
   .header-actions {
     width: 100%;
   }

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cdp } from 'vitest/browser';
+import { cdp, page } from 'vitest/browser';
 import '/dist/chucao/chucao.css';
 import '/dist/components/ch-page-header.js';
 
@@ -66,6 +66,23 @@ describe('ch-page-header app bar', () => {
     expect(stickyTitle.top).toBe(stickyBox.top);
     expect(stickyBox.width).toBeCloseTo(defaultBox.width);
     expect(stickyBox.height).toBeCloseTo(defaultBox.height);
+  });
+
+  it('sizes the default and sticky headers to their content at 390px', async () => {
+    const viewport = { width: innerWidth, height: innerHeight };
+    await page.viewport(390, 800);
+    try {
+      const headers = await Promise.all(['', 'sticky'].map(attributes => mount(`description="Recently updated" ${attributes}`)));
+      for (const { header } of headers) {
+        const text = header.shadowRoot.querySelector('.header-text');
+        const linesHeight = Array.from(text.children).reduce((height, line) => height + line.getBoundingClientRect().height, 0);
+
+        expect(text.getBoundingClientRect().height).toBeCloseTo(linesHeight + parseFloat(getComputedStyle(text).rowGap));
+        expect(header.getBoundingClientRect().height).toBeLessThan(120);
+      }
+    } finally {
+      await page.viewport(viewport.width, viewport.height);
+    }
   });
 
   it('keeps the title aligned with the content when sticky bleed has no override', async () => {
