@@ -58,6 +58,14 @@ export class ChCombobox {
   /** Whether the user can pick more than one option. */
   @Prop({ reflect: true }) multiple = false;
 
+  /**
+   * Whether typed text that matches no option can be committed as a value.
+   *
+   * The value keeps the raw text, so `labelFor` falls back to it; consumers
+   * tell a picked option from a typed one with `chCustom`.
+   */
+  @Prop({ reflect: true }) allowCustom = false;
+
   /** Placeholder shown while the field is empty. */
   @Prop() placeholder?: string;
 
@@ -93,6 +101,13 @@ export class ChCombobox {
 
   /** Emitted as the user types, with the raw query, so a consumer can filter remotely. */
   @Event() chFilter: EventEmitter<string>;
+
+  /**
+   * Emitted right after `chChange` when the value committed was typed rather
+   * than picked. The payload is the typed text, trimmed; on blur it is emitted
+   * only if that value is not already committed.
+   */
+  @Event() chCustom: EventEmitter<string>;
 
   /** The committed values as an array, whatever the mode. */
   private get selected(): string[] {
@@ -198,7 +213,7 @@ export class ChCombobox {
     this.formDisabled = isDisabled;
   }
 
-  private commit(value: string) {
+  private commit(value: string, custom = false) {
     if (this.multiple) {
       const next = this.selected.includes(value) ? this.selected : [...this.selected, value];
       this.value = next;
@@ -216,7 +231,36 @@ export class ChCombobox {
       this.activeIndex = -1;
     }
     this.chChange.emit(this.value as string | string[]);
+    if (custom) {
+      this.chCustom.emit(value);
+    }
     this.syncForm();
+  }
+
+  /**
+   * Commits what was typed when `allowCustom` is on and the query matches no
+   * option. Typed text equal to an option's value or label commits that
+   * option, so `allowCustom` never turns a pick into a custom value.
+   */
+  private commitCustom(): boolean {
+    const text = this.query.trim();
+    if (!this.allowCustom || text === '') {
+      return false;
+    }
+    const lower = text.toLowerCase();
+    const match = this.options.find(option => option.value.toLowerCase() === lower || option.label.toLowerCase() === lower);
+    if (match) {
+      if (!match.disabled) {
+        this.commit(match.value);
+        return true;
+      }
+      return false;
+    }
+    if (this.multiple && this.selected.includes(text)) {
+      return false;
+    }
+    this.commit(text, true);
+    return true;
   }
 
   private remove(value: string) {
@@ -272,6 +316,8 @@ export class ChCombobox {
       if (this.expanded && option && !option.disabled) {
         event.preventDefault();
         this.commit(option.value);
+      } else if (!option && this.commitCustom()) {
+        event.preventDefault();
       }
       return;
     }
@@ -296,6 +342,10 @@ export class ChCombobox {
   };
 
   private handleBlur = () => {
+    // Leaving the field commits what was typed, before the value is redisplayed.
+    if (!this.multiple) {
+      this.commitCustom();
+    }
     // A single-mode field shows the chosen label, not what was typed.
     const input = this.host.shadowRoot?.querySelector('.input') as HTMLInputElement | null;
     if (input && !this.multiple) {
