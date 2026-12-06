@@ -47,6 +47,15 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: Build MCP server
+        run: pnpm --filter @devschile/chucao-mcp build
+
+      - name: Check MCP bin
+        run: pnpm --filter @devschile/chucao-mcp check:bin
+
+      - name: Test MCP server
+        run: pnpm --filter @devschile/chucao-mcp test
+
       - name: Generate gallery
         run: pnpm run generate:gallery
 

@@ -166,6 +166,35 @@ React, Vue, and Svelte integration.
 - Use `onclick` on `ch-button` — use `chClick` instead.
 - Nest content directly in a component without a `<slot>`.
 
+## MCP server
+
+Chucao's read-only stdio MCP server requires Node.js 24 or newer. It exits
+with an error on older versions.
+
+```sh
+npx -y @devschile/chucao-mcp
+```
+
+For clients that accept an `mcpServers` configuration:
+
+```json
+{
+  "mcpServers": {
+    "chucao": {
+      "command": "npx",
+      "args": ["-y", "@devschile/chucao-mcp"]
+    }
+  }
+}
+```
+
+Use `list_components` and `get_component` to discover valid tags and their
+APIs, `list_tokens` and `get_tokens` to look up CSS variables, and
+`search_docs` to find relevant passages. Both token tools default to the dark
+theme; pass `{"theme":"light"}` for the light theme. The server reads these
+artifacts from its installed `@devschile/chucao` dependency and does not contact
+a remote service.
+
 ## AI surfaces (planned)
 
 The following surfaces are planned but not yet available:
@@ -174,5 +203,3 @@ The following surfaces are planned but not yet available:
   ([#56](https://github.com/devschile/chucao/issues/56)).
 - **Agent skill** — installable via `npx skills add`
   ([#59](https://github.com/devschile/chucao/issues/59)).
-- **MCP server** — read-only tool server for IDE integrations
-  ([#60](https://github.com/devschile/chucao/issues/60)).
