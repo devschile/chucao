@@ -28,6 +28,7 @@ jobs:
           registry-url: 'https://registry.npmjs.org'
 
       - name: Check that the documentation library is on npm
+        id: library
         run: |
           set -euo pipefail
           version=$(node -p "require('./package.json').version")
@@ -38,6 +39,7 @@ jobs:
             package/src/global/themes/light.css package/chucao-tokens.light.json
           tar -xOf "$RUNNER_TEMP/$archive" package/package.json |
             node -e "const pkg = JSON.parse(require('node:fs').readFileSync(0, 'utf8')); if (pkg.exports?.['./package.json'] !== './package.json') throw Error('Library is missing its package.json export');"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -45,8 +47,10 @@ jobs:
       - name: Build MCP
         run: pnpm --filter @devschile/chucao-mcp build
 
-      - name: Check MCP bin
-        run: pnpm --filter @devschile/chucao-mcp check:bin
+      - name: Check MCP bin and packed library dependency
+        env:
+          LIBRARY_VERSION: ${{ steps.library.outputs.version }}
+        run: pnpm --filter @devschile/chucao-mcp check:bin "$LIBRARY_VERSION"
 
       - name: Test MCP
         run: pnpm --filter @devschile/chucao-mcp test

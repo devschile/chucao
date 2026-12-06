@@ -103,9 +103,11 @@ describe('MCP catalog', () => {
 
 it('lists exactly the component directories in the Chucao checkout', () => {
   const checkout = resolve(import.meta.dirname, '../..');
+  const root = libraryRoot();
+  expect(root).toBe(checkout);
   const names = readdirSync(join(checkout, 'src/components'), { withFileTypes: true })
     .filter(entry => entry.isDirectory() && entry.name.startsWith('ch-'))
     .map(entry => entry.name)
     .toSorted();
-  expect(createCatalog(libraryRoot()).listComponents()).toEqual(names);
+  expect(createCatalog(root).listComponents()).toEqual(names);
 });
