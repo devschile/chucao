@@ -5,6 +5,10 @@ on:
 
 permissions:
   contents: read
+  # Trusted Publishing: `pnpm publish` exchanges this OIDC token for a
+  # short-lived npm credential, so no NPM_TOKEN secret is involved. npm
+  # refuses the exchange without it and falls back to stored credentials.
+  id-token: write
 
 concurrency:
   group: release-skill
@@ -35,15 +39,14 @@ jobs:
 
       - name: Publish the skill if this version is not on npm yet
         working-directory: packages/chucao-skill
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           set -euo pipefail
           version=$(node -p "require('./package.json').version")
           if npm view "@devschile/chucao-skill@$version" version >/dev/null 2>&1; then
             echo "already published, skipping"
           else
-            test -n "${NODE_AUTH_TOKEN:-}" || { echo "::error::NPM_TOKEN is empty or missing"; exit 1; }
-            printf '%s\n' '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}' > "$RUNNER_TEMP/chucao-skill.npmrc"
-            NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/chucao-skill.npmrc" pnpm publish --no-git-checks --access public
+            # Authenticates with Trusted Publishing: `id-token: write` above
+            # lets pnpm trade the workflow's OIDC token for a short-lived npm
+            # credential, so there is no stored secret to leak or expire.
+            pnpm publish --no-git-checks --access public
           fi

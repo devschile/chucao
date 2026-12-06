@@ -105,7 +105,7 @@ agree with the source files.
 
 After the change lands on `main`, run **Release agent skill** from the Actions tab
 on `main`. The workflow checks the generated content and publishes the version
-in `packages/chucao-skill/package.json` to npm using `NPM_TOKEN`; a version
+in `packages/chucao-skill/package.json` to npm with Trusted Publishing; a version
 already on npm is skipped. It does not publish the library or trigger a CDN
 deployment. Verify the published version using the tarball command in the
 [AI guide](ai.md#agent-skill).
@@ -162,11 +162,17 @@ The workflows use the following repository secrets
 
 | Secret                  | Purpose                                                       |
 | ----------------------- | ------------------------------------------------------------- |
-| `NPM_TOKEN`             | npm publish (agent skill release workflow only)               |
 | `S3_ENDPOINT_URL`       | Garage S3 API endpoint, e.g. `https://s3-static.devschile.cl` |
 | `S3_BUCKET`             | Bucket containing the `chucao/` prefix                        |
 | `AWS_ACCESS_KEY_ID`     | Garage access key                                             |
 | `AWS_SECRET_ACCESS_KEY` | Garage secret key                                             |
+
+There is no npm token. The library, MCP and agent skill release workflows all
+publish with [Trusted Publishing](https://docs.npmjs.com/trusted-publishers):
+each one declares `id-token: write` and npm trades the workflow's OIDC token
+for a short-lived credential. `@devschile/chucao-skill` is bound to
+`release-skill.yml`, so renaming that file breaks the publish until the
+trusted publisher on npmjs.com points at the new name.
 
 ## Garage specifics
 

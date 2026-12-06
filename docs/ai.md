@@ -146,10 +146,10 @@ the Chucao rules as a short `SKILL.md` with task-specific references. It does no
 library. The [`llms.txt` index](https://devschile.github.io/chucao/llms.txt) also links to this guide and
 the published component documentation.
 
-Use the versioned npm tarball URL after that version is published (replace `0.1.0` with your chosen version), or install directly from the repository:
+Use the versioned npm tarball URL after that version is published (replace `0.1.1` with your chosen version), or install directly from the repository:
 
 ```sh
-npx skills add https://registry.npmjs.org/@devschile/chucao-skill/-/chucao-skill-0.1.0.tgz
+npx skills add https://registry.npmjs.org/@devschile/chucao-skill/-/chucao-skill-0.1.1.tgz
 npx skills add https://github.com/devschile/chucao/tree/main/packages/chucao-skill
 ```
 
