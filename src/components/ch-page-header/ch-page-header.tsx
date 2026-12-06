@@ -54,6 +54,7 @@ export class ChPageHeader {
   /**
    * Pins the header to the top of its scroll container with a blurred backdrop.
    * Set `--ch-page-header-top` (default `0`) to leave room for a fixed app bar.
+   * Set `--ch-page-header-z-index` (default `1`) to adjust the stacking order.
    */
   @Prop({ reflect: true }) sticky = false;
 

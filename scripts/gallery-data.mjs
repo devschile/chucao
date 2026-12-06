@@ -494,7 +494,7 @@ export const gallery = [
     demos: [
       '<ch-page-header title="Proyectos" description="Lo que estamos construyendo"></ch-page-header>',
       '<ch-page-header title="Facturas" eyebrow="Cuenta de Aurora" heading-level="h2"><ch-button slot="actions" size="sm">Nueva factura</ch-button><ch-button slot="actions" size="sm" variant="secondary">Exportar</ch-button></ch-page-header>',
-      '<div role="region" aria-label="Ejemplo de encabezado fijo" tabindex="0" style="flex-basis: 100%; max-block-size: 12rem; overflow: auto; padding-inline: var(--spacing-2xl); border: var(--border-width) solid var(--border)"><ch-page-header title="Actividad reciente" heading-level="h2" sticky bleed style="--ch-page-header-bleed: var(--spacing-2xl)"></ch-page-header><p>Desplázate para ver cómo el encabezado se mantiene arriba.</p><p>Se publicó el resumen del mes.</p><p>Se actualizaron los datos de la cuenta.</p><p>Se exportó el informe de proyectos.</p><p>Se creó una nueva factura.</p><p>Fin de la actividad.</p></div>',
+      '<div role="region" aria-label="Área desplazable de la demostración" tabindex="0" style="flex-basis: 100%; max-block-size: 12rem; overflow: auto; padding-inline: var(--spacing-2xl); border: var(--border-width) solid var(--border)"><ch-page-header title="Actividad reciente" heading-level="h2" sticky bleed style="--ch-page-header-bleed: var(--spacing-2xl)"></ch-page-header><p>Desplázate para ver cómo el encabezado se mantiene arriba.</p><p>Se publicó el resumen del mes.</p><p>Se actualizaron los datos de la cuenta.</p><p>Se exportó el informe de proyectos.</p><p>Se creó una nueva factura.</p><p>Fin de la actividad.</p></div>',
     ],
   },
   {

@@ -46,6 +46,36 @@ describe('ch-page-header app bar', () => {
     expect(style.backdropFilter).toBe('none');
   });
 
+  it('preserves the default header geometry with sticky alone', async () => {
+    const { header: defaultHeader } = await mount();
+    const { header: stickyHeader } = await mount('sticky');
+    const defaultBox = defaultHeader.getBoundingClientRect();
+    const stickyBox = stickyHeader.getBoundingClientRect();
+    const defaultTitle = defaultHeader.shadowRoot.querySelector('h1').getBoundingClientRect();
+    const stickyTitle = stickyHeader.shadowRoot.querySelector('h1').getBoundingClientRect();
+
+    expect(stickyBox.width).toBeCloseTo(defaultBox.width);
+    expect(stickyBox.height).toBeCloseTo(defaultBox.height);
+    expect(stickyTitle.left - stickyBox.left).toBeCloseTo(defaultTitle.left - defaultBox.left);
+    expect(stickyTitle.top - stickyBox.top).toBeCloseTo(defaultTitle.top - defaultBox.top);
+  });
+
+  it('keeps the title aligned with the content when sticky bleed has no override', async () => {
+    const { scrollport, header } = await mount('sticky bleed');
+
+    expect(header.shadowRoot.querySelector('h1').getBoundingClientRect().left).toBeCloseTo(scrollport.lastElementChild.getBoundingClientRect().left);
+  });
+
+  it('uses a local stacking order with an optional override', async () => {
+    const { scrollport, header } = await mount('sticky');
+    scrollport.style.setProperty('--z-index-base', '1000');
+
+    const style = getComputedStyle(header);
+    expect(style.zIndex).toBe('1');
+    header.style.setProperty('--ch-page-header-z-index', '12');
+    expect(style.zIndex).toBe('12');
+  });
+
   it('accepts top and bleed overrides while aligning header content with the scroll content', async () => {
     const { scrollport, header } = await mount('sticky bleed');
     const style = getComputedStyle(header);
@@ -64,13 +94,24 @@ describe('ch-page-header app bar', () => {
     expect(header.shadowRoot.querySelector('h1').getBoundingClientRect().left).toBeCloseTo(scrollport.lastElementChild.getBoundingClientRect().left);
   });
 
-  it.each(['prefers-reduced-transparency', 'prefers-reduced-motion'])('uses an opaque backdrop with %s', async name => {
-    await cdp().send('Emulation.setEmulatedMedia', { features: [{ name, value: 'reduce' }] });
-    expect(matchMedia(`(${name}: reduce)`).matches).toBe(true);
+  it('uses an opaque backdrop with reduced transparency', async () => {
+    await cdp().send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }] });
+    expect(matchMedia('(prefers-reduced-transparency: reduce)').matches).toBe(true);
     const { header } = await mount('sticky');
     const style = getComputedStyle(header);
 
     expect(style.backgroundColor).toBe('rgb(32, 64, 96)');
     expect(style.backdropFilter).toBe('none');
+  });
+
+  it('keeps the translucent blur with reduced motion alone', async () => {
+    await cdp().send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    expect(matchMedia('(prefers-reduced-motion: reduce)').matches).toBe(true);
+    const { scrollport, header } = await mount('sticky');
+    scrollport.style.backgroundColor = 'color-mix(in oklab, var(--surface) 80%, transparent)';
+
+    const style = getComputedStyle(header);
+    expect(style.backgroundColor).toBe(getComputedStyle(scrollport).backgroundColor);
+    expect(style.backdropFilter).toBe('blur(10px)');
   });
 });

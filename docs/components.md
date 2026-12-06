@@ -407,14 +407,17 @@ identified and documented these conventions.
 
 `ch-page-header` is a regular heading block by default. Add `sticky` to pin it
 within a scroll container you size and make scrollable. The backdrop is
-translucent and blurred unless the user prefers reduced transparency or motion.
+translucent and blurred unless the user prefers reduced transparency.
 Set `--ch-page-header-top` (default `0`) on the header if it needs to sit below
-another app bar.
+another app bar, and `--ch-page-header-z-index` (default `1`) to adjust its
+stacking order.
 
 Add `bleed` and set `--ch-page-header-bleed` to the container's inline padding
 (default `0`). The header reaches the container edges while its title and
 actions stay aligned with the content below it. The two props can be used
 independently and do not change the heading level or add a landmark.
+The bleed value must match the container's inline padding to reach its edges:
+there is no clamp, so larger values overshoot and smaller ones fall short.
 
 ```html
 <div style="max-block-size: 20rem; overflow: auto; padding-inline: var(--spacing-2xl)">
