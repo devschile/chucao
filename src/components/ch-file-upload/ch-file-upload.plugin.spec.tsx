@@ -130,4 +130,37 @@ describe('ch-file-upload', () => {
     expect(spy).not.toHaveBeenCalled();
     expect(pick(root).disabled).toBe(true);
   });
+
+  it('returns a copy of the selection from getFiles()', async () => {
+    const { root } = await render(<ch-file-upload multiple />);
+    const upload = root as HTMLElement & { getFiles: () => Promise<File[]> };
+
+    expect(await upload.getFiles()).toEqual([]);
+    await choose(root, [fakeFile('a.png'), fakeFile('b.png')]);
+
+    const files = await upload.getFiles();
+    files.pop();
+    const again = await upload.getFiles();
+    expect(again.map(entry => entry.name)).toEqual(['a.png', 'b.png']);
+  });
+
+  it('clear() empties the list, resets the input and emits chClear instead of chChange', async () => {
+    const { root, waitForChanges } = await render(<ch-file-upload multiple />);
+    const upload = root as HTMLElement & { clear: () => Promise<void>; getFiles: () => Promise<File[]> };
+    const changed = vi.fn();
+    const cleared = vi.fn();
+    root.addEventListener('chChange', changed as EventListener);
+    root.addEventListener('chClear', cleared as EventListener);
+
+    await choose(root, [fakeFile('a.png')]);
+    pick(root).value = 'a.png';
+    await upload.clear();
+    await waitForChanges();
+
+    expect(root.shadowRoot.querySelector('.files')).toBeNull();
+    expect(pick(root).value).toBe('');
+    expect(await upload.getFiles()).toEqual([]);
+    expect(cleared).toHaveBeenCalledTimes(1);
+    expect(changed).toHaveBeenCalledTimes(1);
+  });
 });

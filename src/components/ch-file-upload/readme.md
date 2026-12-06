@@ -1,6 +1,11 @@
 # ch-file-upload
 
-
+The files never reach the outer form's `FormData`: keep the selection from
+`chChange` (or read it with `getFiles()`), append it to your own `FormData` on
+submit, and call `clear()` once the upload succeeds. The component is not
+form-associated, so `form.reset()` does not reach it — call `clear()` from the
+form's `reset` handler instead. See "Submitting files" in
+`docs/using-the-library.md`.
 
 <!-- Auto Generated Below -->
 
@@ -19,7 +24,9 @@ Deliberately **not form-associated**: an `<input type="file">` inside a
 shadow root does not participate in the outer form's submit, so the files
 never reach `FormData` on their own. This component is the selection UI;
 the consumer keeps the `File[]` from `chChange` and submits them however
-their app does.
+their app does. `getFiles()` reads the current selection and `clear()`
+empties it, so a consumer can reset the zone after a successful submit or
+from the form's `reset` handler.
 
 Selected files are listed under the zone so the choice is visible without
 wiring anything up.
@@ -35,10 +42,35 @@ wiring anything up.
 
 ## Events
 
-| Event      | Description                                                       | Type                  |
-| ---------- | ----------------------------------------------------------------- | --------------------- |
-| `chChange` | Emitted with the accepted files whenever the selection changes.   | `CustomEvent<File[]>` |
-| `chReject` | Emitted with the files a drop rejected for not matching `accept`. | `CustomEvent<File[]>` |
+| Event      | Description                                                                                                                                   | Type                  |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| `chChange` | Emitted with the accepted files whenever the selection changes.                                                                               | `CustomEvent<File[]>` |
+| `chClear`  | Emitted once per `clear()` call. A clear does not emit `chChange`: the consumer asked for it, so it already knows the selection is now empty. | `CustomEvent<void>`   |
+| `chReject` | Emitted with the files a drop rejected for not matching `accept`.                                                                             | `CustomEvent<File[]>` |
+
+
+## Methods
+
+### `clear() => Promise<void>`
+
+Empties the selection and resets the native input, so picking the same
+file again fires `chChange`. Emits `chClear`, not `chChange`.
+
+#### Returns
+
+Type: `Promise<void>`
+
+
+
+### `getFiles() => Promise<File[]>`
+
+Returns a copy of the currently selected files.
+
+#### Returns
+
+Type: `Promise<File[]>`
+
+
 
 
 ## Slots

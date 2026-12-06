@@ -1,4 +1,4 @@
-import { Component, Event, type EventEmitter, Host, Listen, Prop, State, h } from '@stencil/core';
+import { Component, Event, type EventEmitter, Host, Listen, Method, Prop, State, h } from '@stencil/core';
 
 /**
  * File selection with a styled drop zone.
@@ -13,7 +13,9 @@ import { Component, Event, type EventEmitter, Host, Listen, Prop, State, h } fro
  * shadow root does not participate in the outer form's submit, so the files
  * never reach `FormData` on their own. This component is the selection UI;
  * the consumer keeps the `File[]` from `chChange` and submits them however
- * their app does.
+ * their app does. `getFiles()` reads the current selection and `clear()`
+ * empties it, so a consumer can reset the zone after a successful submit or
+ * from the form's `reset` handler.
  *
  * Selected files are listed under the zone so the choice is visible without
  * wiring anything up.
@@ -49,6 +51,31 @@ export class ChFileUpload {
 
   /** Emitted with the files a drop rejected for not matching `accept`. */
   @Event() chReject: EventEmitter<File[]>;
+
+  /**
+   * Emitted once per `clear()` call. A clear does not emit `chChange`: the
+   * consumer asked for it, so it already knows the selection is now empty.
+   */
+  @Event() chClear: EventEmitter<void>;
+
+  /** Returns a copy of the currently selected files. */
+  @Method()
+  async getFiles(): Promise<File[]> {
+    return [...this.files];
+  }
+
+  /**
+   * Empties the selection and resets the native input, so picking the same
+   * file again fires `chChange`. Emits `chClear`, not `chChange`.
+   */
+  @Method()
+  async clear(): Promise<void> {
+    this.files = [];
+    if (this.input) {
+      this.input.value = '';
+    }
+    this.chClear.emit();
+  }
 
   private openPicker = () => {
     if (!this.disabled) {

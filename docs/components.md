@@ -237,6 +237,16 @@ identified and documented these conventions.
   change: controls inside a form that previously contributed nothing now
   participate — consumers who compensated by hand (e.g. hidden inputs feeding
   `FormData`) must remove that workaround to avoid duplicate values.
+- **File selection**: `ch-file-upload` is deliberately not form-associated.
+  An `<input type="file">` inside a shadow root never reaches the outer form's
+  `FormData`, and `ElementInternals.setFormValue()` cannot carry a `File[]`, so
+  the component is the selection UI and exposes the selection instead:
+  `chChange` emits the accepted `File[]`, `getFiles()` returns a copy of it, and
+  `clear()` empties the list and resets the native input (so picking the same
+  file again fires `chChange`). `clear()` emits `chClear` and never `chChange`
+  — the consumer asked for it, so it already knows the selection is empty.
+  `form.reset()` does not reach the component; call `clear()` from the form's
+  `reset` handler.
 - **Accessibility**: prefer native, keyboard-accessible elements
   (`<button>`, `<input>`, `<select>`, `<textarea>`) inside the shadow root
   instead of reimplementing their semantics — this is what gives `ch-button`,
