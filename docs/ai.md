@@ -139,35 +139,7 @@ import '@devschile/chucao/dist/chucao/chucao.esm.js';
 See [`using-the-library.md`](using-the-library.md) for standalone imports,
 React, Vue, and Svelte integration.
 
-## Prompt guide
-
-### DO
-
-- Use `ch-*` tags: `<ch-button>`, `<ch-card>`, `<ch-input>`, etc.
-- Reference tokens via `var(--token-name)`.
-- Pass `label` to `ch-modal`, `ch-drawer`, `ch-button` (icon-only),
-  `ch-input`, `ch-select`. A `ch-spinner` without a label is decorative.
-- Use `slot="trigger"` for `ch-tooltip`. Open `ch-modal` from an external
-  control by setting its `open` property.
-- Put `ch-table` totals and other column-aligned footer rows in the
-  `footer` slot as native `<tr>` elements, and richer header content in a
-  `slot="header-<column-key>"` child — `label` stays required and stays the
-  accessible name.
-- Listen to `chClick`, `chChange`, `chInput` events.
-
-### DON'T
-
-- Invent tags: `<chucao-button>`, `<stencil-button>`, `<ch-magic-card>` do not
-  exist.
-- Leave an unnamed `ch-modal`, `ch-drawer` or icon-only `ch-button`: development builds warn.
-- Hardcode colors or spacing values — use `var(--color-*)`,
-  `var(--spacing-*)`.
-- Omit `label` on interactive components — it silently creates an
-  accessibility violation.
-- Use `onclick` on `ch-button` — use `chClick` instead.
-- Nest content directly in a component without a `<slot>`.
-
-## Agent skill
+### Agent skill
 
 [`@devschile/chucao-skill`](https://github.com/devschile/chucao/tree/main/packages/chucao-skill) packages
 the Chucao rules as a short `SKILL.md` with task-specific references. It does not install the UI
@@ -219,3 +191,60 @@ card with Chucao tokens.”
 
 The skill contains authored rules, not a live API. For live component, token, and
 documentation lookups, see the read-only [`@devschile/chucao-mcp` server (issue #60)](https://github.com/devschile/chucao/issues/60).
+
+## Prompt guide
+
+### DO
+
+- Use `ch-*` tags: `<ch-button>`, `<ch-card>`, `<ch-input>`, etc.
+- Reference tokens via `var(--token-name)`.
+- Pass `label` to `ch-modal`, `ch-drawer`, `ch-button` (icon-only),
+  `ch-input`, `ch-select`. A `ch-spinner` without a label is decorative.
+- Use `slot="trigger"` for `ch-tooltip`. Open `ch-modal` from an external
+  control by setting its `open` property.
+- Put `ch-table` totals and other column-aligned footer rows in the
+  `footer` slot as native `<tr>` elements, and richer header content in a
+  `slot="header-<column-key>"` child — `label` stays required and stays the
+  accessible name.
+- Listen to `chClick`, `chChange`, `chInput` events.
+
+### DON'T
+
+- Invent tags: `<chucao-button>`, `<stencil-button>`, `<ch-magic-card>` do not
+  exist.
+- Leave an unnamed `ch-modal`, `ch-drawer` or icon-only `ch-button`: development builds warn.
+- Hardcode colors or spacing values — use `var(--color-*)`,
+  `var(--spacing-*)`.
+- Omit `label` on interactive components — it silently creates an
+  accessibility violation.
+- Use `onclick` on `ch-button` — use `chClick` instead.
+- Nest content directly in a component without a `<slot>`.
+
+## MCP server
+
+Chucao's read-only stdio MCP server requires Node.js 24 or newer. It exits
+with an error on older versions.
+
+```sh
+npx -y @devschile/chucao-mcp
+```
+
+For clients that accept an `mcpServers` configuration:
+
+```json
+{
+  "mcpServers": {
+    "chucao": {
+      "command": "npx",
+      "args": ["-y", "@devschile/chucao-mcp"]
+    }
+  }
+}
+```
+
+Use `list_components` and `get_component` to discover valid tags and their
+APIs, `list_tokens` and `get_tokens` to look up CSS variables, and
+`search_docs` to find relevant passages. Both token tools default to the dark
+theme; pass `{"theme":"light"}` for the light theme. The server reads these
+artifacts from its installed `@devschile/chucao` dependency and does not contact
+a remote service.

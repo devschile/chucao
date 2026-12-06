@@ -215,6 +215,37 @@ export async function saveContact(formData: FormData) {
 }
 ```
 
+### Submitting files
+
+`ch-file-upload` is the one form-looking component that is **not**
+form-associated: its `<input type="file">` lives in the shadow root, so the
+files never reach the form's `FormData`. Keep the selection, append it on
+submit, then empty the zone with `clear()`:
+
+```js
+const form = document.querySelector('form');
+const upload = form.querySelector('ch-file-upload');
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  const data = new FormData(form);
+  for (const file of await upload.getFiles()) {
+    data.append('attachments', file);
+  }
+  const response = await fetch(form.action, { method: 'POST', body: data });
+  if (response.ok) {
+    await upload.clear();
+  }
+});
+
+form.addEventListener('reset', () => upload.clear());
+```
+
+Listening to `chChange` and keeping the `File[]` in your own state works the
+same way — `getFiles()` just saves holding it. `clear()` emits `chClear`, not
+`chChange`, and resets the native input so choosing the same file again is
+reported. No remount (`key` change) is needed to reset the component.
+
 The docs site has a [working forms page](https://devschile.github.io/chucao/forms.html)
 with vanilla, React 19 and Vue 3 examples you can run against the current build.
 

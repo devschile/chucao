@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [2.13.0](https://github.com/devschile/chucao/compare/2.12.0...2.13.0) (2026-12-06)
+
+### Features
+
+* **ch-file-upload:** add clear() and getFiles() selection API ([#165](https://github.com/devschile/chucao/issues/165)) ([5f52672](https://github.com/devschile/chucao/commit/5f526723babd53c01c7bb4a092d2d40a59be4c3c))
+* **ch-page-header:** add sticky app-bar variant and edge bleed ([#163](https://github.com/devschile/chucao/issues/163)) ([9d155e3](https://github.com/devschile/chucao/commit/9d155e37f0d8bed4e91be11d1f41df00ee1d4725))
+* **mcp:** add read-only @devschile/chucao-mcp server ([#164](https://github.com/devschile/chucao/issues/164)) ([867ff63](https://github.com/devschile/chucao/commit/867ff63c30e6d4d7ca66c867f0630899d1906b98))
+
 ## [2.12.0](https://github.com/devschile/chucao/compare/2.11.1...2.12.0) (2026-12-01)
 
 ### Features

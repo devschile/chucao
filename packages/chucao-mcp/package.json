@@ -1,0 +1,39 @@
+{
+  "name": "@devschile/chucao-mcp",
+  "version": "1.0.2",
+  "description": "Read-only stdio MCP server for the Chucao design system",
+  "type": "module",
+  "bin": {
+    "chucao-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/devschile/chucao.git",
+    "directory": "packages/chucao-mcp"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check:bin": "bash scripts/check-bin.sh",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@devschile/chucao": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "typescript": "^7.0.2",
+    "vitest": "^4.0.0"
+  }
+}
