@@ -35,3 +35,10 @@ Each tool returns JSON in its text content.
 For example, call `get_component` with `{"name":"ch-select"}` to check its API
 before writing markup. Token tools default to `"dark"`; call `get_tokens` with
 `{"name":"--color-background-base","theme":"light"}` for a light-theme value.
+
+## Companion agent skill
+
+The [Chucao agent skill](https://github.com/devschile/chucao/tree/main/packages/chucao-skill)
+(`@devschile/chucao-skill`) gives coding agents rules for using Chucao. This MCP
+server complements it by looking up components, tokens, and docs from the
+installed library.
