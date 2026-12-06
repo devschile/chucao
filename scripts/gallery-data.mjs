@@ -293,7 +293,7 @@ export const gallery = [
     tag: 'ch-file-upload',
     category: 'formularios',
     description:
-      'Selector de archivos con zona de drop: un <code>&lt;input type="file"&gt;</code> real oculto tras un botón accesible, más arrastre y soltado sobre el borde punteado. <code>accept</code> filtra tanto el picker nativo como los drops (los rechazados emiten <code>chReject</code>), <code>multiple</code> permite varios, y los archivos elegidos se listan bajo la zona. Emite <code>chChange</code> con el arreglo de <code>File</code>. No es form-associated: el consumidor recibe los archivos y los sube por su cuenta.',
+      'Selector de archivos con zona de drop: un <code>&lt;input type="file"&gt;</code> real oculto tras un botón accesible, más arrastre y soltado sobre el borde punteado. <code>accept</code> filtra tanto el picker nativo como los drops (los rechazados emiten <code>chReject</code>), <code>multiple</code> permite varios, y los archivos elegidos se listan bajo la zona. Emite <code>chChange</code> con el arreglo de <code>File</code>. No es form-associated: el consumidor recibe los archivos (o los lee con <code>getFiles()</code>), los sube por su cuenta y vacía la zona con <code>clear()</code>, que emite <code>chClear</code>.',
     demos: [
       '<ch-file-upload accept="image/*,.pdf" multiple>',
       '  Arrastra imágenes o PDF aquí, o elige archivos',

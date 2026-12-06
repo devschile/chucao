@@ -237,6 +237,11 @@ identified and documented these conventions.
   change: controls inside a form that previously contributed nothing now
   participate — consumers who compensated by hand (e.g. hidden inputs feeding
   `FormData`) must remove that workaround to avoid duplicate values.
+- **File selection**: `ch-file-upload` is not form-associated — its shadow
+  `<input type="file">` never reaches the outer `FormData`. Read the selection
+  with `getFiles()` and reset it with `clear()`, which emits `chClear`, not
+  `chChange`; `form.reset()` does not reach it. Recipe in
+  [`using-the-library.md`](using-the-library.md#submitting-files).
 - **Accessibility**: prefer native, keyboard-accessible elements
   (`<button>`, `<input>`, `<select>`, `<textarea>`) inside the shadow root
   instead of reimplementing their semantics — this is what gives `ch-button`,

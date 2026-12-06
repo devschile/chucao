@@ -101,7 +101,7 @@
             <li
               class="side-item"
               data-name="ch-file-upload"
-              data-desc='Selector de archivos con zona de drop: un &lt;input type="file"&gt; real oculto tras un botón accesible, más arrastre y soltado sobre el borde punteado. accept filtra tanto el picker nativo como los drops (los rechazados emiten chReject), multiple permite varios, y los archivos elegidos se listan bajo la zona. Emite chChange con el arreglo de File. No es form-associated: el consumidor recibe los archivos y los sube por su cuenta.'
+              data-desc='Selector de archivos con zona de drop: un &lt;input type="file"&gt; real oculto tras un botón accesible, más arrastre y soltado sobre el borde punteado. accept filtra tanto el picker nativo como los drops (los rechazados emiten chReject), multiple permite varios, y los archivos elegidos se listan bajo la zona. Emite chChange con el arreglo de File. No es form-associated: el consumidor recibe los archivos (o los lee con getFiles()), los sube por su cuenta y vacía la zona con clear(), que emite chClear.'
             >
               <a class="side-link" href="#ch-file-upload">ch-file-upload</a>
             </li>
@@ -507,8 +507,8 @@
             <p class="comp-desc">
               Selector de archivos con zona de drop: un <code>&lt;input type="file"&gt;</code> real oculto tras un botón accesible, más arrastre y soltado sobre el borde punteado.
               <code>accept</code> filtra tanto el picker nativo como los drops (los rechazados emiten <code>chReject</code>), <code>multiple</code> permite varios, y los archivos
-              elegidos se listan bajo la zona. Emite <code>chChange</code> con el arreglo de <code>File</code>. No es form-associated: el consumidor recibe los archivos y los sube
-              por su cuenta.
+              elegidos se listan bajo la zona. Emite <code>chChange</code> con el arreglo de <code>File</code>. No es form-associated: el consumidor recibe los archivos (o los lee
+              con <code>getFiles()</code>), los sube por su cuenta y vacía la zona con <code>clear()</code>, que emite <code>chClear</code>.
             </p>
             <div class="comp-demo">
               <ch-file-upload accept="image/*,.pdf" multiple> Arrastra imágenes o PDF aquí, o elige archivos </ch-file-upload>

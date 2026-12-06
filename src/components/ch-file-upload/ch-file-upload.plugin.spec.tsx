@@ -130,4 +130,45 @@ describe('ch-file-upload', () => {
     expect(spy).not.toHaveBeenCalled();
     expect(pick(root).disabled).toBe(true);
   });
+
+  it('returns an empty selection from getFiles() initially', async () => {
+    const { root } = await render(<ch-file-upload multiple />);
+    const upload = root as HTMLElement & { getFiles: () => Promise<File[]> };
+
+    expect(await upload.getFiles()).toEqual([]);
+  });
+
+  it('clear() empties the list, resets the input and emits chClear instead of chChange', async () => {
+    const { root, waitForChanges } = await render(<ch-file-upload multiple />);
+    const upload = root as HTMLElement & { clear: () => Promise<void>; getFiles: () => Promise<File[]> };
+    const changed = vi.fn();
+    const cleared = vi.fn();
+    root.addEventListener('chChange', changed as EventListener);
+    root.addEventListener('chClear', cleared as EventListener);
+
+    await choose(root, [fakeFile('a.png')]);
+    pick(root).value = String.raw`C:\fakepath\a.png`;
+    await upload.clear();
+    await waitForChanges();
+
+    expect(root.shadowRoot.querySelector('.files')).toBeNull();
+    expect(pick(root).value).toBe('');
+    expect(await upload.getFiles()).toEqual([]);
+    expect(cleared).toHaveBeenCalledTimes(1);
+    expect(changed).toHaveBeenCalledTimes(1);
+  });
+
+  it('clear() drops the drag highlight', async () => {
+    const { root, waitForChanges } = await render(<ch-file-upload />);
+    const upload = root as HTMLElement & { clear: () => Promise<void> };
+    const zone = () => root.shadowRoot.querySelector('.zone');
+
+    root.dispatchEvent(new Event('dragover', { bubbles: true }));
+    await waitForChanges();
+    expect(zone().className).toContain('zone--dragging');
+
+    await upload.clear();
+    await waitForChanges();
+    expect(zone().className).not.toContain('zone--dragging');
+  });
 });
