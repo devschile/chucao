@@ -191,9 +191,9 @@ For clients that accept an `mcpServers` configuration:
 Use `list_components` and `get_component` to discover valid tags and their
 APIs, `list_tokens` and `get_tokens` to look up CSS variables, and
 `search_docs` to find relevant passages. Both token tools default to the dark
-theme; pass `{"theme":"light"}` for the light theme. The server reads these artifacts
-from its installed `@devschile/chucao` dependency and does not contact a remote
-service.
+theme; pass `{"theme":"light"}` for the light theme. The server reads these
+artifacts from its installed `@devschile/chucao` dependency and does not contact
+a remote service.
 
 ## AI surfaces (planned)
 

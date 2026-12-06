@@ -71,8 +71,27 @@ describe('MCP catalog', () => {
       props: [{ property: 'size', attribute: 'size', description: 'Control size.', type: '"sm" | "md"', default: '"md"' }],
       events: [{ event: 'chChange', description: 'Emitted after a change.', type: 'CustomEvent<void>' }],
       methods: [{ signature: 'focus() => Promise<void>', markdown: 'Focus the control.\n#### Returns\nType: `Promise<void>`' }],
-      slots: [{ slot: '', description: 'Default content' }],
+      slots: [{ slot: '(default)', description: 'Default content' }],
     });
+  });
+
+  it('keeps escaped pipes inside a cell and ignores the pipes in a type', () => {
+    write(
+      'src/components/ch-unions/readme.md',
+      [
+        '# ch-unions',
+        '## Properties',
+        '| Property  | Attribute | Description | Type | Default |',
+        '| --------- | --------- | ----------- | ---- | ------- |',
+        '| `variant` | `variant` | The kind. | `"a" \\| "b" \\| "c"` | `"a"` |',
+        '| `plain`   | `plain`   | No pipe. | `string` | `undefined` |',
+      ].join('\n'),
+    );
+    const { props } = catalog.getComponent('ch-unions');
+    expect(props).toEqual([
+      { property: 'variant', attribute: 'variant', description: 'The kind.', type: '"a" | "b" | "c"', default: '"a"' },
+      { property: 'plain', attribute: 'plain', description: 'No pipe.', type: 'string', default: 'undefined' },
+    ]);
   });
 
   it('uses CSS for token names and values and the token source for descriptions', () => {

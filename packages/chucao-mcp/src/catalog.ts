@@ -64,7 +64,7 @@ function table(lines: string[]) {
         .map(cell =>
           cell
             .trim()
-            .replaceAll('\\|', '|')
+            .replace(/\\\|/g, '|')
             .replace(/^`(.+)`$/, '$1'),
         ),
     );
@@ -81,7 +81,7 @@ function componentDetails(markdown: string) {
     methods: sections((api.get('Methods') ?? []).join('\n'), /^###\s+(.+)$/)
       .slice(1)
       .map(({ heading, lines }) => ({ signature: heading.replace(/^`(.+)`$/, '$1'), markdown: lines.join('\n').trim() })),
-    slots: table(api.get('Slots') ?? []),
+    slots: table(api.get('Slots') ?? []).map(slot => Object.assign(slot, { slot: slot.slot || '(default)' })),
   };
 }
 
