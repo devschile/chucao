@@ -408,7 +408,7 @@ identified and documented these conventions.
 `ch-page-header` is a regular heading block by default. Add `sticky` to pin it
 within a scroll container you size and make scrollable. The backdrop is
 translucent and blurred unless the user prefers reduced transparency.
-Set `--ch-page-header-top` (default `0`) on the header if it needs to sit below
+Set `--ch-page-header-top` (default `0px`) on the header if it needs to sit below
 another app bar, and `--ch-page-header-z-index` (default `1`) to adjust its
 stacking order.
 

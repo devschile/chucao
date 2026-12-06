@@ -60,13 +60,12 @@ describe('ch-page-header app bar', () => {
     const { header: stickyHeader } = await mount('sticky');
     const defaultBox = defaultHeader.getBoundingClientRect();
     const stickyBox = stickyHeader.getBoundingClientRect();
-    const defaultTitle = defaultHeader.shadowRoot.querySelector('h1').getBoundingClientRect();
     const stickyTitle = stickyHeader.shadowRoot.querySelector('h1').getBoundingClientRect();
 
+    expect(stickyTitle.left).toBe(stickyBox.left);
+    expect(stickyTitle.top).toBe(stickyBox.top);
     expect(stickyBox.width).toBeCloseTo(defaultBox.width);
     expect(stickyBox.height).toBeCloseTo(defaultBox.height);
-    expect(stickyTitle.left - stickyBox.left).toBeCloseTo(defaultTitle.left - defaultBox.left);
-    expect(stickyTitle.top - stickyBox.top).toBeCloseTo(defaultTitle.top - defaultBox.top);
   });
 
   it('keeps the title aligned with the content when sticky bleed has no override', async () => {

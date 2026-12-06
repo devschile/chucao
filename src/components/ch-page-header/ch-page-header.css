@@ -14,7 +14,7 @@
 
 :host([sticky]) {
   position: sticky;
-  top: var(--ch-page-header-top, 0);
+  top: var(--ch-page-header-top, 0px);
   z-index: var(--ch-page-header-z-index, 1);
   background: var(--surface);
   background: color-mix(in oklab, var(--surface) 80%, transparent);
