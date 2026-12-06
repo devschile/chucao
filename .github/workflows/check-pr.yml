@@ -41,11 +41,17 @@ jobs:
       - name: Test
         run: pnpm test
 
+      - name: Test MCP server
+        run: pnpm --filter @devschile/chucao-mcp test
+
       - name: Format check
         run: pnpm run format:check
 
       - name: Build
         run: pnpm build
+
+      - name: Build MCP server
+        run: pnpm --filter @devschile/chucao-mcp build
 
       - name: Generate gallery
         run: pnpm run generate:gallery

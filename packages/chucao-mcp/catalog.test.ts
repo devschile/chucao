@@ -1,0 +1,92 @@
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { createCatalog, libraryRoot } from './src/catalog.js';
+
+describe('MCP catalog', () => {
+  let root: string;
+  let catalog: ReturnType<typeof createCatalog>;
+  const readmePath = 'src/components/ch-test/readme.md';
+  const markdown = [
+    '# ch-test',
+    'A fixture for phrase search.',
+    '## Properties',
+    '| Property | Attribute | Description | Type | Default |',
+    '| -------- | --------- | ------------| ---- | ------- |',
+    '| `size` | `size` | Control size. | `"sm" \\| "md"` | `"md"` |',
+    '## Events',
+    '| Event | Description | Type |',
+    '| ----- | ----------- | ---- |',
+    '| `chChange` | Emitted after a change. | `CustomEvent<void>` |',
+    '## Methods',
+    '### `focus() => Promise<void>`',
+    'Focus the control.',
+    '#### Returns',
+    'Type: `Promise<void>`',
+    '## Slots',
+    '| Slot | Description |',
+    '| ---- | ----------- |',
+    '|      | Default content |',
+  ].join('\n');
+
+  function write(file: string, content: string) {
+    const path = join(root, file);
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, content);
+  }
+
+  beforeEach(() => {
+    root = mkdtempSync(join(tmpdir(), 'chucao-mcp-test-'));
+    catalog = createCatalog(root);
+    write(readmePath, markdown);
+    write('src/components/ch-unlisted/other.md', '# Not a component readme');
+    write('docs/guide.md', '# Guide\n\n## Phrase search\n\nUse a component with confidence.');
+    write('src/tokens/tokens.css', ':root {\n  --spacing-sm: 0.5rem;\n  --color-test: red;\n}');
+    write('chucao-tokens.json', JSON.stringify({ spacing: { sm: { $value: '0.5rem', $description: 'Small gap' } } }));
+  });
+
+  afterEach(() => rmSync(root, { recursive: true, force: true }));
+
+  it('discovers components from readmes and drops a component when its readme is deleted', () => {
+    expect(catalog.listComponents()).toEqual(['ch-test']);
+    expect(() => catalog.getComponent('../docs/guide')).toThrow('Valid names: ch-test');
+    unlinkSync(join(root, readmePath));
+    expect(catalog.listComponents()).toEqual([]);
+  });
+
+  it('returns Markdown and parses the Stencil API sections', () => {
+    expect(catalog.getComponent('ch-test')).toEqual({
+      name: 'ch-test',
+      markdown,
+      props: [{ property: 'size', attribute: 'size', description: 'Control size.', type: '"sm" | "md"', default: '"md"' }],
+      events: [{ event: 'chChange', description: 'Emitted after a change.', type: 'CustomEvent<void>' }],
+      methods: [{ signature: 'focus() => Promise<void>', markdown: 'Focus the control.\n#### Returns\nType: `Promise<void>`' }],
+      slots: [{ slot: '', description: 'Default content' }],
+    });
+  });
+
+  it('uses CSS for token names and values and the token source for descriptions', () => {
+    expect(catalog.listTokens()).toEqual(['--spacing-sm', '--color-test']);
+    const spacing = { name: '--spacing-sm', value: '0.5rem', description: 'Small gap' };
+    expect(catalog.getTokens('--spacing-sm')).toEqual(spacing);
+    expect(catalog.getTokens()).toEqual([spacing, { name: '--color-test', value: 'red', description: null }]);
+    expect(() => catalog.getTokens('--missing')).toThrow('Unknown token');
+  });
+
+  it('searches guides and component readmes, ranks heading matches first, and limits results', () => {
+    const guideResult = { file: 'docs/guide.md', heading: 'Phrase search', snippet: 'Use a component with confidence.' };
+    expect(catalog.searchDocs('PHRASE SEARCH')).toEqual([guideResult, { file: readmePath, heading: 'ch-test', snippet: 'A fixture for phrase search.' }]);
+    expect(catalog.searchDocs('phrase search', 1)).toEqual([guideResult]);
+    expect(catalog.searchDocs('not documented')).toEqual([]);
+  });
+});
+
+it('lists exactly the component directories in the Chucao checkout', () => {
+  const checkout = resolve(import.meta.dirname, '../..');
+  const names = readdirSync(join(checkout, 'src/components'), { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && entry.name.startsWith('ch-'))
+    .map(entry => entry.name)
+    .toSorted();
+  expect(createCatalog(libraryRoot()).listComponents()).toEqual(names);
+});

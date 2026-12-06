@@ -59,6 +59,24 @@ Two things therefore need care:
 tells you which of the two cases you hit. It runs in the `verify` job and as
 `release-it`'s `after:release` hook, so an empty entry cannot ship.
 
+## Releasing the MCP server
+
+`@devschile/chucao-mcp` has its own version in
+`packages/chucao-mcp/package.json`. pnpm turns its workspace dependency
+into an exact dependency on the library version in the root `package.json`
+when it is packed or published.
+
+After the library version has been published to npm, bump the MCP package
+version on `main` if needed and run **Release MCP** from the Actions UI
+using `main`. Run it after each library release whose docs or tokens the
+server should expose. For the first MCP release, the library must be released
+with the component READMEs, guides, and token files; older tarballs do not
+contain them.
+
+The workflow checks the library tarball before publishing and skips an MCP
+version already on npm. If a run fails, fix the issue and re-dispatch it
+from `main`; no Git tag needs to be changed.
+
 ## New components and API changes require a release
 
 The docs-site gallery documents every component on the next `main` push
@@ -129,7 +147,7 @@ The workflows use the following repository secrets
 
 | Secret                  | Purpose                                                       |
 | ----------------------- | ------------------------------------------------------------- |
-| `NPM_TOKEN`             | npm publish (release workflow only)                           |
+| `NPM_TOKEN`             | npm publish (library and MCP release workflows)               |
 | `S3_ENDPOINT_URL`       | Garage S3 API endpoint, e.g. `https://s3-static.devschile.cl` |
 | `S3_BUCKET`             | Bucket containing the `chucao/` prefix                        |
 | `AWS_ACCESS_KEY_ID`     | Garage access key                                             |

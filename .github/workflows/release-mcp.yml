@@ -1,0 +1,63 @@
+name: Release MCP
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-mcp
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.17.0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Check that the documentation library is on npm
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./package.json').version")
+          archive=$(npm pack "@devschile/chucao@$version" --silent --pack-destination "$RUNNER_TEMP")
+          tar -tf "$RUNNER_TEMP/$archive" --wildcards \
+            'package/src/components/*/readme.md' 'package/docs/*.md' \
+            package/src/tokens/tokens.css package/chucao-tokens.json
+          tar -xOf "$RUNNER_TEMP/$archive" package/package.json |
+            node -e "const pkg = JSON.parse(require('node:fs').readFileSync(0, 'utf8')); if (pkg.exports?.['./package.json'] !== './package.json') throw Error('Library is missing its package.json export');"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Test MCP
+        run: pnpm --filter @devschile/chucao-mcp test
+
+      - name: Build MCP
+        run: pnpm --filter @devschile/chucao-mcp build
+
+      - name: Publish MCP if this version is not on npm yet
+        working-directory: packages/chucao-mcp
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./package.json').version")
+          if npm view "@devschile/chucao-mcp@$version" version >/dev/null 2>&1; then
+            echo "already published, skipping"
+          else
+            test -n "${NODE_AUTH_TOKEN:-}" || { echo "::error::NPM_TOKEN is empty or missing"; exit 1; }
+            printf '//registry.npmjs.org/:_authToken=%s\n' "$NODE_AUTH_TOKEN" >> "$HOME/.npmrc"
+            pnpm publish --no-git-checks --access public
+          fi
