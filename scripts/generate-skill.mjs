@@ -9,8 +9,12 @@ const skill = join(root, 'packages', 'chucao-skill');
 const read = file => readFileSync(join(skill, file), 'utf8');
 const components = realComponents(root);
 const tokens = realTokens(root);
-const aiGuide = readFileSync(join(root, 'docs', 'ai.md'), 'utf8').split(/^## Rules$/m)[0];
+// The allow-list table must stay above ## Rules so event tables cannot supply component summaries.
+const [aiGuide, rules] = readFileSync(join(root, 'docs', 'ai.md'), 'utf8').split(/^## Rules$/m);
 const summaries = new Map(Array.from(aiGuide.matchAll(/^\|\s*`(ch-[a-z0-9-]+)`\s*\|\s*(.+?)\s*\|$/gm), match => match.slice(1)));
+if (rules === undefined || summaries.size !== components.length || components.some(tag => !summaries.has(tag))) {
+  throw new Error('docs/ai.md: the component allow-list table must stay above ## Rules and contain one Tag and Purpose row for every component.');
+}
 const check = process.argv.includes('--check');
 
 async function render(file, heading, lines) {
@@ -25,6 +29,7 @@ async function render(file, heading, lines) {
 }
 
 function validate(file, content) {
+  // SKILL.md loads into every active prompt; references load only on demand.
   const limit = file === 'SKILL.md' ? 8000 : 20000;
   if (Buffer.byteLength(content) >= limit) {
     throw new Error(`${file}: must be under ${limit} bytes`);
@@ -55,13 +60,7 @@ const files = {
   'references/components.md': await render(
     'references/components.md',
     'Component index',
-    components.map(tag => {
-      const summary = summaries.get(tag);
-      if (!summary) {
-        throw new Error(`docs/ai.md: missing summary for ${tag}`);
-      }
-      return `- [\`${tag}\`](https://devschile.github.io/chucao/components/${tag}/): ${summary}`;
-    }),
+    components.map(tag => `- [\`${tag}\`](https://devschile.github.io/chucao/components/${tag}/): ${summaries.get(tag)}`),
   ),
 };
 
@@ -73,7 +72,15 @@ validate('SKILL.md', files['SKILL.md']);
 
 for (const [file, content] of Object.entries(files)) {
   if (check) {
-    if (read(file) !== content) {
+    const onDisk = read(file);
+    if (onDisk !== content) {
+      if (file === 'SKILL.md') {
+        try {
+          validate(file, onDisk);
+        } catch (error) {
+          console.error(`[skill] ${error.message}`);
+        }
+      }
       console.error(`[skill] ${file} is out of date. Run pnpm run generate:skill.`);
       process.exitCode = 1;
     }

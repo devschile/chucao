@@ -53,6 +53,7 @@ jobs:
       - name: Generate llms.txt
         run: pnpm run generate:llms
 
+      # The skill reads the allow-list in docs/ai.md, not llms.txt; their generation order is independent.
       - name: Generate agent skill
         run: pnpm run generate:skill
 
