@@ -1,0 +1,19 @@
+{
+  "name": "@devschile/chucao-skill",
+  "version": "0.1.0",
+  "description": "Agent skill for building accessible UI with the Chucao design system",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/devschile/chucao.git",
+    "directory": "packages/chucao-skill"
+  },
+  "files": [
+    "SKILL.md",
+    "references/",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -77,6 +77,21 @@ passes, since the manifest is unchanged. Merging a component change without
 releasing it is what triggers this, so treat the change and its release as one
 unit of work.
 
+## Agent skill releases
+
+`@devschile/chucao-skill` is versioned and published separately from the UI
+library. When the component list changes, run `pnpm run generate:skill`, bump
+`packages/chucao-skill/package.json`, and commit the regenerated Markdown with the
+component change. The PR gate checks that the skill's component and token lists
+agree with the source files.
+
+After the change lands on `main`, run **Release agent skill** from the Actions tab
+on `main`. The workflow checks the generated content and publishes the version
+in `packages/chucao-skill/package.json` to npm using `NPM_TOKEN`; a version
+already on npm is skipped. It does not publish the library or trigger a CDN
+deployment. Verify the published version using the tarball command in the
+[AI guide](ai.md#agent-skill).
+
 ## CDN deployment
 
 On every release the built `dist/chucao/` folder is synced to the Garage S3
@@ -129,7 +144,7 @@ The workflows use the following repository secrets
 
 | Secret                  | Purpose                                                       |
 | ----------------------- | ------------------------------------------------------------- |
-| `NPM_TOKEN`             | npm publish (release workflow only)                           |
+| `NPM_TOKEN`             | npm publish (library and agent skill release workflows)       |
 | `S3_ENDPOINT_URL`       | Garage S3 API endpoint, e.g. `https://s3-static.devschile.cl` |
 | `S3_BUCKET`             | Bucket containing the `chucao/` prefix                        |
 | `AWS_ACCESS_KEY_ID`     | Garage access key                                             |

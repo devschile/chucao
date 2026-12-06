@@ -28,9 +28,10 @@
  *   pnpm run check:ai
  *   node scripts/check-ai.mjs --publish-dir=publish
  */
-import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { dirname, isAbsolute, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { realComponents, realTokens } from './ai-catalog.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BASE_URL = 'https://devschile.github.io/chucao';
@@ -46,18 +47,6 @@ const problems = [];
 
 function fail(surface, message) {
   problems.push({ surface, message });
-}
-
-function realComponents() {
-  return readdirSync(join(root, 'src', 'components'), { withFileTypes: true })
-    .filter(entry => entry.isDirectory() && entry.name.startsWith('ch-'))
-    .map(entry => entry.name)
-    .sort();
-}
-
-function realTokens() {
-  const css = readFileSync(join(root, 'src', 'tokens', 'tokens.css'), 'utf8');
-  return new Set(Array.from(css.matchAll(/^\s*(--[a-z0-9-]+):/gm), match => match[1]));
 }
 
 /**
@@ -162,8 +151,8 @@ function checkAiTokens(ai, tokens) {
   return referenced.length;
 }
 
-const components = realComponents();
-const tokens = realTokens();
+const components = realComponents(root);
+const tokens = realTokens(root);
 const llms = readFileSync(join(root, 'llms.txt'), 'utf8');
 const ai = readFileSync(join(root, 'docs', 'ai.md'), 'utf8');
 

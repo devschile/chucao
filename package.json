@@ -269,6 +269,7 @@
     "generate": "stencil generate",
     "generate:gallery": "node scripts/generate-gallery.mjs",
     "generate:llms": "node scripts/generate-llms.mjs",
+    "generate:skill": "node scripts/generate-skill.mjs",
     "stamp:version": "node scripts/stamp-version.mjs docs-site/index.html",
     "check:released": "node scripts/check-released.mjs",
     "docs:serve": "pnpm build && pnpm run generate:gallery && node scripts/serve-docs.mjs",

@@ -53,6 +53,9 @@ jobs:
       - name: Generate llms.txt
         run: pnpm run generate:llms
 
+      - name: Generate agent skill
+        run: pnpm run generate:skill
+
       - name: Check the AI surfaces still resolve
         run: pnpm run check:ai
 
@@ -62,7 +65,7 @@ jobs:
       - name: Check generated output is committed
         run: |
           if ! git diff --exit-code; then
-            echo "::error::Generated files are out of date. Run 'pnpm build && pnpm run generate:gallery && pnpm run generate:llms' and commit the result."
+            echo "::error::Generated files are out of date. Run 'pnpm build && pnpm run generate:gallery && pnpm run generate:llms && pnpm run generate:skill' and commit the result."
             exit 1
           fi
 
