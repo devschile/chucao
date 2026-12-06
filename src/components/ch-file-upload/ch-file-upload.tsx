@@ -53,8 +53,10 @@ export class ChFileUpload {
   @Event() chReject: EventEmitter<File[]>;
 
   /**
-   * Emitted once per `clear()` call. A clear does not emit `chChange`: the
-   * consumer asked for it, so it already knows the selection is now empty.
+   * Emitted once per `clear()` call, with `detail` `undefined` by design —
+   * the cleared files are not passed along. A clear does not emit
+   * `chChange`: the consumer asked for it, so it already knows the selection
+   * is now empty.
    */
   @Event() chClear: EventEmitter<void>;
 
@@ -65,12 +67,16 @@ export class ChFileUpload {
   }
 
   /**
-   * Empties the selection and resets the native input, so picking the same
-   * file again fires `chChange`. Emits `chClear`, not `chChange`.
+   * Returns the component to its pristine state: empties the selection,
+   * drops the drag highlight and resets the native input, so picking the
+   * same file again fires `chChange`. Any interaction state added later
+   * (such as a touched flag for validation) must be reset here too. Emits
+   * `chClear`, not `chChange`.
    */
   @Method()
   async clear(): Promise<void> {
     this.files = [];
+    this.dragging = false;
     if (this.input) {
       this.input.value = '';
     }

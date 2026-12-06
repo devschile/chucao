@@ -42,19 +42,22 @@ wiring anything up.
 
 ## Events
 
-| Event      | Description                                                                                                                                   | Type                  |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| `chChange` | Emitted with the accepted files whenever the selection changes.                                                                               | `CustomEvent<File[]>` |
-| `chClear`  | Emitted once per `clear()` call. A clear does not emit `chChange`: the consumer asked for it, so it already knows the selection is now empty. | `CustomEvent<void>`   |
-| `chReject` | Emitted with the files a drop rejected for not matching `accept`.                                                                             | `CustomEvent<File[]>` |
+| Event      | Description                                                                                                                                                                                                                 | Type                  |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| `chChange` | Emitted with the accepted files whenever the selection changes.                                                                                                                                                             | `CustomEvent<File[]>` |
+| `chClear`  | Emitted once per `clear()` call, with `detail` `undefined` by design — the cleared files are not passed along. A clear does not emit `chChange`: the consumer asked for it, so it already knows the selection is now empty. | `CustomEvent<void>`   |
+| `chReject` | Emitted with the files a drop rejected for not matching `accept`.                                                                                                                                                           | `CustomEvent<File[]>` |
 
 
 ## Methods
 
 ### `clear() => Promise<void>`
 
-Empties the selection and resets the native input, so picking the same
-file again fires `chChange`. Emits `chClear`, not `chChange`.
+Returns the component to its pristine state: empties the selection,
+drops the drag highlight and resets the native input, so picking the
+same file again fires `chChange`. Any interaction state added later
+(such as a touched flag for validation) must be reset here too. Emits
+`chClear`, not `chChange`.
 
 #### Returns
 
