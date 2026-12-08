@@ -1,0 +1,58 @@
+:host {
+  display: inline-block;
+  font-family: var(--typography-heading);
+  line-height: 1;
+  vertical-align: baseline;
+}
+
+.kbd-combo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.kbd-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--typography-weight-semibold);
+  white-space: nowrap;
+  user-select: none;
+  min-width: 1.75em;
+  padding: var(--spacing-2xs) var(--spacing-sm);
+  border: var(--border-width) solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-default);
+  color: var(--color-text-primary);
+}
+
+.kbd-sep {
+  color: var(--color-text-secondary);
+  font-size: 0.75em;
+}
+
+/* Physical keycap: a heavier bottom edge and a soft shadow lift the face. */
+.kbd--default .kbd-key {
+  border-bottom-width: calc(var(--border-width) * 3);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.kbd--sm .kbd-key {
+  font-size: var(--typography-size-xs);
+  padding: var(--spacing-2xs) var(--spacing-xs);
+}
+
+.kbd--md .kbd-key {
+  font-size: var(--typography-size-sm);
+  padding: var(--spacing-xs) var(--spacing-sm);
+}
+
+.kbd--subtle .kbd-key {
+  background: transparent;
+  border-bottom-width: var(--border-width);
+  box-shadow: none;
+  color: var(--color-text-secondary);
+}

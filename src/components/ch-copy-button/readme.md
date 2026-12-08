@@ -48,6 +48,10 @@ rejects, nothing is copied and `chCopyError` fires instead of `chCopy`.
 
 ## Dependencies
 
+### Used by
+
+ - [ch-code-block](../ch-code-block)
+
 ### Depends on
 
 - [ch-button](../ch-button)
@@ -57,6 +61,7 @@ rejects, nothing is copied and `chCopyError` fires instead of `chCopy`.
 graph TD;
   ch-copy-button --> ch-button
   ch-button --> ch-spinner
+  ch-code-block --> ch-copy-button
   style ch-copy-button fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

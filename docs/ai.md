@@ -6,18 +6,21 @@ and code generators.
 
 ## Component allow-list
 
-Chucao exposes exactly 42 components. Nothing else exists — do not invent
+Chucao exposes exactly 46 components. Nothing else exists — do not invent
 tags.
 
 | Tag                    | Purpose                                        |
 | ---------------------- | ---------------------------------------------- |
 | `ch-accordion`         | Collapsible content sections                   |
 | `ch-alert`             | Status messages (default, positive, warning)   |
+| `ch-avatar`            | Image, initials or glyph identity              |
+| `ch-avatar-group`      | Stack of avatars with a +N overflow            |
 | `ch-badge`             | Small status indicators                        |
 | `ch-button`            | Interactive button                             |
 | `ch-card`              | Content container                              |
 | `ch-checkbox`          | Checkbox input                                 |
 | `ch-cluster`           | Horizontal wrapping flow                       |
+| `ch-code-block`        | Code snippet with a copy button                |
 | `ch-combobox`          | Filterable picker, single, multiple, free text |
 | `ch-copy-button`       | Copies `value` to the clipboard                |
 | `ch-confirm-dialog`    | Confirmation over `ch-modal`, one outcome      |
@@ -31,6 +34,7 @@ tags.
 | `ch-icon`              | Single Lucide glyph                            |
 | `ch-icon-button`       | Icon-only button, label required               |
 | `ch-input`             | Text input field                               |
+| `ch-kbd`               | Keyboard key or shortcut                       |
 | `ch-link`              | Hyperlink                                      |
 | `ch-menu`              | Action menu behind a trigger                   |
 | `ch-modal`             | Dialog overlay                                 |

@@ -276,6 +276,34 @@
             >
               <a class="side-link" href="#ch-timeline">ch-timeline</a>
             </li>
+            <li
+              class="side-item"
+              data-name="ch-kbd"
+              data-desc='Tecla o atajo de teclado como elemento semántico &lt;kbd&gt;. Sin keys renderiza el slot dentro de un solo &lt;kbd&gt;; con keys="Ctrl+K" lo separa en un &lt;kbd&gt; por tecla, dentro de un &lt;kbd&gt; externo y con separadores aria-hidden, la forma que describe la especificación de HTML. Un + final es la tecla más, así que keys="⌘++" es Cmd más el signo. size (sm/md) lo achica para tablas y menús; variant="subtle" cambia el relieve de tecla por una píldora plana.'
+            >
+              <a class="side-link" href="#ch-kbd">ch-kbd</a>
+            </li>
+            <li
+              class="side-item"
+              data-name="ch-avatar"
+              data-desc="Identidad de una persona: imagen, iniciales o glifo genérico. La cadena de respaldo es determinista — una src válida, si no initials o las iniciales de name (sin acentos, hasta dos letras), si no un glifo. Si la imagen falla cae al siguiente paso, y cambiar src reintenta la imagen. size va de xs a xl, shape entre circle y rounded, y status agrega un punto de presencia. decorative la oculta del árbol de accesibilidad cuando el nombre ya aparece al lado."
+            >
+              <a class="side-link" href="#ch-avatar">ch-avatar</a>
+            </li>
+            <li
+              class="side-item"
+              data-name="ch-avatar-group"
+              data-desc="Fila de ch-avatar que colapsa lo que sobra en una píldora +N. Propaga size a cada avatar y oculta los que pasan de max; total sirve cuando el servidor ya truncó la lista (tres avatares de cuarenta y dos muestran +39). Los avatares se superponen con un anillo de recorte en el fondo, y label nombra el grupo para lectores de pantalla."
+            >
+              <a class="side-link" href="#ch-avatar-group">ch-avatar-group</a>
+            </li>
+            <li
+              class="side-item"
+              data-name="ch-code-block"
+              data-desc='Visor de código con el botón de copiar de ch-copy-button. Con code renderiza línea por línea y respeta la sangría; sin code se puede pasar HTML ya resaltado (Shiki, Prism) por el slot y copia su textContent. filename o language activan la barra de encabezado (&lt;figure&gt;/&lt;figcaption&gt;); sin ellos el botón flota arriba a la derecha. show-line-numbers agrega una gutter aria-hidden y no seleccionable, highlight-lines="2,5-7" marca filas, y el &lt;pre&gt; es enfocable (role="region") para desplazarse con teclado.'
+            >
+              <a class="side-link" href="#ch-code-block">ch-code-block</a>
+            </li>
             <li class="side-group">Layout</li>
             <li
               class="side-item"
@@ -1161,6 +1189,141 @@
   <span class="t">&lt;li</span><span class="t">&gt;</span><span class="t">&lt;ch-icon</span> <span class="a">name</span>="spinner"<span class="t">&gt;</span><span class="t">&lt;/ch-icon</span><span class="t">&gt;</span> <span class="t">&lt;time</span><span class="t">&gt;</span>4 nov<span class="t">&lt;/time</span><span class="t">&gt;</span> En despacho<span class="t">&lt;/li</span><span class="t">&gt;</span>
   <span class="t">&lt;li</span><span class="t">&gt;</span><span class="t">&lt;time</span><span class="t">&gt;</span>9 nov<span class="t">&lt;/time</span><span class="t">&gt;</span> Entregado<span class="t">&lt;/li</span><span class="t">&gt;</span>
 <span class="t">&lt;/ch-timeline</span><span class="t">&gt;</span></code></pre>
+          </div>
+
+          <div class="comp" id="ch-kbd" tabindex="-1">
+            <div class="comp-head">
+              <h3>ch-kbd</h3>
+              <span class="tag">@devschile/chucao/ch-kbd</span>
+            </div>
+            <p class="comp-desc">
+              Tecla o atajo de teclado como elemento semántico <code>&lt;kbd&gt;</code>. Sin <code>keys</code> renderiza el slot dentro de un solo <code>&lt;kbd&gt;</code>; con
+              <code>keys="Ctrl+K"</code> lo separa en un <code>&lt;kbd&gt;</code> por tecla, dentro de un <code>&lt;kbd&gt;</code> externo y con separadores
+              <code>aria-hidden</code>, la forma que describe la especificación de HTML. Un <code>+</code> final es la tecla más, así que <code>keys="⌘++"</code> es Cmd más el
+              signo. <code>size</code> (<code>sm</code>/<code>md</code>) lo achica para tablas y menús; <code>variant="subtle"</code> cambia el relieve de tecla por una píldora
+              plana.
+            </p>
+            <div class="comp-demo">
+              <ch-cluster gap="sm">
+                <ch-kbd>Esc</ch-kbd>
+                <ch-kbd keys="Ctrl+K"></ch-kbd>
+                <ch-kbd keys="Ctrl+Shift+P" variant="subtle"></ch-kbd>
+                <ch-kbd keys="⌘++" size="sm"></ch-kbd>
+              </ch-cluster>
+              <ch-menu placement="bottom-start">
+                <ch-button slot="trigger" variant="secondary" size="sm">Buscar <ch-kbd keys="Ctrl+K" size="sm"></ch-kbd></ch-button>
+                <button>Buscar en componentes <ch-kbd keys="⌘+K" size="sm"></ch-kbd></button>
+                <button>Buscar en documentos <ch-kbd keys="⌘+Shift+F" size="sm"></ch-kbd></button>
+              </ch-menu>
+            </div>
+            <pre class="comp-code"><code><span class="t">&lt;ch-cluster</span> <span class="a">gap</span>="sm"<span class="t">&gt;</span>
+  <span class="t">&lt;ch-kbd</span><span class="t">&gt;</span>Esc<span class="t">&lt;/ch-kbd</span><span class="t">&gt;</span>
+  <span class="t">&lt;ch-kbd</span> <span class="a">keys</span>="Ctrl+K"<span class="t">&gt;</span><span class="t">&lt;/ch-kbd</span><span class="t">&gt;</span>
+  <span class="t">&lt;ch-kbd</span> <span class="a">keys</span>="Ctrl+Shift+P" <span class="a">variant</span>="subtle"<span class="t">&gt;</span><span class="t">&lt;/ch-kbd</span><span class="t">&gt;</span>
+  <span class="t">&lt;ch-kbd</span> <span class="a">keys</span>="⌘++" <span class="a">size</span>="sm"<span class="t">&gt;</span><span class="t">&lt;/ch-kbd</span><span class="t">&gt;</span>
+<span class="t">&lt;/ch-cluster</span><span class="t">&gt;</span>
+<span class="t">&lt;ch-menu</span> <span class="a">placement</span>="bottom-start"<span class="t">&gt;</span>
+  <span class="t">&lt;ch-button</span> <span class="a">slot</span>="trigger" <span class="a">variant</span>="secondary" <span class="a">size</span>="sm"<span class="t">&gt;</span>Buscar <span class="t">&lt;ch-kbd</span> <span class="a">keys</span>="Ctrl+K" <span class="a">size</span>="sm"<span class="t">&gt;</span><span class="t">&lt;/ch-kbd</span><span class="t">&gt;</span><span class="t">&lt;/ch-button</span><span class="t">&gt;</span>
+  <span class="t">&lt;button</span><span class="t">&gt;</span>Buscar en componentes <span class="t">&lt;ch-kbd</span> <span class="a">keys</span>="⌘+K" <span class="a">size</span>="sm"<span class="t">&gt;</span><span class="t">&lt;/ch-kbd</span><span class="t">&gt;</span><span class="t">&lt;/button</span><span class="t">&gt;</span>
+  <span class="t">&lt;button</span><span class="t">&gt;</span>Buscar en documentos <span class="t">&lt;ch-kbd</span> <span class="a">keys</span>="⌘+Shift+F" <span class="a">size</span>="sm"<span class="t">&gt;</span><span class="t">&lt;/ch-kbd</span><span class="t">&gt;</span><span class="t">&lt;/button</span><span class="t">&gt;</span>
+<span class="t">&lt;/ch-menu</span><span class="t">&gt;</span></code></pre>
+          </div>
+
+          <div class="comp" id="ch-avatar" tabindex="-1">
+            <div class="comp-head">
+              <h3>ch-avatar</h3>
+              <span class="tag">@devschile/chucao/ch-avatar</span>
+            </div>
+            <p class="comp-desc">
+              Identidad de una persona: imagen, iniciales o glifo genérico. La cadena de respaldo es determinista — una <code>src</code> válida, si no <code>initials</code> o las
+              iniciales de <code>name</code> (sin acentos, hasta dos letras), si no un glifo. Si la imagen falla cae al siguiente paso, y cambiar <code>src</code> reintenta la
+              imagen. <code>size</code> va de <code>xs</code> a <code>xl</code>, <code>shape</code> entre <code>circle</code> y <code>rounded</code>, y <code>status</code> agrega
+              un punto de presencia. <code>decorative</code> la oculta del árbol de accesibilidad cuando el nombre ya aparece al lado.
+            </p>
+            <div class="comp-demo">
+              <ch-avatar name="Ada Lovelace" status="online" status-label="En línea"></ch-avatar>
+              <ch-avatar name="José Pérez" size="lg" status="busy" status-label="Ausente"></ch-avatar>
+              <ch-avatar name="Huemul" size="sm" shape="rounded" status="away" status-label="Vuelve luego"></ch-avatar>
+              <ch-avatar size="xl" shape="rounded" name="Huemul"></ch-avatar>
+              <ch-cluster gap="sm"><ch-avatar name="juan_brujo" size="xs" decorative></ch-avatar><span>juan_brujo</span></ch-cluster>
+            </div>
+            <pre
+              class="comp-code"
+            ><code><span class="t">&lt;ch-avatar</span> <span class="a">name</span>="Ada Lovelace" <span class="a">status</span>="online" <span class="a">status-label</span>="En línea"<span class="t">&gt;</span><span class="t">&lt;/ch-avatar</span><span class="t">&gt;</span>
+<span class="t">&lt;ch-avatar</span> <span class="a">name</span>="José Pérez" <span class="a">size</span>="lg" <span class="a">status</span>="busy" <span class="a">status-label</span>="Ausente"<span class="t">&gt;</span><span class="t">&lt;/ch-avatar</span><span class="t">&gt;</span>
+<span class="t">&lt;ch-avatar</span> <span class="a">name</span>="Huemul" <span class="a">size</span>="sm" <span class="a">shape</span>="rounded" <span class="a">status</span>="away" <span class="a">status-label</span>="Vuelve luego"<span class="t">&gt;</span><span class="t">&lt;/ch-avatar</span><span class="t">&gt;</span>
+<span class="t">&lt;ch-avatar</span> <span class="a">size</span>="xl" <span class="a">shape</span>="rounded" <span class="a">name</span>="Huemul"<span class="t">&gt;</span><span class="t">&lt;/ch-avatar</span><span class="t">&gt;</span>
+<span class="t">&lt;ch-cluster</span> <span class="a">gap</span>="sm"<span class="t">&gt;</span><span class="t">&lt;ch-avatar</span> <span class="a">name</span>="juan_brujo" <span class="a">size</span>="xs" <span class="a">decorative</span><span class="t">&gt;</span><span class="t">&lt;/ch-avatar</span><span class="t">&gt;</span><span class="t">&lt;span</span><span class="t">&gt;</span>juan_brujo<span class="t">&lt;/span</span><span class="t">&gt;</span><span class="t">&lt;/ch-cluster</span><span class="t">&gt;</span></code></pre>
+          </div>
+
+          <div class="comp" id="ch-avatar-group" tabindex="-1">
+            <div class="comp-head">
+              <h3>ch-avatar-group</h3>
+              <span class="tag">@devschile/chucao/ch-avatar-group</span>
+            </div>
+            <p class="comp-desc">
+              Fila de <code>ch-avatar</code> que colapsa lo que sobra en una píldora <code>+N</code>. Propaga <code>size</code> a cada avatar y oculta los que pasan de
+              <code>max</code>; <code>total</code> sirve cuando el servidor ya truncó la lista (tres avatares de cuarenta y dos muestran <code>+39</code>). Los avatares se
+              superponen con un anillo de recorte en el fondo, y <code>label</code> nombra el grupo para lectores de pantalla.
+            </p>
+            <div class="comp-demo">
+              <ch-avatar-group max="3" total="42" label="42 contribuyentes">
+                <ch-avatar name="Ada Lovelace" status="online"></ch-avatar>
+                <ch-avatar name="José Pérez" status="busy"></ch-avatar>
+                <ch-avatar name="Huemul" status="away"></ch-avatar>
+              </ch-avatar-group>
+              <ch-avatar-group max="4" size="sm" label="Equipo de Chucao">
+                <ch-avatar name="Ada Lovelace"></ch-avatar>
+                <ch-avatar name="Grace Hopper"></ch-avatar>
+                <ch-avatar name="José Pérez"></ch-avatar>
+                <ch-avatar name="Juan Brujo"></ch-avatar>
+                <ch-avatar name="Huemul"></ch-avatar>
+              </ch-avatar-group>
+            </div>
+            <pre
+              class="comp-code"
+            ><code><span class="t">&lt;ch-avatar-group</span> <span class="a">max</span>="3" <span class="a">total</span>="42" <span class="a">label</span>="42 contribuyentes"<span class="t">&gt;</span>
+  <span class="t">&lt;ch-avatar</span> <span class="a">name</span>="Ada Lovelace" <span class="a">status</span>="online"<span class="t">&gt;</span><span class="t">&lt;/ch-avatar</span><span class="t">&gt;</span>
+  <span class="t">&lt;ch-avatar</span> <span class="a">name</span>="José Pérez" <span class="a">status</span>="busy"<span class="t">&gt;</span><span class="t">&lt;/ch-avatar</span><span class="t">&gt;</span>
+  <span class="t">&lt;ch-avatar</span> <span class="a">name</span>="Huemul" <span class="a">status</span>="away"<span class="t">&gt;</span><span class="t">&lt;/ch-avatar</span><span class="t">&gt;</span>
+<span class="t">&lt;/ch-avatar-group</span><span class="t">&gt;</span>
+<span class="t">&lt;ch-avatar-group</span> <span class="a">max</span>="4" <span class="a">size</span>="sm" <span class="a">label</span>="Equipo de Chucao"<span class="t">&gt;</span>
+  <span class="t">&lt;ch-avatar</span> <span class="a">name</span>="Ada Lovelace"<span class="t">&gt;</span><span class="t">&lt;/ch-avatar</span><span class="t">&gt;</span>
+  <span class="t">&lt;ch-avatar</span> <span class="a">name</span>="Grace Hopper"<span class="t">&gt;</span><span class="t">&lt;/ch-avatar</span><span class="t">&gt;</span>
+  <span class="t">&lt;ch-avatar</span> <span class="a">name</span>="José Pérez"<span class="t">&gt;</span><span class="t">&lt;/ch-avatar</span><span class="t">&gt;</span>
+  <span class="t">&lt;ch-avatar</span> <span class="a">name</span>="Juan Brujo"<span class="t">&gt;</span><span class="t">&lt;/ch-avatar</span><span class="t">&gt;</span>
+  <span class="t">&lt;ch-avatar</span> <span class="a">name</span>="Huemul"<span class="t">&gt;</span><span class="t">&lt;/ch-avatar</span><span class="t">&gt;</span>
+<span class="t">&lt;/ch-avatar-group</span><span class="t">&gt;</span></code></pre>
+          </div>
+
+          <div class="comp" id="ch-code-block" tabindex="-1">
+            <div class="comp-head">
+              <h3>ch-code-block</h3>
+              <span class="tag">@devschile/chucao/ch-code-block</span>
+            </div>
+            <p class="comp-desc">
+              Visor de código con el botón de copiar de <code>ch-copy-button</code>. Con <code>code</code> renderiza línea por línea y respeta la sangría; sin <code>code</code> se
+              puede pasar HTML ya resaltado (Shiki, Prism) por el slot y copia su <code>textContent</code>. <code>filename</code> o <code>language</code> activan la barra de
+              encabezado (<code>&lt;figure&gt;</code>/<code>&lt;figcaption&gt;</code>); sin ellos el botón flota arriba a la derecha. <code>show-line-numbers</code> agrega una
+              gutter <code>aria-hidden</code> y no seleccionable, <code>highlight-lines="2,5-7"</code> marca filas, y el <code>&lt;pre&gt;</code> es enfocable
+              (<code>role="region"</code>) para desplazarse con teclado.
+            </p>
+            <div class="comp-demo">
+              <ch-code-block
+                language="ts"
+                filename="src/contador.ts"
+                highlight-lines="4"
+                show-line-numbers
+                code="import { h } from '@stencil/core';&#10;&#10;export const paso = (n: number) => n + 1;&#10;export const total = [1, 2, 3].map(paso);"
+              ></ch-code-block>
+              <ch-code-block language="bash" code="pnpm install @devschile/chucao"></ch-code-block>
+              <ch-code-block code='<ch-kbd keys="Ctrl+K"></ch-kbd>'></ch-code-block>
+            </div>
+            <pre
+              class="comp-code"
+            ><code><span class="t">&lt;ch-code-block</span> <span class="a">language</span>="ts" <span class="a">filename</span>="src/contador.ts" <span class="a">highlight-lines</span>="4" <span class="a">show-line-numbers</span> <span class="a">code</span>="<span class="a">import</span> { <span class="a">h</span> } <span class="a">from</span> '@<span class="a">stencil</span>/<span class="a">core</span>';&#10;&#10;<span class="a">export</span> <span class="a">const</span> <span class="a">paso</span> = (<span class="a">n</span>: <span class="a">number</span>) =<span class="t">&gt;</span> n + 1;&#10;export const total = [1, 2, 3].map(paso);"><span class="t">&lt;/ch-code-block</span><span class="t">&gt;</span>
+<span class="t">&lt;ch-code-block</span> <span class="a">language</span>="bash" <span class="a">code</span>="pnpm install @devschile/chucao"<span class="t">&gt;</span><span class="t">&lt;/ch-code-block</span><span class="t">&gt;</span>
+<span class="t">&lt;ch-code-block</span> <span class="a">code</span>="<<span class="a">ch-kbd</span> <span class="a">keys</span>=&<span class="a">quot</span>;C<span class="a">trl</span>+K&<span class="a">quot</span>;<span class="t">&gt;</span><span class="t">&lt;/ch-kbd</span><span class="t">&gt;</span>"><span class="t">&lt;/ch-code-block</span><span class="t">&gt;</span></code></pre>
           </div>
 
           <h3 class="comp-group" id="grupo-layout">Layout</h3>

@@ -18,6 +18,8 @@
  *     declaration order within a category is preserved.
  */
 
+import { developerSignatureGallery } from './gallery/data-developer-signature.mjs';
+
 export const categories = [
   { id: 'acciones', label: 'Acciones' },
   { id: 'formularios', label: 'Formularios' },
@@ -675,4 +677,5 @@ export const gallery = [
       '<div class="demo-tooltip-edge"><ch-tooltip placement="top"><button class="demo-tooltip-trigger" type="button" slot="trigger">En el borde</button><span slot="content">Si no cabe arriba, el globo se voltea y se corre para no salirse de la pantalla</span></ch-tooltip></div>',
     ],
   },
+  ...developerSignatureGallery,
 ];

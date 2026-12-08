@@ -45,11 +45,14 @@ For a simple card, start with the default slot and style its content with existi
 
 - `ch-accordion`
 - `ch-alert`
+- `ch-avatar`
+- `ch-avatar-group`
 - `ch-badge`
 - `ch-button`
 - `ch-card`
 - `ch-checkbox`
 - `ch-cluster`
+- `ch-code-block`
 - `ch-combobox`
 - `ch-confirm-dialog`
 - `ch-copy-button`
@@ -63,6 +66,7 @@ For a simple card, start with the default slot and style its content with existi
 - `ch-icon`
 - `ch-icon-button`
 - `ch-input`
+- `ch-kbd`
 - `ch-link`
 - `ch-menu`
 - `ch-modal`
