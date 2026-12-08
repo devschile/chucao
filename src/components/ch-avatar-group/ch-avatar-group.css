@@ -12,15 +12,20 @@
   align-items: center;
 }
 
+/* Stencil's `::slotted()` only honours plain declarations — a computed
+   `margin-inline-start` was dropped in Chromium, which left the faces laid
+   out edge to edge with no overlap. The overlap is therefore drawn by the
+   avatars themselves, driven by a custom property that does inherit. */
+:host {
+  --avatar-stack-overlap: calc(var(--spacing-md) * -1);
+}
+
 ::slotted(ch-avatar) {
   --avatar-ring: var(--color-background-base);
-  margin-inline-start: calc(var(--spacing-md) * -1);
-  border-color: var(--color-background-base);
-  border-width: calc(var(--border-width) * 2);
 }
 
 ::slotted(ch-avatar:first-child) {
-  margin-inline-start: 0;
+  --avatar-stack-overlap: 0px;
 }
 
 ::slotted(ch-avatar[hidden]) {
@@ -37,6 +42,11 @@
   border: calc(var(--border-width) * 2) solid var(--color-background-base);
   border-radius: var(--radius-pill);
   background: var(--color-surface-default);
+  /* A flex item shrinks to its content unless it is told not to, which made
+     the pill shorter than the avatars it sits next to. */
+  min-width: var(--avatar-group-size, 2.5rem);
+  height: var(--avatar-group-size, 2.5rem);
+  padding-inline: var(--spacing-xs);
   color: var(--color-text-secondary);
   font-family: var(--typography-heading);
   font-weight: var(--typography-weight-semibold);
@@ -44,32 +54,52 @@
   user-select: none;
 }
 
+.avatar-group--xs {
+  --avatar-group-size: 1.5rem;
+}
+
 .avatar-group--xs .avatar-group-overflow {
-  width: 1.5rem;
+  width: auto;
   height: 1.5rem;
   font-size: var(--typography-size-xs);
 }
 
+.avatar-group--sm {
+  --avatar-group-size: 2rem;
+}
+
 .avatar-group--sm .avatar-group-overflow {
-  width: 2rem;
+  width: auto;
   height: 2rem;
   font-size: var(--typography-size-xs);
 }
 
+.avatar-group--md {
+  --avatar-group-size: 2.5rem;
+}
+
 .avatar-group--md .avatar-group-overflow {
-  width: 2.5rem;
+  width: auto;
   height: 2.5rem;
   font-size: var(--typography-size-sm);
 }
 
+.avatar-group--lg {
+  --avatar-group-size: 3.25rem;
+}
+
 .avatar-group--lg .avatar-group-overflow {
-  width: 3.25rem;
+  width: auto;
   height: 3.25rem;
   font-size: var(--typography-size-sm);
 }
 
+.avatar-group--xl {
+  --avatar-group-size: 4rem;
+}
+
 .avatar-group--xl .avatar-group-overflow {
-  width: 4rem;
+  width: auto;
   height: 4rem;
   font-size: var(--typography-size-md);
 }

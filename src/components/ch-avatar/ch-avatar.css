@@ -1,4 +1,6 @@
 :host {
+  /* Negative only when ch-avatar-group sets it, so a bare avatar never moves. */
+  margin-inline-start: var(--avatar-stack-overlap, 0px);
   display: inline-flex;
   position: relative;
   flex: none;
@@ -6,7 +8,9 @@
   width: var(--avatar-size);
   height: var(--avatar-size);
   border-radius: var(--avatar-radius);
-  border: var(--border-width) solid var(--color-border-default);
+  /* Non-text boundary: `--color-border-default` measures 1.3:1 against the
+     page, below the 3:1 of WCAG 1.4.11. The secondary text colour does hold. */
+  border: var(--border-width) solid var(--color-text-secondary);
   background: var(--color-surface-default);
   color: var(--color-text-primary);
   font-family: var(--typography-heading);

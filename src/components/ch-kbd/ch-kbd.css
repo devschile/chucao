@@ -23,7 +23,10 @@
   user-select: none;
   min-width: 1.75em;
   padding: var(--spacing-2xs) var(--spacing-sm);
-  border: var(--border-width) solid var(--color-border-default);
+  /* `--color-border-default` is only 1.3:1 against the page in both themes,
+     so the keycap edge (a non-text boundary, WCAG 1.4.11) is drawn from the
+     secondary text colour instead: measured 5.3:1 light, 6.2:1 dark. */
+  border: var(--border-width) solid var(--color-text-secondary);
   border-radius: var(--radius-sm);
   background: var(--color-surface-default);
   color: var(--color-text-primary);
