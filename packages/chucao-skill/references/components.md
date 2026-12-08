@@ -16,11 +16,14 @@ Open the linked generated README for the component you use to confirm the curren
 
 - [`ch-accordion`](https://devschile.github.io/chucao/components/ch-accordion/): Collapsible content sections
 - [`ch-alert`](https://devschile.github.io/chucao/components/ch-alert/): Status messages (default, positive, warning)
+- [`ch-avatar`](https://devschile.github.io/chucao/components/ch-avatar/): Image, initials or glyph identity
+- [`ch-avatar-group`](https://devschile.github.io/chucao/components/ch-avatar-group/): Stack of avatars with a +N overflow
 - [`ch-badge`](https://devschile.github.io/chucao/components/ch-badge/): Small status indicators
 - [`ch-button`](https://devschile.github.io/chucao/components/ch-button/): Interactive button
 - [`ch-card`](https://devschile.github.io/chucao/components/ch-card/): Content container
 - [`ch-checkbox`](https://devschile.github.io/chucao/components/ch-checkbox/): Checkbox input
 - [`ch-cluster`](https://devschile.github.io/chucao/components/ch-cluster/): Horizontal wrapping flow
+- [`ch-code-block`](https://devschile.github.io/chucao/components/ch-code-block/): Code snippet with a copy button
 - [`ch-combobox`](https://devschile.github.io/chucao/components/ch-combobox/): Filterable picker, single, multiple, free text
 - [`ch-confirm-dialog`](https://devschile.github.io/chucao/components/ch-confirm-dialog/): Confirmation over `ch-modal`, one outcome
 - [`ch-copy-button`](https://devschile.github.io/chucao/components/ch-copy-button/): Copies `value` to the clipboard
@@ -34,6 +37,7 @@ Open the linked generated README for the component you use to confirm the curren
 - [`ch-icon`](https://devschile.github.io/chucao/components/ch-icon/): Single Lucide glyph
 - [`ch-icon-button`](https://devschile.github.io/chucao/components/ch-icon-button/): Icon-only button, label required
 - [`ch-input`](https://devschile.github.io/chucao/components/ch-input/): Text input field
+- [`ch-kbd`](https://devschile.github.io/chucao/components/ch-kbd/): Keyboard key or shortcut
 - [`ch-link`](https://devschile.github.io/chucao/components/ch-link/): Hyperlink
 - [`ch-menu`](https://devschile.github.io/chucao/components/ch-menu/): Action menu behind a trigger
 - [`ch-modal`](https://devschile.github.io/chucao/components/ch-modal/): Dialog overlay

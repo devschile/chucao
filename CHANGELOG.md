@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Features
+
+- **ch-kbd** — semantic `<kbd>` for a key or a `+`-delimited shortcut, with `size` (`sm`/`md`) and a raised `default` or flat `subtle` variant ([#174](https://github.com/devschile/chucao/issues/174))
+- **ch-avatar** — image, initials or glyph identity with a deterministic fallback chain, an `onerror` recovery that resets on `src`, sizes `xs`–`xl`, `circle`/`rounded`, presence `status` and `decorative` ([#175](https://github.com/devschile/chucao/issues/175))
+- **ch-avatar-group** — overlapping `ch-avatar` stack that propagates `size`, truncates at `max` and renders a `+N` pill, with an explicit `total` for a list the server already cut ([#175](https://github.com/devschile/chucao/issues/175))
+- **ch-code-block** — developer code viewer composing `ch-copy-button`, with `filename`/`language` header, non-selectable line numbers, `highlightLines`, `wrap`, `maxHeight` and a keyboard-reachable `<pre>` ([#176](https://github.com/devschile/chucao/issues/176))
+
 
 ## [2.14.0](https://github.com/devschile/chucao/compare/2.13.0...2.14.0) (2026-12-06)
 

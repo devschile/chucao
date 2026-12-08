@@ -34,6 +34,14 @@
       "import": "./dist/components/ch-alert.js",
       "types": "./dist/components/ch-alert.d.ts"
     },
+    "./ch-avatar": {
+      "import": "./dist/components/ch-avatar.js",
+      "types": "./dist/components/ch-avatar.d.ts"
+    },
+    "./ch-avatar-group": {
+      "import": "./dist/components/ch-avatar-group.js",
+      "types": "./dist/components/ch-avatar-group.d.ts"
+    },
     "./ch-badge": {
       "import": "./dist/components/ch-badge.js",
       "types": "./dist/components/ch-badge.d.ts"
@@ -53,6 +61,10 @@
     "./ch-cluster": {
       "import": "./dist/components/ch-cluster.js",
       "types": "./dist/components/ch-cluster.d.ts"
+    },
+    "./ch-code-block": {
+      "import": "./dist/components/ch-code-block.js",
+      "types": "./dist/components/ch-code-block.d.ts"
     },
     "./ch-combobox": {
       "import": "./dist/components/ch-combobox.js",
@@ -105,6 +117,10 @@
     "./ch-input": {
       "import": "./dist/components/ch-input.js",
       "types": "./dist/components/ch-input.d.ts"
+    },
+    "./ch-kbd": {
+      "import": "./dist/components/ch-kbd.js",
+      "types": "./dist/components/ch-kbd.d.ts"
     },
     "./ch-link": {
       "import": "./dist/components/ch-link.js",

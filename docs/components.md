@@ -402,6 +402,51 @@ identified and documented these conventions.
   CTAs), or style the internal element via `ch-link::part(link)`.
   `ch-divider` renders a native `<hr>` with
   `horizontal` (default) / `vertical` orientations and `aria-orientation`.
+- **Keyboard shortcuts**: `ch-kbd` is the one place a key is drawn. Without
+  `keys` the default slot renders inside a single `<kbd>`; with
+  `keys="Ctrl+K"` the shorthand is split on `+` and each segment gets its own
+  `<kbd>`, wrapped in an outer `<kbd>` and joined by an `aria-hidden` `+` —
+  the shape the HTML specification gives for a multi-key input. A trailing
+  `+` is the plus key, so `keys="⌘++"` means Cmd plus `+`, and empty segments
+  from a sloppy shorthand are dropped rather than rendered. `size="sm"` fits
+  dense tables and menu items, `variant="subtle"` trades the raised keycap
+  for a flat pill. The background is `--color-surface-default`, which is
+  deliberately translucent so the key reads on both themes: the hosted
+  Inconsolata is what carries the developer voice, not the fill.
+- **Community identity**: `ch-avatar` resolves to exactly one face through a
+  deterministic chain — a valid `src` image, otherwise `initials` or the
+  initials computed from `name`, otherwise a generic person glyph. Initials
+  are computed by `initialsFor` in `ch-avatar/initials.ts`: accents are
+  stripped, only letters and digits are kept (so `juan_brujo` yields `JB`,
+  not `J_`), and the first letter of the first and last word are taken.
+  An image that fails to load drops to the next step instead of showing a
+  broken icon, and `@Watch('src')` retries when the URL changes. The host
+  carries `role="img"` and an `aria-label` from `alt`, then `name`; pass
+  `decorative` when the name is already rendered beside it, and the host
+  becomes `aria-hidden`. `status` draws a presence dot whose ring is the page
+  background, and it is announced only when `statusLabel` exists.
+  `ch-avatar-group` owns the stack: it pushes its own `size` onto every
+  `ch-avatar` child, hides the ones past `max`, and renders a `+N` pill where
+  `N = max(total ?? children.length - visible)`. `total` is for the case the
+  server already truncated the list. The visible faces are `aria-hidden`, so
+  `label` is the group's only accessible name.
+- **Code snippets**: `ch-code-block` shows source with a `ch-copy-button`
+  bound to it. With `code` set, each line is its own `.code-line` element so
+  rows can be highlighted while the selection still copies the original text
+  (the newline lives inside the line span). Without `code`, the default slot
+  takes pre-highlighted markup and `slotchange` reads its `textContent` for
+  copying — tokens must stay inline in that mode for the same reason.
+  `filename`/`language` render a `<figure>`/`<figcaption>` header; without
+  them the copy button floats over the top-right corner. The line-number
+  gutter is `aria-hidden` and `user-select: none` so a mouse selection never
+  picks the numbers up, and it is hidden under `wrap` because a wrapped line
+  spans several rows and the alignment would lie. `highlightLines`
+  (`"2,5-7"`) is parsed by `ch-code-block/parse-lines.ts`, which drops
+  reversed ranges, zero and non-numeric segments instead of throwing — the
+  value arrives as a string attribute, so a typo must not break the page. The
+  `<pre>` is `tabindex="0"` with `role="region"` and a name from `filename`,
+  `language` or `Code snippet`, so a keyboard user can scroll code that
+  overflows.
 
 ## Page header
 

@@ -1,0 +1,157 @@
+:host {
+  display: block;
+  font-family: var(--typography-body);
+  color: var(--color-text-primary);
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+.code-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border: var(--border-width) solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-default);
+  overflow: hidden;
+}
+
+.code-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2xl);
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-bottom: var(--border-width) solid var(--color-border-default);
+  background: var(--color-surface-hover);
+  font-size: var(--typography-size-xs);
+}
+
+.code-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  min-width: 0;
+}
+
+.code-filename {
+  font-family: var(--typography-heading);
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.code-language {
+  flex: none;
+  padding: 0 var(--spacing-sm);
+  border: var(--border-width) solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  font-family: var(--typography-heading);
+  font-size: var(--typography-size-xs);
+  text-transform: lowercase;
+}
+
+.code-caption-end {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex: none;
+}
+
+.code-plain {
+  position: relative;
+  border: var(--border-width) solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-default);
+}
+
+.code-copy--floating {
+  position: absolute;
+  inset-block-start: var(--spacing-xs);
+  inset-inline-end: var(--spacing-xs);
+  z-index: var(--z-index-base);
+}
+
+.code-scroll {
+  display: flex;
+  align-items: flex-start;
+  overflow: auto;
+  max-width: 100%;
+}
+
+.code-scroll--wrap {
+  overflow-x: hidden;
+}
+
+.code-gutter {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-2xl) var(--spacing-md) var(--spacing-2xl) var(--spacing-xl);
+  border-inline-end: var(--border-width) solid var(--color-border-default);
+  color: var(--color-text-secondary);
+  font-family: var(--typography-heading);
+  font-size: var(--typography-size-sm);
+  line-height: 1.6;
+  text-align: end;
+  user-select: none;
+  -webkit-user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.code-number {
+  display: block;
+  font: inherit;
+  line-height: inherit;
+}
+
+.code-pre {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: var(--spacing-2xl);
+  font-family: var(--typography-heading);
+  font-size: var(--typography-size-sm);
+  line-height: 1.6;
+  tab-size: 2;
+  color: var(--color-text-primary);
+}
+
+.code-pre:focus-visible {
+  outline: var(--focus-outline-width) solid var(--color-accent-default);
+  outline-offset: calc(var(--focus-outline-offset) * -1);
+  border-radius: var(--radius-sm);
+}
+
+.code-scroll--wrap .code-pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.code-scroll--wrap .code-gutter {
+  /* A wrapped line spans several rows, so the gutter cannot stay aligned. */
+  display: none;
+}
+
+.code-line {
+  /* Inline so the source text (newlines included) stays one selection run;
+     the highlight is a wash plus an accent edge that repeats on every row. */
+  display: inline;
+}
+
+.code-row--highlight {
+  background: var(--color-surface-hover);
+  box-shadow: inset var(--border-accent-bar) 0 0 0 var(--color-accent-default);
+}
+
+/* The actions slot is rendered once, outside the caption, so `slotchange` can
+   promote the block into header mode. `display: contents` drops the wrapper
+   from layout and puts the consumer's buttons right after the copy button in
+   the caption row, or next to the floating copy button when there is none. */
+.code-probe {
+  display: contents;
+}

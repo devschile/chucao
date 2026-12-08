@@ -130,3 +130,24 @@ it('lists exactly the component directories in the Chucao checkout', () => {
     .toSorted();
   expect(createCatalog(root).listComponents()).toEqual(names);
 });
+
+it('serves every README-backed component from the real checkout, not just its name', () => {
+  // The catalog parses the generated readmes at runtime, so a component that
+  // ships without one is invisible to an agent even though the folder exists.
+  // Props are not asserted per component: pure containers such as ch-card
+  // legitimately expose none.
+  const catalog = createCatalog(libraryRoot());
+  for (const name of catalog.listComponents()) {
+    const { markdown } = catalog.getComponent(name);
+    expect(markdown.trim(), `${name} has an empty readme`).not.toBe('');
+  }
+});
+
+it('documents the developer-brand components with props and a summary', () => {
+  const catalog = createCatalog(libraryRoot());
+  for (const name of ['ch-kbd', 'ch-avatar', 'ch-avatar-group', 'ch-code-block']) {
+    const { props, markdown } = catalog.getComponent(name);
+    expect(markdown.length, `${name} has no description`).toBeGreaterThan(200);
+    expect(props.length, `${name} exposes no props to an agent`).toBeGreaterThan(0);
+  }
+});
