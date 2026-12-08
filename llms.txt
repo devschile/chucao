@@ -12,11 +12,14 @@
 
 - [ch-accordion](https://devschile.github.io/chucao/components/ch-accordion/): ch-accordion component
 - [ch-alert](https://devschile.github.io/chucao/components/ch-alert/): Block-level status message.
+- [ch-avatar](https://devschile.github.io/chucao/components/ch-avatar/): User or contributor identity: an image, initials or a generic glyph.
+- [ch-avatar-group](https://devschile.github.io/chucao/components/ch-avatar-group/): A stack of avatars that collapses into a `+N` counter.
 - [ch-badge](https://devschile.github.io/chucao/components/ch-badge/): Small status label.
 - [ch-button](https://devschile.github.io/chucao/components/ch-button/): graph TD;
 - [ch-card](https://devschile.github.io/chucao/components/ch-card/): ch-card component
 - [ch-checkbox](https://devschile.github.io/chucao/components/ch-checkbox/): ch-checkbox component
 - [ch-cluster](https://devschile.github.io/chucao/components/ch-cluster/): Horizontal flow that wraps when it runs out of room, with a token-driven
+- [ch-code-block](https://devschile.github.io/chucao/components/ch-code-block/): A developer code snippet with a copy button.
 - [ch-combobox](https://devschile.github.io/chucao/components/ch-combobox/): A text field that filters a list of options and commits a choice.
 - [ch-confirm-dialog](https://devschile.github.io/chucao/components/ch-confirm-dialog/): A confirmation dialog over `ch-modal`.
 - [ch-copy-button](https://devschile.github.io/chucao/components/ch-copy-button/): A button that copies `value` to the clipboard and confirms it visually.
@@ -30,6 +33,7 @@
 - [ch-icon](https://devschile.github.io/chucao/components/ch-icon/): A single Lucide glyph.
 - [ch-icon-button](https://devschile.github.io/chucao/components/ch-icon-button/): A button whose only content is an icon.
 - [ch-input](https://devschile.github.io/chucao/components/ch-input/): ch-input component
+- [ch-kbd](https://devschile.github.io/chucao/components/ch-kbd/): Inline keyboard key or shortcut.
 - [ch-link](https://devschile.github.io/chucao/components/ch-link/): ch-link component
 - [ch-menu](https://devschile.github.io/chucao/components/ch-menu/): A menu button: a trigger slot plus a panel of items.
 - [ch-modal](https://devschile.github.io/chucao/components/ch-modal/): Modal dialog, built on the native `<dialog>` element and opened with
