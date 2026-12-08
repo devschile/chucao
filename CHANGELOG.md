@@ -6,16 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
-## [2.15.0](https://github.com/devschile/chucao/compare/2.14.0...2.15.0) (2026-12-08)
-
 ## Unreleased
+
+## [2.15.0](https://github.com/devschile/chucao/compare/2.14.0...2.15.0) (2026-12-08)
 
 ### Features
 
-- **ch-kbd** — semantic `<kbd>` for a key or a `+`-delimited shortcut, with `size` (`sm`/`md`) and a raised `default` or flat `subtle` variant ([#174](https://github.com/devschile/chucao/issues/174))
-- **ch-avatar** — image, initials or glyph identity with a deterministic fallback chain, an `onerror` recovery that resets on `src`, sizes `xs`–`xl`, `circle`/`rounded`, presence `status` and `decorative` ([#175](https://github.com/devschile/chucao/issues/175))
-- **ch-avatar-group** — overlapping `ch-avatar` stack that propagates `size`, truncates at `max` and renders a `+N` pill, with an explicit `total` for a list the server already cut ([#175](https://github.com/devschile/chucao/issues/175))
-- **ch-code-block** — developer code viewer composing `ch-copy-button`, with `filename`/`language` header, non-selectable line numbers, `highlightLines`, `wrap`, `maxHeight` and a keyboard-reachable `<pre>` ([#176](https://github.com/devschile/chucao/issues/176))
+- **ch-kbd** — semantic `<kbd>` for a key or a `+`-delimited shortcut, with `size` (`sm`/`md`) and a raised `default` or flat `subtle` variant ([#174](https://github.com/devschile/chucao/issues/174)) ([#178](https://github.com/devschile/chucao/pull/178))
+- **ch-avatar** — image, initials or glyph identity with a deterministic fallback chain, an `onerror` recovery that resets on `src`, sizes `xs`–`xl`, `circle`/`rounded`, presence `status` and `decorative` ([#175](https://github.com/devschile/chucao/issues/175)) ([#178](https://github.com/devschile/chucao/pull/178))
+- **ch-avatar-group** — overlapping `ch-avatar` stack that propagates `size`, truncates at `max` and renders a `+N` pill, with an explicit `total` for a list the server already cut ([#175](https://github.com/devschile/chucao/issues/175)) ([#178](https://github.com/devschile/chucao/pull/178))
+- **ch-code-block** — developer code viewer composing `ch-copy-button`, with `filename`/`language` header, non-selectable line numbers, `highlightLines`, `wrap`, `maxHeight` and a keyboard-reachable `<pre>` ([#176](https://github.com/devschile/chucao/issues/176)) ([#178](https://github.com/devschile/chucao/pull/178))
+
+### Bug Fixes
+
+- **ch-avatar-group** — the stacked faces never overlapped and the `+N` pill collapsed to its content; both are now sized from `--avatar-group-size` and the overlap travels as an inherited custom property ([#178](https://github.com/devschile/chucao/pull/178))
+- **ch-kbd, ch-avatar** — keycap and avatar edges used a border token measuring 1.28:1 against the page, under the 3:1 WCAG 1.4.11 asks of a non-text boundary; they now use the secondary text colour ([#178](https://github.com/devschile/chucao/pull/178))
+- **ch-avatar** — initials kept the base letter instead of the accented one, so "Ángel Ñúñez" read `AN` rather than `ÁÑ` ([#178](https://github.com/devschile/chucao/pull/178))
 
 
 ## [2.14.0](https://github.com/devschile/chucao/compare/2.13.0...2.14.0) (2026-12-06)
