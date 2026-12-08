@@ -107,6 +107,16 @@ describe('initialsFor', () => {
     expect(initialsFor('José Pérez')).toBe('JP');
   });
 
+  it('keeps the accented letter itself, not its base letter', () => {
+    // The accent is only used to find the first letter, never removed from
+    // the result, so the initials read the way the name is written.
+    expect(initialsFor('Ángel Ñúñez')).toBe('ÁÑ');
+  });
+
+  it('collapses extra whitespace between words', () => {
+    expect(initialsFor('  Ada   Lovelace  ')).toBe('AL');
+  });
+
   it('treats usernames as words', () => {
     expect(initialsFor('juan_brujo')).toBe('JB');
     expect(initialsFor('hector.palma')).toBe('HP');

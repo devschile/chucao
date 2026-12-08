@@ -112,6 +112,26 @@ describe('ch-code-block', () => {
     expect(scroll.classList.contains('code-scroll--wrap')).toBe(true);
   });
 
+  it('offers the default slot in code-less mode and reads its text for copying', async () => {
+    const { root, waitForChanges } = await render(
+      <ch-code-block language="html">
+        <code>
+          <span class="tok">&lt;ch-kbd keys="Ctrl+K"&gt;</span>
+        </code>
+      </ch-code-block>,
+    );
+    const slot = root.shadowRoot.querySelector('pre > code > slot') as HTMLSlotElement;
+
+    // mock-doc never fires `slotchange`, so the handler is driven directly
+    // with a slot whose assigned nodes carry the highlighted markup.
+    const highlighted = root.querySelector('code > span') as HTMLElement;
+    Object.defineProperty(slot, 'assignedNodes', { value: () => [highlighted], configurable: true });
+    slot.dispatchEvent(new Event('slotchange'));
+    await waitForChanges();
+
+    expect(copyValue(root)).toBe('<ch-kbd keys="Ctrl+K">');
+  });
+
   it('offers the actions slot in the header scaffolding', async () => {
     const { root } = await render(
       <ch-code-block code="x">
