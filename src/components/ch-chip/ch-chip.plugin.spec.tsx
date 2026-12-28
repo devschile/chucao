@@ -49,7 +49,7 @@ describe('ch-chip', () => {
     const button = root.shadowRoot!.querySelector('button.chip') as HTMLButtonElement;
 
     expect(button).not.toBeNull();
-    expect(button.type).toBe('button');
+    expect(button.getAttribute('type')).toBe('button');
     expect(button.getAttribute('aria-pressed')).toBe('false');
     expect(button.querySelector('.chip-check')).toBeNull();
     expect(root.shadowRoot!.querySelectorAll('a')).toHaveLength(0);
@@ -80,7 +80,7 @@ describe('ch-chip', () => {
     const toggleSpy = spyOnEvent('chToggle');
     const button = root.shadowRoot!.querySelector('button.chip') as HTMLButtonElement;
 
-    expect(button.disabled).toBe(true);
+    expect(button.hasAttribute('disabled')).toBe(true);
     expect(button.getAttribute('aria-pressed')).toBe('true');
     expect(button.querySelector('.chip-check')).not.toBeNull();
 
@@ -204,7 +204,7 @@ describe('ch-chip', () => {
     );
     const disabledSpy = disabledChip.spyOnEvent('chRemove');
     const disabledButton = disabledChip.root.shadowRoot!.querySelector('button.chip-remove') as HTMLButtonElement;
-    expect(disabledButton.disabled).toBe(true);
+    expect(disabledButton.hasAttribute('disabled')).toBe(true);
 
     disabledButton.click();
     disabledButton.dispatchEvent(new KeyboardEvent('keyDown', { key: 'Delete', bubbles: true, cancelable: true, composed: true }));

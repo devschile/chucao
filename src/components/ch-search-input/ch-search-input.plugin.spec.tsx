@@ -12,8 +12,8 @@ describe('ch-search-input', () => {
     const input = root.shadowRoot!.querySelector('input') as HTMLInputElement;
     const icon = root.shadowRoot!.querySelector('.search-icon svg');
 
-    expect(input.type).toBe('search');
-    expect(input.placeholder).toBe('Buscar...');
+    expect(input.getAttribute('type')).toBe('search');
+    expect(input.getAttribute('placeholder')).toBe('Buscar...');
     expect(icon).not.toBeNull();
     expect(icon!.getAttribute('aria-hidden')).toBe('true');
     expect(root.shadowRoot!.querySelector('button.clear')).toBeNull();
@@ -35,12 +35,12 @@ describe('ch-search-input', () => {
     const clearButton = withValue.root.shadowRoot!.querySelector('button.clear') as HTMLButtonElement;
 
     expect(clearButton).not.toBeNull();
-    expect(clearButton.type).toBe('button');
+    expect(clearButton.getAttribute('type')).toBe('button');
     expect(clearButton.getAttribute('aria-label')).toBe('Borrar filtro');
 
     const disabled = await render(<ch-search-input value="chucao" disabled />);
     expect(disabled.root.shadowRoot!.querySelector('button.clear')).toBeNull();
-    expect((disabled.root.shadowRoot!.querySelector('input') as HTMLInputElement).disabled).toBe(true);
+    expect(disabled.root.shadowRoot!.querySelector('input')!.hasAttribute('disabled')).toBe(true);
   });
 
   it('emits chInput and chChange immediately and respects trim', async () => {
@@ -63,8 +63,8 @@ describe('ch-search-input', () => {
   });
 
   it('debounces chInput emissions and collapses rapid keystrokes', async () => {
-    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     const { root, spyOnEvent } = await render(<ch-search-input debounce={200} />);
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     const inputSpy = spyOnEvent('chInput');
     const input = root.shadowRoot!.querySelector('input') as HTMLInputElement;
 
@@ -85,8 +85,8 @@ describe('ch-search-input', () => {
   });
 
   it('clears value, cancels pending debounce, emits chInput and chClear, and refocuses on clear button click', async () => {
-    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     const { root, spyOnEvent } = await render(<ch-search-input value="chucao" debounce={300} />);
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     const inputSpy = spyOnEvent('chInput');
     const clearSpy = spyOnEvent('chClear');
     const input = root.shadowRoot!.querySelector('input') as HTMLInputElement;
@@ -143,8 +143,8 @@ describe('ch-search-input', () => {
   });
 
   it('cancels pending debounce timer on disconnect', async () => {
-    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     const { root, spyOnEvent } = await render(<ch-search-input debounce={200} />);
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     const inputSpy = spyOnEvent('chInput');
     const input = root.shadowRoot!.querySelector('input') as HTMLInputElement;
 

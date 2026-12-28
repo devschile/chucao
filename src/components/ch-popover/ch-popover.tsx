@@ -92,10 +92,14 @@ export class ChPopover {
 
   connectedCallback() {
     this.watchViewport();
+    if (this.panelEl) {
+      this.attachPanelListeners();
+    }
   }
 
   componentDidLoad() {
     this.mounted = true;
+    this.attachPanelListeners();
     if (!this.label) {
       warnMissingName(this.el, 'ch-popover', 'pass a label prop describing the panel');
     }
@@ -112,9 +116,21 @@ export class ChPopover {
   }
 
   disconnectedCallback() {
+    this.detachPanelListeners();
     this.cleanup?.();
     this.cleanup = undefined;
     this.cancelCloseTimer();
+  }
+
+  private attachPanelListeners() {
+    this.detachPanelListeners();
+    this.panelEl?.addEventListener('mouseenter', this.handlePanelMouseEnter);
+    this.panelEl?.addEventListener('mouseleave', this.handlePanelMouseLeave);
+  }
+
+  private detachPanelListeners() {
+    this.panelEl?.removeEventListener('mouseenter', this.handlePanelMouseEnter);
+    this.panelEl?.removeEventListener('mouseleave', this.handlePanelMouseLeave);
   }
 
   @Watch('open')
@@ -475,8 +491,6 @@ export class ChPopover {
               '--ch-popover-offset-top': offset ? `${offset.top}px` : null,
               '--ch-popover-offset-left': offset ? `${offset.left}px` : null,
             }}
-            onMouseEnter={this.handlePanelMouseEnter}
-            onMouseLeave={this.handlePanelMouseLeave}
           >
             <slot onSlotchange={this.associate}></slot>
           </div>

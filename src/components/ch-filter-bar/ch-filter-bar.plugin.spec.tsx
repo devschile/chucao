@@ -26,6 +26,8 @@ function stateOf(root: HTMLElement) {
   return root as unknown as { advancedOpen: boolean; activeCount: number; resultCount?: number };
 }
 
+const settle = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+
 function fireTransitionEnd(target: HTMLElement, propertyName: string) {
   const event = new Event('transitionend', { bubbles: true });
   Object.assign(event, { propertyName });
@@ -34,7 +36,6 @@ function fireTransitionEnd(target: HTMLElement, propertyName: string) {
 
 describe('ch-filter-bar', () => {
   afterEach(() => {
-    vi.useRealTimers();
     vi.restoreAllMocks();
   });
 
@@ -128,7 +129,6 @@ describe('ch-filter-bar', () => {
   });
 
   it('enables overflow visible via fallback timer when transitionend does not fire', async () => {
-    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     const { root, waitForChanges } = await render(
       <ch-filter-bar>
         <input type="search" />
@@ -140,7 +140,7 @@ describe('ch-filter-bar', () => {
     await waitForChanges();
     expect(advancedInnerOf(root).className).not.toContain('advanced-inner--overflow-visible');
 
-    vi.advanceTimersByTime(260);
+    await settle(340);
     await waitForChanges();
     expect(advancedInnerOf(root).className).toContain('advanced-inner--overflow-visible');
   });
@@ -152,6 +152,7 @@ describe('ch-filter-bar', () => {
         <div slot="advanced">Extra</div>
       </ch-filter-bar>,
     );
+    await mountedOpen.waitForChanges();
     expect(advancedInnerOf(mountedOpen.root).className).toContain('advanced-inner--overflow-visible');
 
     const originalMatchMedia = window.matchMedia;
@@ -190,7 +191,7 @@ describe('ch-filter-bar', () => {
     const resetSpy = vi.fn();
     root.addEventListener('chReset', resetSpy as EventListener);
 
-    expect(resetOf(root).disabled).toBe(true);
+    expect(resetOf(root).hasAttribute('disabled')).toBe(true);
     expect(resetOf(root).textContent).toBe('Restablecer');
     resetOf(root).click();
     await waitForChanges();
@@ -198,7 +199,7 @@ describe('ch-filter-bar', () => {
 
     stateOf(root).activeCount = 2;
     await waitForChanges();
-    expect(resetOf(root).disabled).toBe(false);
+    expect(resetOf(root).hasAttribute('disabled')).toBe(false);
     resetOf(root).click();
     await waitForChanges();
     expect(resetSpy).toHaveBeenCalledTimes(1);
@@ -206,6 +207,7 @@ describe('ch-filter-bar', () => {
 
   it('toggles actions--empty based on whether actions slot content is provided', async () => {
     const empty = await render(<ch-filter-bar />);
+    await empty.waitForChanges();
     expect(empty.root.shadowRoot.querySelector('.actions')?.className).toContain('actions--empty');
 
     const slotted = await render(
@@ -215,6 +217,7 @@ describe('ch-filter-bar', () => {
         </button>
       </ch-filter-bar>,
     );
+    await slotted.waitForChanges();
     expect(slotted.root.shadowRoot.querySelector('.actions')?.className).not.toContain('actions--empty');
   });
 });

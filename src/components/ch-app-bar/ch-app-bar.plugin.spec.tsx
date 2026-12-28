@@ -123,7 +123,7 @@ describe('ch-app-bar', () => {
     const { root } = await render(<ch-app-bar />);
 
     expect(observers).toHaveLength(1);
-    expect(observers[0].observed).toContain(root);
+    expect(observers[0].observed.includes(root)).toBe(true);
 
     vi.spyOn(root, 'getBoundingClientRect').mockReturnValue(rectWithHeight(56));
     observers[0].trigger();

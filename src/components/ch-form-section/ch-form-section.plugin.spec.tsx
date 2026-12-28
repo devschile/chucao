@@ -23,7 +23,7 @@ describe('ch-form-section', () => {
     expect(legend?.textContent).toBe('Datos personales');
     expect(description).toBeNull();
     expect(fieldset?.hasAttribute('aria-describedby')).toBe(false);
-    expect(fieldset?.disabled).toBe(false);
+    expect(fieldset?.hasAttribute('disabled')).toBe(false);
   });
 
   it('wires description to the fieldset via aria-describedby', async () => {
@@ -61,13 +61,13 @@ describe('ch-form-section', () => {
     const fieldset = root.shadowRoot?.querySelector('fieldset');
 
     expect(root.hasAttribute('disabled')).toBe(true);
-    expect(fieldset?.disabled).toBe(true);
+    expect(fieldset?.hasAttribute('disabled')).toBe(true);
 
     (root as FormSectionElement).disabled = false;
     await waitForChanges();
 
     expect(root.hasAttribute('disabled')).toBe(false);
-    expect(fieldset?.disabled).toBe(false);
+    expect(fieldset?.hasAttribute('disabled')).toBe(false);
   });
 
   it('handles formDisabledCallback without overriding the disabled prop', async () => {
@@ -77,16 +77,16 @@ describe('ch-form-section', () => {
 
     section.formDisabledCallback(true);
     await waitForChanges();
-    expect(fieldset?.disabled).toBe(true);
+    expect(fieldset?.hasAttribute('disabled')).toBe(true);
 
     section.disabled = true;
     section.formDisabledCallback(false);
     await waitForChanges();
-    expect(fieldset?.disabled).toBe(true);
+    expect(fieldset?.hasAttribute('disabled')).toBe(true);
 
     section.disabled = false;
     await waitForChanges();
-    expect(fieldset?.disabled).toBe(false);
+    expect(fieldset?.hasAttribute('disabled')).toBe(false);
   });
 
   it('disables and re-enables native controls while keeping individually disabled controls disabled', async () => {
@@ -105,13 +105,13 @@ describe('ch-form-section', () => {
     await waitForChanges();
 
     expect(editable.disabled).toBe(true);
-    expect(fixed.disabled).toBe(true);
+    expect(fixed.hasAttribute('disabled')).toBe(true);
 
     section.disabled = false;
     await waitForChanges();
 
     expect(editable.disabled).toBe(false);
-    expect(fixed.disabled).toBe(true);
+    expect(fixed.hasAttribute('disabled')).toBe(true);
   });
 
   it('cascades formDisabledCallback to custom elements without touching individually disabled ones', async () => {

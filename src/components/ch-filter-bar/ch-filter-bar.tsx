@@ -64,14 +64,29 @@ export class ChFilterBar {
 
   @State() private advancedOverflowVisible = false;
 
-  componentDidLoad() {
+  connectedCallback() {
+    if (this.advancedEl) {
+      this.attachTransitionListener();
+    }
+  }
+
+  componentWillLoad() {
     this.updateSlotState();
     if (this.advancedOpen) {
       this.advancedOverflowVisible = true;
     }
   }
 
+  componentDidLoad() {
+    this.updateSlotState();
+    if (this.advancedOpen) {
+      this.advancedOverflowVisible = true;
+    }
+    this.attachTransitionListener();
+  }
+
   disconnectedCallback() {
+    this.detachTransitionListener();
     this.clearOverflowTimer();
   }
 
@@ -95,6 +110,15 @@ export class ChFilterBar {
     }, OVERFLOW_FALLBACK_MS);
   }
 
+  private attachTransitionListener() {
+    this.detachTransitionListener();
+    this.advancedEl?.addEventListener('transitionend', this.handleAdvancedTransitionEnd);
+  }
+
+  private detachTransitionListener() {
+    this.advancedEl?.removeEventListener('transitionend', this.handleAdvancedTransitionEnd);
+  }
+
   private updateSlotState = () => {
     const children = Array.from(this.el.children);
     this.hasAdvanced = children.some(child => child.getAttribute('slot') === 'advanced');
@@ -115,8 +139,9 @@ export class ChFilterBar {
     }
   }
 
-  private handleAdvancedTransitionEnd = (event: TransitionEvent) => {
-    if (event.target !== this.advancedEl || event.propertyName !== 'grid-template-rows') {
+  private handleAdvancedTransitionEnd = (event: Event) => {
+    const transitionEvent = event as TransitionEvent;
+    if (transitionEvent.target !== this.advancedEl || transitionEvent.propertyName !== 'grid-template-rows') {
       return;
     }
     this.clearOverflowTimer();
@@ -192,7 +217,6 @@ export class ChFilterBar {
             id={this.advancedId}
             class={{ 'advanced': true, 'advanced--open': this.advancedOpen }}
             aria-hidden={this.advancedOpen ? undefined : 'true'}
-            onTransitionEnd={this.handleAdvancedTransitionEnd}
           >
             <div class={{ 'advanced-inner': true, 'advanced-inner--overflow-visible': this.advancedOverflowVisible }}>
               <div class="advanced-content">

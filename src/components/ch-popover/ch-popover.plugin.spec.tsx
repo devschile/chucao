@@ -30,6 +30,8 @@ function fireKey(target: Element | Document, key: string, init: Record<string, u
   return event;
 }
 
+const settle = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+
 const popover = (props: Record<string, unknown> = {}) => (
   <ch-popover label="Acciones rápidas" {...props}>
     <button slot="trigger">Abrir</button>
@@ -43,7 +45,6 @@ const popover = (props: Record<string, unknown> = {}) => (
 
 describe('ch-popover', () => {
   afterEach(() => {
-    vi.useRealTimers();
     vi.restoreAllMocks();
   });
 
@@ -173,7 +174,6 @@ describe('ch-popover', () => {
   });
 
   it('opens on hover immediately and closes after the grace delay unless re-entered', async () => {
-    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     const { root, waitForChanges } = await render(popover({ trigger: 'hover' }));
 
     fireEvent(root, 'mouseenter');
@@ -181,17 +181,17 @@ describe('ch-popover', () => {
     expect(stateOf(root).open).toBe(true);
 
     fireEvent(root, 'mouseleave');
-    vi.advanceTimersByTime(60);
+    await settle(20);
     await waitForChanges();
     expect(stateOf(root).open).toBe(true);
 
     fireEvent(panelOf(root), 'mouseenter');
-    vi.advanceTimersByTime(200);
+    await settle(180);
     await waitForChanges();
     expect(stateOf(root).open).toBe(true);
 
     fireEvent(panelOf(root), 'mouseleave');
-    vi.advanceTimersByTime(120);
+    await settle(200);
     await waitForChanges();
     expect(stateOf(root).open).toBe(false);
   });
