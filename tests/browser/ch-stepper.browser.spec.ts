@@ -93,11 +93,14 @@ describe('ch-stepper', () => {
     const events: unknown[] = [];
     stepper.addEventListener('chStepClick', event => events.push(event));
 
+    const items = Array.from(stepper.shadowRoot?.querySelectorAll('li') ?? []);
     expect(stepper.shadowRoot?.querySelectorAll('button')).toHaveLength(0);
     expect(stepper.shadowRoot?.querySelectorAll('.step--completed')).toHaveLength(2);
-    expect(stepper.shadowRoot?.querySelectorAll('li')[2].getAttribute('aria-current')).toBe('step');
+    expect(items[2].getAttribute('aria-current')).toBe('step');
 
-    (stepper.shadowRoot?.querySelector('.step--completed .step-content') as HTMLElement).click();
+    const content = stepper.shadowRoot?.querySelector('.step--completed .step-content') as HTMLElement | null;
+    expect(content).not.toBeNull();
+    content?.click();
     expect(events).toHaveLength(0);
   });
 
