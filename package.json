@@ -34,6 +34,10 @@
       "import": "./dist/components/ch-alert.js",
       "types": "./dist/components/ch-alert.d.ts"
     },
+    "./ch-app-bar": {
+      "import": "./dist/components/ch-app-bar.js",
+      "types": "./dist/components/ch-app-bar.d.ts"
+    },
     "./ch-avatar": {
       "import": "./dist/components/ch-avatar.js",
       "types": "./dist/components/ch-avatar.d.ts"
@@ -57,6 +61,10 @@
     "./ch-checkbox": {
       "import": "./dist/components/ch-checkbox.js",
       "types": "./dist/components/ch-checkbox.d.ts"
+    },
+    "./ch-chip": {
+      "import": "./dist/components/ch-chip.js",
+      "types": "./dist/components/ch-chip.d.ts"
     },
     "./ch-cluster": {
       "import": "./dist/components/ch-cluster.js",
@@ -101,6 +109,14 @@
     "./ch-empty-state": {
       "import": "./dist/components/ch-empty-state.js",
       "types": "./dist/components/ch-empty-state.d.ts"
+    },
+    "./ch-filter-bar": {
+      "import": "./dist/components/ch-filter-bar.js",
+      "types": "./dist/components/ch-filter-bar.d.ts"
+    },
+    "./ch-form-section": {
+      "import": "./dist/components/ch-form-section.js",
+      "types": "./dist/components/ch-form-section.d.ts"
     },
     "./ch-grid": {
       "import": "./dist/components/ch-grid.js",
@@ -150,9 +166,21 @@
       "import": "./dist/components/ch-page-header.js",
       "types": "./dist/components/ch-page-header.d.ts"
     },
+    "./ch-popover": {
+      "import": "./dist/components/ch-popover.js",
+      "types": "./dist/components/ch-popover.d.ts"
+    },
+    "./ch-prose": {
+      "import": "./dist/components/ch-prose.js",
+      "types": "./dist/components/ch-prose.d.ts"
+    },
     "./ch-radio": {
       "import": "./dist/components/ch-radio.js",
       "types": "./dist/components/ch-radio.d.ts"
+    },
+    "./ch-search-input": {
+      "import": "./dist/components/ch-search-input.js",
+      "types": "./dist/components/ch-search-input.d.ts"
     },
     "./ch-segmented-control": {
       "import": "./dist/components/ch-segmented-control.js",
@@ -161,6 +189,10 @@
     "./ch-select": {
       "import": "./dist/components/ch-select.js",
       "types": "./dist/components/ch-select.d.ts"
+    },
+    "./ch-site-footer": {
+      "import": "./dist/components/ch-site-footer.js",
+      "types": "./dist/components/ch-site-footer.d.ts"
     },
     "./ch-skeleton": {
       "import": "./dist/components/ch-skeleton.js",
@@ -178,6 +210,10 @@
       "import": "./dist/components/ch-stack.js",
       "types": "./dist/components/ch-stack.d.ts"
     },
+    "./ch-stepper": {
+      "import": "./dist/components/ch-stepper.js",
+      "types": "./dist/components/ch-stepper.d.ts"
+    },
     "./ch-switch": {
       "import": "./dist/components/ch-switch.js",
       "types": "./dist/components/ch-switch.d.ts"
@@ -193,6 +229,10 @@
     "./ch-textarea": {
       "import": "./dist/components/ch-textarea.js",
       "types": "./dist/components/ch-textarea.d.ts"
+    },
+    "./ch-theme-toggle": {
+      "import": "./dist/components/ch-theme-toggle.js",
+      "types": "./dist/components/ch-theme-toggle.d.ts"
     },
     "./ch-timeline": {
       "import": "./dist/components/ch-timeline.js",

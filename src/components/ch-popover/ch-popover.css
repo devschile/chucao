@@ -1,0 +1,122 @@
+:host {
+  display: inline-block;
+}
+
+.anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.probe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--border-width);
+  height: var(--border-width);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.panel {
+  position: absolute;
+  inset: auto;
+  margin: 0;
+  overflow: visible;
+  box-sizing: border-box;
+  z-index: var(--z-index-dropdown);
+  width: max-content;
+  min-width: 12rem;
+  max-width: min(22rem, calc(100vw - 2 * var(--spacing-2xl)));
+  padding: var(--spacing-2xl);
+  border: var(--border-width) solid var(--color-text-secondary);
+  border-radius: var(--radius-md);
+  background: linear-gradient(var(--surface), var(--surface)) var(--color-background-base);
+  -webkit-backdrop-filter: blur(var(--effect-blur));
+  backdrop-filter: blur(var(--effect-blur));
+  box-shadow: var(--shadow-card-hover);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--typography-size-sm);
+  line-height: 1.5;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--duration-fast) var(--easing-default),
+    visibility var(--duration-fast) var(--easing-default);
+}
+
+.panel--open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.panel--positioned {
+  position: fixed;
+  top: var(--ch-popover-offset-top);
+  left: var(--ch-popover-offset-left);
+  transform: none;
+  margin: 0;
+}
+
+.panel--top {
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: var(--spacing-md);
+}
+
+.panel--bottom {
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: var(--spacing-md);
+}
+
+.panel--left {
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-right: var(--spacing-md);
+}
+
+.panel--right {
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-left: var(--spacing-md);
+}
+
+.panel.panel--positioned.panel--top,
+.panel.panel--positioned.panel--bottom,
+.panel.panel--positioned.panel--left,
+.panel.panel--positioned.panel--right {
+  inset: auto;
+  top: var(--ch-popover-offset-top);
+  left: var(--ch-popover-offset-left);
+  right: auto;
+  bottom: auto;
+  transform: none;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .panel {
+    background: linear-gradient(var(--surface), var(--surface)) var(--color-background-base);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .panel {
+    border-color: CanvasText;
+  }
+}

@@ -1,0 +1,206 @@
+ch-prose {
+  display: block;
+  box-sizing: border-box;
+  max-width: 65ch;
+  font-family: var(--font-body);
+  color: var(--text);
+  line-height: 1.65;
+}
+
+ch-prose.ch-prose--narrow {
+  max-width: 45ch;
+}
+
+ch-prose.ch-prose--default {
+  max-width: 65ch;
+}
+
+ch-prose.ch-prose--wide {
+  max-width: 80ch;
+}
+
+ch-prose.ch-prose--muted {
+  color: var(--text-muted);
+}
+
+ch-prose > :first-child {
+  margin-block-start: 0;
+}
+
+ch-prose > :last-child {
+  margin-block-end: 0;
+}
+
+ch-prose h1,
+ch-prose h2,
+ch-prose h3,
+ch-prose h4 {
+  font-family: var(--font-heading);
+  font-weight: var(--typography-weight-bold);
+  color: var(--text);
+  line-height: 1.25;
+  margin-block: var(--spacing-5xl) var(--spacing-md);
+}
+
+ch-prose.ch-prose--muted h1,
+ch-prose.ch-prose--muted h2,
+ch-prose.ch-prose--muted h3,
+ch-prose.ch-prose--muted h4 {
+  color: inherit;
+}
+
+ch-prose h1 {
+  font-size: calc(var(--typography-size-xl) * 1.25);
+}
+
+ch-prose h2 {
+  font-size: var(--typography-size-xl);
+}
+
+ch-prose h3 {
+  font-size: var(--typography-size-lg);
+}
+
+ch-prose h4 {
+  font-size: var(--typography-size-md);
+}
+
+ch-prose p {
+  margin-block: var(--spacing-2xl);
+}
+
+ch-prose ul,
+ch-prose ol {
+  margin-block: var(--spacing-2xl);
+  padding-inline-start: var(--spacing-5xl);
+}
+
+ch-prose li {
+  margin-block: var(--spacing-xs);
+}
+
+ch-prose li > ul,
+ch-prose li > ol {
+  margin-block: var(--spacing-xs);
+}
+
+ch-prose blockquote {
+  margin-block: var(--spacing-2xl);
+  margin-inline: 0;
+  padding-block: var(--spacing-xs);
+  padding-inline-start: var(--spacing-2xl);
+  border-inline-start: var(--border-accent-bar) solid var(--accent);
+  color: var(--text-muted);
+}
+
+ch-prose code {
+  font-family: var(--font-heading);
+  font-size: var(--typography-size-sm);
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-2xs) var(--spacing-xs);
+}
+
+ch-prose pre {
+  margin-block: var(--spacing-2xl);
+  padding: var(--spacing-2xl);
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  font-family: var(--font-heading);
+  font-size: var(--typography-size-sm);
+  line-height: 1.6;
+  color: var(--text);
+}
+
+ch-prose pre:focus-visible {
+  outline: var(--focus-outline-width) solid var(--accent);
+  outline-offset: var(--focus-outline-offset);
+}
+
+ch-prose pre code {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+}
+
+ch-prose hr {
+  margin-block: var(--spacing-5xl);
+  border: 0;
+  border-top: var(--border-width) solid var(--border);
+}
+
+ch-prose a {
+  color: var(--accent);
+  font-weight: var(--typography-weight-semibold);
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-width);
+  text-underline-offset: var(--spacing-shift);
+  border-radius: var(--radius-sm);
+  transition:
+    color var(--duration-normal) var(--easing-default),
+    opacity var(--duration-normal) var(--easing-default);
+}
+
+ch-prose a:hover {
+  color: var(--accent-hover);
+}
+
+ch-prose a:focus-visible {
+  outline: var(--focus-outline-width) solid var(--accent);
+  outline-offset: var(--focus-outline-offset);
+}
+
+ch-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: var(--spacing-3xl);
+  font-size: var(--typography-size-sm);
+}
+
+ch-prose th,
+ch-prose td {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: var(--border-width) solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+ch-prose th {
+  font-weight: var(--typography-weight-semibold);
+  color: var(--text);
+}
+
+ch-prose.ch-prose--muted th {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ch-prose a {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  ch-prose blockquote {
+    border-inline-start-color: CanvasText;
+  }
+
+  ch-prose code,
+  ch-prose pre,
+  ch-prose hr,
+  ch-prose th,
+  ch-prose td {
+    border-color: CanvasText;
+  }
+
+  ch-prose a:focus-visible,
+  ch-prose pre:focus-visible {
+    outline-color: CanvasText;
+  }
+}

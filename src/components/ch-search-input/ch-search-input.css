@@ -1,0 +1,179 @@
+:host {
+  display: inline-block;
+  width: 100%;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+.label {
+  display: block;
+  margin-bottom: var(--spacing-sm);
+  font-size: var(--typography-size-sm);
+  font-weight: var(--typography-weight-semibold);
+  color: var(--text);
+}
+
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.search-icon {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: var(--spacing-xl);
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.control--disabled .search-icon {
+  opacity: var(--opacity-disabled);
+}
+
+.icon {
+  display: block;
+  flex: none;
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  padding-block: var(--spacing-xl);
+  padding-inline-start: calc(var(--spacing-xl) + var(--icon-size-sm) + var(--spacing-md));
+  padding-inline-end: calc(var(--spacing-md) + var(--icon-size-sm) + 2 * var(--spacing-xs) + 2 * var(--border-width) + var(--spacing-sm));
+  border-radius: var(--radius);
+  border: var(--border-width) solid var(--color-text-secondary);
+  background: var(--surface);
+  color: var(--text);
+  backdrop-filter: blur(var(--effect-blur));
+  font-family: inherit;
+  font-size: inherit;
+  transition:
+    border-color var(--duration-normal) var(--easing-default),
+    box-shadow var(--duration-normal) var(--easing-default);
+}
+
+.input::-webkit-search-decoration,
+.input::-webkit-search-cancel-button,
+.input::-webkit-search-results-button,
+.input::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+.input:focus {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-focus-ring);
+  outline: none;
+}
+
+.input:focus-visible {
+  outline: var(--focus-outline-width) solid var(--accent);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.input--invalid {
+  border-color: var(--color-status-warning);
+}
+
+.input--invalid:focus {
+  border-color: var(--color-status-warning);
+  box-shadow: 0 0 0 calc(var(--focus-outline-width) + var(--border-width)) var(--color-status-warning-background);
+}
+
+:host([data-touched]:invalid) .input,
+:host(:user-invalid) .input {
+  border-color: var(--color-status-warning);
+}
+
+:host([data-touched]:invalid) .input:focus,
+:host(:user-invalid) .input:focus {
+  border-color: var(--color-status-warning);
+  box-shadow: 0 0 0 calc(var(--focus-outline-width) + var(--border-width)) var(--color-status-warning-background);
+}
+
+.input:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+.clear {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: var(--spacing-md);
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--spacing-xs);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--easing-default),
+    border-color var(--duration-fast) var(--easing-default),
+    color var(--duration-fast) var(--easing-default);
+}
+
+.clear:hover {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.clear:focus-visible {
+  outline: var(--focus-outline-width) solid var(--accent);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.hint,
+.error {
+  margin: var(--spacing-sm) 0 0;
+  font-size: var(--typography-size-sm);
+  color: var(--text-muted);
+}
+
+.error {
+  color: var(--color-status-warning);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input,
+  .clear {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .input {
+    border-color: CanvasText;
+  }
+
+  .input:focus-visible,
+  .clear:focus-visible {
+    outline-color: CanvasText;
+  }
+
+  .clear:hover {
+    border-color: CanvasText;
+  }
+}

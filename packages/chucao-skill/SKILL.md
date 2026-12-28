@@ -45,12 +45,14 @@ For a simple card, start with the default slot and style its content with existi
 
 - `ch-accordion`
 - `ch-alert`
+- `ch-app-bar`
 - `ch-avatar`
 - `ch-avatar-group`
 - `ch-badge`
 - `ch-button`
 - `ch-card`
 - `ch-checkbox`
+- `ch-chip`
 - `ch-cluster`
 - `ch-code-block`
 - `ch-combobox`
@@ -62,6 +64,8 @@ For a simple card, start with the default slot and style its content with existi
 - `ch-emoji`
 - `ch-empty-state`
 - `ch-file-upload`
+- `ch-filter-bar`
+- `ch-form-section`
 - `ch-grid`
 - `ch-icon`
 - `ch-icon-button`
@@ -74,17 +78,23 @@ For a simple card, start with the default slot and style its content with existi
 - `ch-otp-input`
 - `ch-page-header`
 - `ch-pagination`
+- `ch-popover`
+- `ch-prose`
 - `ch-radio`
+- `ch-search-input`
 - `ch-segmented-control`
 - `ch-select`
+- `ch-site-footer`
 - `ch-skeleton`
 - `ch-spinner`
 - `ch-stack`
 - `ch-stat`
+- `ch-stepper`
 - `ch-switch`
 - `ch-table`
 - `ch-tabs`
 - `ch-textarea`
+- `ch-theme-toggle`
 - `ch-timeline`
 - `ch-toast`
 - `ch-toast-region`

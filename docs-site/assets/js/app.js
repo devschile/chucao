@@ -255,3 +255,56 @@ customElements.whenDefined('ch-toast').then(() => {
     toastCount += 1;
   });
 });
+
+customElements.whenDefined('ch-chip').then(() => {
+  const chipToggle = document.getElementById('demo-chip-toggle');
+  const chipRemovable = document.getElementById('demo-chip-removable');
+  const chipLog = document.getElementById('demo-chip-log');
+  chipToggle?.addEventListener('chToggle', ev => {
+    if (chipLog) chipLog.textContent = `chToggle: ${ev.detail}`;
+  });
+  chipRemovable?.addEventListener('chRemove', () => {
+    if (chipLog) chipLog.textContent = 'chRemove';
+  });
+});
+
+customElements.whenDefined('ch-search-input').then(() => {
+  bind('demo-search-input', [{ name: 'chInput', format: ev => `chInput: ${ev.detail}` }]);
+  bind('demo-search-input', [{ name: 'chChange', format: ev => `chChange: ${ev.detail}` }]);
+  bind('demo-search-input', [{ name: 'chClear', format: () => 'chClear' }]);
+});
+
+customElements.whenDefined('ch-popover').then(() => {
+  bind('demo-popover', [{ name: 'chOpen', format: () => 'chOpen' }]);
+  bind('demo-popover', [{ name: 'chClose', format: () => 'chClose' }]);
+});
+
+customElements.whenDefined('ch-filter-bar').then(() => {
+  const filterEstado = document.getElementById('demo-filter-estado');
+  if (filterEstado) {
+    filterEstado.options = [
+      { label: 'Todos', value: '' },
+      { label: 'Activos', value: 'active' },
+      { label: 'Archivados', value: 'archived' },
+    ];
+  }
+  bind('demo-filter-bar', [{ name: 'chReset', format: () => 'chReset' }]);
+  bind('demo-filter-bar', [{ name: 'chToggleAdvanced', format: ev => `chToggleAdvanced: ${ev.detail}` }]);
+});
+
+customElements.whenDefined('ch-stepper').then(() => {
+  const stepper = document.getElementById('demo-stepper');
+  if (stepper) {
+    stepper.steps = [
+      { id: 'carrito', label: 'Carrito', description: 'Revisa tus productos' },
+      { id: 'envio', label: 'Envío', description: 'Dirección y despacho' },
+      { id: 'pago', label: 'Pago', description: 'Medio de pago' },
+      { id: 'confirmacion', label: 'Confirmación' },
+    ];
+  }
+  bind('demo-stepper', [{ name: 'chStepClick', format: ev => `chStepClick: ${ev.detail.id} (${ev.detail.index})` }]);
+});
+
+customElements.whenDefined('ch-theme-toggle').then(() => {
+  bind('demo-theme-toggle', [{ name: 'chThemeChange', format: ev => `chThemeChange: ${ev.detail.theme}` }]);
+});

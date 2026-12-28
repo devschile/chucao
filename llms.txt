@@ -12,12 +12,14 @@
 
 - [ch-accordion](https://devschile.github.io/chucao/components/ch-accordion/): ch-accordion component
 - [ch-alert](https://devschile.github.io/chucao/components/ch-alert/): Block-level status message.
+- [ch-app-bar](https://devschile.github.io/chucao/components/ch-app-bar/): Top-level application bar rendered as a semantic `<header>` landmark with
 - [ch-avatar](https://devschile.github.io/chucao/components/ch-avatar/): User or contributor identity: an image, initials or a generic glyph.
 - [ch-avatar-group](https://devschile.github.io/chucao/components/ch-avatar-group/): A stack of avatars that collapses into a `+N` counter.
 - [ch-badge](https://devschile.github.io/chucao/components/ch-badge/): Small status label.
 - [ch-button](https://devschile.github.io/chucao/components/ch-button/): graph TD;
 - [ch-card](https://devschile.github.io/chucao/components/ch-card/): ch-card component
 - [ch-checkbox](https://devschile.github.io/chucao/components/ch-checkbox/): ch-checkbox component
+- [ch-chip](https://devschile.github.io/chucao/components/ch-chip/): Compact pill for metadata, filters, navigation links or removable values.
 - [ch-cluster](https://devschile.github.io/chucao/components/ch-cluster/): Horizontal flow that wraps when it runs out of room, with a token-driven
 - [ch-code-block](https://devschile.github.io/chucao/components/ch-code-block/): A developer code snippet with a copy button.
 - [ch-combobox](https://devschile.github.io/chucao/components/ch-combobox/): A text field that filters a list of options and commits a choice.
@@ -29,6 +31,8 @@
 - [ch-emoji](https://devschile.github.io/chucao/components/ch-emoji/): Inline emoji from the devsChile CDN.
 - [ch-empty-state](https://devschile.github.io/chucao/components/ch-empty-state/): The standard "there is nothing here" block: an optional visual, a title, a
 - [ch-file-upload](https://devschile.github.io/chucao/components/ch-file-upload/): File selection with a styled drop zone.
+- [ch-filter-bar](https://devschile.github.io/chucao/components/ch-filter-bar/): Filter toolbar combining primary controls, an optional collapsible row of
+- [ch-form-section](https://devschile.github.io/chucao/components/ch-form-section/): Semantic group of form controls built on native `<fieldset>` and `<legend>`.
 - [ch-grid](https://devschile.github.io/chucao/components/ch-grid/): Responsive grid of equal cells.
 - [ch-icon](https://devschile.github.io/chucao/components/ch-icon/): A single Lucide glyph.
 - [ch-icon-button](https://devschile.github.io/chucao/components/ch-icon-button/): A button whose only content is an icon.
@@ -41,17 +45,23 @@
 - [ch-otp-input](https://devschile.github.io/chucao/components/ch-otp-input/): One-time-code input.
 - [ch-page-header](https://devschile.github.io/chucao/components/ch-page-header/): The heading block at the top of a page: title, optional eyebrow and
 - [ch-pagination](https://devschile.github.io/chucao/components/ch-pagination/): Controlled pagination for a known total.
+- [ch-popover](https://devschile.github.io/chucao/components/ch-popover/): Non-modal floating panel anchored to a trigger element for interactive content.
+- [ch-prose](https://devschile.github.io/chucao/components/ch-prose/): Light-DOM typographic container for rendered Markdown, editorial copy, and legal HTML.
 - [ch-radio](https://devschile.github.io/chucao/components/ch-radio/): ch-radio component
+- [ch-search-input](https://devschile.github.io/chucao/components/ch-search-input/): Form-associated search field with a leading search icon, a custom clear
 - [ch-segmented-control](https://devschile.github.io/chucao/components/ch-segmented-control/): Compact control for switching between a few mutually exclusive options
 - [ch-select](https://devschile.github.io/chucao/components/ch-select/): ch-select component
+- [ch-site-footer](https://devschile.github.io/chucao/components/ch-site-footer/): Site-level footer rendered as a semantic `<footer>` landmark with `brand`,
 - [ch-skeleton](https://devschile.github.io/chucao/components/ch-skeleton/): Decorative loading placeholder that reserves the space real content will
 - [ch-spinner](https://devschile.github.io/chucao/components/ch-spinner/): Loading indicator.
 - [ch-stack](https://devschile.github.io/chucao/components/ch-stack/): Vertical flow: children stack top to bottom with a token-driven gap.
 - [ch-stat](https://devschile.github.io/chucao/components/ch-stat/): One dashboard metric: a label, a value and an optional hint.
+- [ch-stepper](https://devschile.github.io/chucao/components/ch-stepper/): Multi-step progress indicator rendered as a semantic ordered list.
 - [ch-switch](https://devschile.github.io/chucao/components/ch-switch/): ch-switch component
 - [ch-table](https://devschile.github.io/chucao/components/ch-table/): Presentation-only data grid over a native `<table>`.
 - [ch-tabs](https://devschile.github.io/chucao/components/ch-tabs/): ch-tabs component
 - [ch-textarea](https://devschile.github.io/chucao/components/ch-textarea/): ch-textarea component
+- [ch-theme-toggle](https://devschile.github.io/chucao/components/ch-theme-toggle/): Light/dark theme toggle button built on Chucao's `data-theme="light"` contract.
 - [ch-timeline](https://devschile.github.io/chucao/components/ch-timeline/): Chronological history: a native ordered list with a marker dot per item
 - [ch-toast](https://devschile.github.io/chucao/components/ch-toast/): A transient notification, meant to live inside a `ch-toast-region`.
 - [ch-toast-region](https://devschile.github.io/chucao/components/ch-toast-region/): The fixed mount point for `ch-toast` notifications.

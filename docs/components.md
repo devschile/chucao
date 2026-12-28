@@ -447,15 +447,99 @@ identified and documented these conventions.
   `<pre>` is `tabindex="0"` with `role="region"` and a name from `filename`,
   `language` or `Code snippet`, so a keyboard user can scroll code that
   overflows.
+- **Application shell**: `ch-app-bar` renders a semantic `<header>` landmark
+  with `brand`, `nav`, and `actions` slots and owns no navigation state or
+  built-in mobile drawer. When `sticky` is enabled (the default), it measures
+  its border-box height via `ResizeObserver` and publishes
+  `--ch-app-bar-height` on the host and on `document.documentElement` using
+  reference counting across active sticky bars so sticky `ch-page-header`
+  elements offset beneath it automatically. Set `--ch-app-bar-z-index` (default
+  `10`) to adjust stacking order; `blur` falls back to an opaque surface under
+  `prefers-reduced-transparency: reduce`.
+  `ch-site-footer` renders a semantic `<footer>` landmark with `brand`,
+  `links`, and `legal` slots and no hardcoded links or year prop. `columns`
+  clamps the `links` grid between `1` and `6` (exposed as
+  `--ch-site-footer-columns`) and stacks to one column at `48rem` and below.
+- **Compact chips**: `ch-chip` renders strictly mutually exclusive markup per
+  `mode` (`static` `<span>`, `toggle` `<button aria-pressed>`, `link` `<a>`,
+  or `removable` wrapper with a separate remove `<button>`) so interactive
+  elements are never nested. `toggle` combines a check glyph, accent border and
+  weight shift so selection never relies on colour alone; `link` appends
+  `noopener noreferrer` when `target="_blank"` and renders
+  `<span aria-disabled="true">` when disabled; `removable` emits `chRemove` on
+  button click or `Delete`/`Backspace`.
+- **Search fields**: `ch-search-input` is a form-associated `<input type="search">`
+  that suppresses the native WebKit clear control and renders one accessible
+  clear button instead. It supports `debounce`, `trim`, `clearLabel`, and
+  `Escape` clearing (calling `preventDefault()` so an enclosing modal stays
+  open, cancelling pending debounce, emitting `chInput` with `''` plus
+  `chClear`, and keeping focus on the input).
+- **Floating popovers**: `ch-popover` uses `popover="manual"` in the browser's
+  top layer so ancestors with `overflow: hidden` never clip it and it paints
+  above enclosing `ch-modal` and `ch-drawer` surfaces. `placeOverlay` handles
+  flipping and cross-axis clamping, with RTL-aware `start`/`end` placement.
+  `click` mode toggles on the trigger and closes on outside click; `hover` mode
+  adds a close grace timer, opens on focus, and toggles on touch taps. `Escape`
+  calls `preventDefault()`, closes the panel, and returns focus to the trigger.
+- **Form sections**: `ch-form-section` wraps native `<fieldset>` and `<legend>`
+  with an optional `description` linked via `aria-describedby` and an `actions`
+  slot. Because native `<fieldset disabled>` does not cross Shadow DOM
+  boundaries into form-associated custom elements, it tracks controls it
+  disabled in a `WeakSet`, calls `formDisabledCallback(true|false)` on upgraded
+  form-associated elements (waiting on `customElements.whenDefined` for
+  deferred ones), respects nested `<fieldset>`/`ch-form-section` boundaries,
+  and never clears controls that were already individually disabled.
+- **Filter toolbars**: `ch-filter-bar` combines primary controls, an optional
+  collapsible `advanced` row, an `actions` slot, a polite live summary for
+  active and result counts, and a reset button disabled when `activeCount <= 0`.
+  The advanced row animates with `grid-template-rows` and keeps
+  `overflow: hidden` only while collapsed or transitioning, switching to
+  `overflow: visible` once open so dropdowns inside `ch-select` or
+  `ch-combobox` are never clipped.
+- **Progress steppers**: `ch-stepper` renders a semantic `<ol>` where completed
+  steps use a check glyph and emit `chStepClick` when `clickableCompleted` is
+  enabled, the current step carries `aria-current="step"`, and pending steps
+  remain non-interactive. Below `36rem`, a compact summary row and progress bar
+  replace the horizontal layout while keeping the `<ol>` accessible and setting
+  `tabIndex={-1}` on clipped step buttons so focus never lands off-screen.
+- **Editorial prose**: `ch-prose` is the single intentional `shadow: false`
+  light-DOM exception in Chucao. Because `::slotted()` cannot reach past
+  top-level slotted children, disabling shadow encapsulation lets selectors
+  scoped under `ch-prose` style nested rendered Markdown, editorial copy, and
+  legal HTML (`h1`–`h4`, `p`, lists, `blockquote`, inline `code`, `pre`, `hr`,
+  `a`, `table`) with Chucao tokens. It adds no JavaScript behavior and never
+  inserts headings; `measure` (`narrow`/`default`/`wide`) and `tone`
+  (`default`/`muted`) control line length and colour.
+- **Theme toggle**: `ch-theme-toggle` toggles Chucao's `data-theme="light"`
+  contract (dark mode is the default with no attribute). On mount it resolves
+  from `localStorage.getItem(storageKey)` (when `persist` is enabled), an
+  existing `data-theme` attribute, and `prefers-color-scheme: light`. The
+  accessible label describes the next action (`lightLabel`/`darkLabel`). It
+  syncs across tabs via `storage` (scoped to `storageKey`) and across multiple
+  toggles via `MutationObserver` without double-emitting. To avoid a flash of
+  the wrong theme before hydration, place this snippet in `<head>` matching
+  `storage-key` (default `"ch-theme"`):
+
+  ```html
+  <script>
+    try {
+      const stored = localStorage.getItem('ch-theme');
+      const light = stored === 'light' || (!stored && window.matchMedia('(prefers-color-scheme: light)').matches);
+      if (light) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    } catch {}
+  </script>
+  ```
 
 ## Page header
 
 `ch-page-header` is a regular heading block by default. Add `sticky` to pin it
 within a scroll container you size and make scrollable. The backdrop is
 translucent and blurred unless the user prefers reduced transparency.
-Set `--ch-page-header-top` (default `0px`) on the header if it needs to sit below
-another app bar, and `--ch-page-header-z-index` (default `1`) to adjust its
-stacking order.
+Set `--ch-page-header-top` (defaults to `var(--ch-app-bar-height, 0px)`) on the
+header to override its offset below a sticky `ch-app-bar` or another top bar,
+and `--ch-page-header-z-index` (default `1`) to adjust its stacking order.
 
 Add `bleed` and set `--ch-page-header-bleed` to the container's inline padding
 (default `0`). The header reaches the container edges while its title and

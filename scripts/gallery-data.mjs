@@ -19,6 +19,7 @@
  */
 
 import { developerSignatureGallery } from './gallery/data-developer-signature.mjs';
+import { v216Gallery } from './gallery/data-v216.mjs';
 
 export const categories = [
   { id: 'acciones', label: 'Acciones' },
@@ -678,4 +679,5 @@ export const gallery = [
     ],
   },
   ...developerSignatureGallery,
+  ...v216Gallery,
 ];
