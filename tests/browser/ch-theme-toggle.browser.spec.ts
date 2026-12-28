@@ -140,12 +140,16 @@ describe('ch-theme-toggle', () => {
     expect(document.documentElement.hasAttribute('data-theme')).toBe(false);
 
     window.dispatchEvent(new StorageEvent('storage', { key: 'shared-theme', newValue: 'light' }));
-    await vi.waitFor(() => expect(document.documentElement.dataset.theme).toBe('light'));
-    expect(button.getAttribute('aria-label')).toBe('Cambiar a tema oscuro');
+    await vi.waitFor(() => {
+      expect(document.documentElement.dataset.theme).toBe('light');
+      expect(button.getAttribute('aria-label')).toBe('Cambiar a tema oscuro');
+    });
 
     window.dispatchEvent(new StorageEvent('storage', { key: 'shared-theme', newValue: null }));
-    await vi.waitFor(() => expect(document.documentElement.hasAttribute('data-theme')).toBe(false));
-    expect(button.getAttribute('aria-label')).toBe('Cambiar a tema claro');
+    await vi.waitFor(() => {
+      expect(document.documentElement.hasAttribute('data-theme')).toBe(false);
+      expect(button.getAttribute('aria-label')).toBe('Cambiar a tema claro');
+    });
   });
 
   it('falls back to prefers-color-scheme and ignores system changes after an explicit choice', async () => {
@@ -180,10 +184,10 @@ describe('ch-theme-toggle', () => {
 
     first.shadowRoot.querySelector('button').click();
     await vi.waitFor(() => {
+      expect(first.shadowRoot.querySelector('button').getAttribute('aria-label')).toBe('Cambiar a tema oscuro');
       expect(second.shadowRoot.querySelector('button').getAttribute('aria-label')).toBe('Cambiar a tema oscuro');
     });
 
-    expect(first.shadowRoot.querySelector('button').getAttribute('aria-label')).toBe('Cambiar a tema oscuro');
     expect(firstSpy).toHaveBeenCalledTimes(1);
     expect(secondSpy).not.toHaveBeenCalled();
 

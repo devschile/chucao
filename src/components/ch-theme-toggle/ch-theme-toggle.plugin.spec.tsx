@@ -170,8 +170,10 @@ describe('ch-theme-toggle', () => {
 
     const { root } = await render(<ch-theme-toggle></ch-theme-toggle>);
     button(root).click();
-    await vi.waitFor(() => expect(document.documentElement.dataset.theme).toBe('light'));
-    expect(button(root).getAttribute('aria-label')).toBe('Cambiar a tema oscuro');
+    await vi.waitFor(() => {
+      expect(document.documentElement.dataset.theme).toBe('light');
+      expect(button(root).getAttribute('aria-label')).toBe('Cambiar a tema oscuro');
+    });
   });
 
   it('respects existing data-theme when nothing is stored', async () => {
