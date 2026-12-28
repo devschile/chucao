@@ -56,14 +56,14 @@ describe('ch-app-bar', () => {
     vi.restoreAllMocks();
   });
 
-  it('renders a semantic header landmark with reflected sticky and blur defaults', async () => {
+  it('renders a semantic header landmark with reflected sticky and blurred defaults', async () => {
     const { root } = await render(<ch-app-bar />);
     const header = root.shadowRoot.querySelector('header');
 
     expect(header).not.toBeNull();
     expect(header.hasAttribute('aria-label')).toBe(false);
     expect(root.hasAttribute('sticky')).toBe(true);
-    expect(root.hasAttribute('blur')).toBe(true);
+    expect(root.hasAttribute('blurred')).toBe(true);
   });
 
   it('sets aria-label on the header from the label prop and omits an empty label', async () => {
@@ -74,19 +74,19 @@ describe('ch-app-bar', () => {
     expect(empty.root.shadowRoot.querySelector('header').hasAttribute('aria-label')).toBe(false);
   });
 
-  it('reflects sticky and blur when disabled', async () => {
-    const { root, waitForChanges } = await render(<ch-app-bar sticky={false} blur={false} />);
+  it('reflects sticky and blurred when disabled', async () => {
+    const { root, waitForChanges } = await render(<ch-app-bar sticky={false} blurred={false} />);
 
     expect(root.hasAttribute('sticky')).toBe(false);
-    expect(root.hasAttribute('blur')).toBe(false);
+    expect(root.hasAttribute('blurred')).toBe(false);
 
-    const bar = root as unknown as { sticky: boolean; blur: boolean };
+    const bar = root as unknown as { sticky: boolean; blurred: boolean };
     bar.sticky = true;
-    bar.blur = true;
+    bar.blurred = true;
     await waitForChanges();
 
     expect(root.hasAttribute('sticky')).toBe(true);
-    expect(root.hasAttribute('blur')).toBe(true);
+    expect(root.hasAttribute('blurred')).toBe(true);
   });
 
   it('hides empty slot wrappers and reveals populated slots', async () => {

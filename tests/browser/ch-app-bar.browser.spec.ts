@@ -42,9 +42,9 @@ describe('ch-app-bar', () => {
     expect(style.backgroundColor).toBe(getComputedStyle(probe).backgroundColor);
   });
 
-  it('uses an opaque surface without blur when blur is disabled', async () => {
-    const bar = await mountAppBar('blur="false"');
-    await vi.waitFor(() => expect(bar.hasAttribute('blur')).toBe(false));
+  it('uses an opaque surface without blur when blurred is disabled', async () => {
+    const bar = await mountAppBar('blurred="false"');
+    await vi.waitFor(() => expect(bar.hasAttribute('blurred')).toBe(false));
     const style = getComputedStyle(bar);
 
     expect(alphaOf(style.backgroundColor)).toBe(1);

@@ -454,7 +454,7 @@ identified and documented these conventions.
   `--ch-app-bar-height` on the host and on `document.documentElement` using
   reference counting across active sticky bars so sticky `ch-page-header`
   elements offset beneath it automatically. Set `--ch-app-bar-z-index` (default
-  `10`) to adjust stacking order; `blur` falls back to an opaque surface under
+  `10`) to adjust stacking order; `blurred` falls back to an opaque surface under
   `prefers-reduced-transparency: reduce`.
   `ch-site-footer` renders a semantic `<footer>` landmark with `brand`,
   `links`, and `legal` slots and no hardcoded links or year prop. `columns`

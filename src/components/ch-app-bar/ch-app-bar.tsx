@@ -68,7 +68,7 @@ export class ChAppBar {
   @Prop({ reflect: true }) sticky = true;
 
   /** Applies a translucent blurred backdrop; automatically falls back to an opaque surface under `prefers-reduced-transparency: reduce`. */
-  @Prop({ reflect: true }) blur = true;
+  @Prop({ reflect: true }) blurred = true;
 
   /** Optional accessible name exposed as `aria-label` on the rendered `<header>` landmark. */
   @Prop() label?: string;

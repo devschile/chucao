@@ -18,7 +18,7 @@
   z-index: var(--ch-app-bar-z-index, 10);
 }
 
-:host([blur]) {
+:host([blurred]) {
   background: var(--surface);
   background: color-mix(in oklab, var(--surface) 80%, transparent);
   backdrop-filter: blur(var(--effect-blur));
@@ -88,7 +88,7 @@
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  :host([blur]) {
+  :host([blurred]) {
     background: linear-gradient(var(--surface), var(--surface)) var(--color-background-base);
     backdrop-filter: none;
   }

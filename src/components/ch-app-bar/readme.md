@@ -32,20 +32,20 @@ Customize stacking order with `--ch-app-bar-z-index` (default `10`).
 
 ## Properties
 
-| Property | Attribute | Description                                                                                                                       | Type      | Default     |
-| -------- | --------- | --------------------------------------------------------------------------------------------------------------------------------- | --------- | ----------- |
-| `blur`   | `blur`    | Applies a translucent blurred backdrop; automatically falls back to an opaque surface under `prefers-reduced-transparency: reduce`. | `boolean` | `true`      |
-| `label`  | `label`   | Optional accessible name exposed as `aria-label` on the rendered `<header>` landmark.                                             | `string`  | `undefined` |
-| `sticky` | `sticky`  | Pins the app bar to the top of its scroll container and publishes `--ch-app-bar-height` on `document.documentElement`.            | `boolean` | `true`      |
+| Property  | Attribute | Description                                                                                                                         | Type      | Default     |
+| --------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------- | --------- | ----------- |
+| `blurred` | `blurred` | Applies a translucent blurred backdrop; automatically falls back to an opaque surface under `prefers-reduced-transparency: reduce`. | `boolean` | `true`      |
+| `label`   | `label`   | Optional accessible name exposed as `aria-label` on the rendered `<header>` landmark.                                               | `string`  | `undefined` |
+| `sticky`  | `sticky`  | Pins the app bar to the top of its scroll container and publishes `--ch-app-bar-height` on `document.documentElement`.              | `boolean` | `true`      |
 
 
 ## Slots
 
-| Slot      | Description                                                     |
-| --------- | --------------------------------------------------------------- |
-| `actions` | Trailing controls or links aligned to the end.                  |
-| `brand`   | Brand mark, wordmark, or home link aligned to the start.        |
-| `nav`     | Consumer-provided navigation markup in the middle region.       |
+| Slot        | Description                                               |
+| ----------- | --------------------------------------------------------- |
+| `"actions"` | Trailing controls or links aligned to the end.            |
+| `"brand"`   | Brand mark, wordmark, or home link aligned to the start.  |
+| `"nav"`     | Consumer-provided navigation markup in the middle region. |
 
 
 ----------------------------------------------
