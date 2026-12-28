@@ -1,0 +1,146 @@
+:host {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  box-sizing: border-box;
+  margin: 0;
+  border: var(--border-width) solid var(--color-text-secondary);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: var(--typography-weight-regular);
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  transition:
+    background-color var(--duration-normal) var(--easing-default),
+    border-color var(--duration-normal) var(--easing-default),
+    color var(--duration-normal) var(--easing-default);
+}
+
+.chip--sm {
+  padding: var(--spacing-2xs) var(--spacing-md);
+  font-size: var(--typography-size-xs);
+}
+
+.chip--md {
+  padding: var(--spacing-xs) var(--spacing-lg);
+  font-size: var(--typography-size-sm);
+}
+
+.chip--removable {
+  padding-inline-end: var(--spacing-2xs);
+}
+
+.chip--interactive {
+  cursor: pointer;
+}
+
+.chip--interactive:hover:not(:disabled):not(.chip--disabled) {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+}
+
+.chip--interactive:focus-visible {
+  outline: var(--focus-outline-width) solid var(--accent);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.chip--selected {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+  color: var(--text);
+  font-weight: var(--typography-weight-semibold);
+}
+
+.chip--disabled,
+.chip:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+.chip-label {
+  display: inline-flex;
+  align-items: center;
+}
+
+.chip-check,
+.chip-remove-icon {
+  display: block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+
+::slotted([slot='icon']) {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+.chip-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--spacing-2xs);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: currentColor;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--easing-default),
+    border-color var(--duration-fast) var(--easing-default);
+}
+
+.chip-remove:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+}
+
+.chip-remove:focus-visible {
+  outline: var(--focus-outline-width) solid var(--accent);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.chip-remove:disabled {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip,
+  .chip-remove {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .chip {
+    border-color: CanvasText;
+  }
+
+  .chip--selected {
+    outline: var(--focus-outline-width) solid CanvasText;
+    outline-offset: calc(-1 * var(--border-width));
+  }
+
+  .chip--interactive:focus-visible,
+  .chip-remove:focus-visible {
+    outline-color: CanvasText;
+  }
+}

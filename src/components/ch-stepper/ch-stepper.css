@@ -1,0 +1,274 @@
+:host {
+  display: block;
+  position: relative;
+  max-width: 100%;
+  font-family: var(--font-body);
+  color: var(--text);
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+.summary {
+  display: none;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.summary-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.summary-counter {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--typography-size-sm);
+  font-weight: var(--typography-weight-semibold);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-label {
+  font-size: var(--typography-size-md);
+  font-weight: var(--typography-weight-semibold);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.summary-description {
+  margin: 0;
+  font-size: var(--typography-size-sm);
+  line-height: 1.4;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.progress-track {
+  width: 100%;
+  height: var(--spacing-xs);
+  border-radius: var(--radius-pill);
+  background: var(--border);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  transition: width var(--duration-normal) var(--easing-default);
+}
+
+.stepper {
+  display: flex;
+  align-items: flex-start;
+  list-style: none;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.step {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--spacing-6xl) / 2 + var(--spacing-xs));
+  left: calc(50% + var(--spacing-6xl) / 2 + var(--spacing-xs));
+  right: calc(-50% + var(--spacing-6xl) / 2 + var(--spacing-xs));
+  height: var(--border-width);
+  background: var(--border);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.step--completed:not(:last-child)::after {
+  background: var(--accent);
+}
+
+.step-trigger,
+.step-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--spacing-xs);
+  text-align: center;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.step-trigger {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color var(--duration-normal) var(--easing-default);
+}
+
+.step-trigger:focus-visible {
+  outline: var(--focus-outline-width) solid var(--accent);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.step-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: var(--spacing-6xl);
+  height: var(--spacing-6xl);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-heading);
+  font-size: var(--typography-size-sm);
+  font-weight: var(--typography-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--duration-normal) var(--easing-default),
+    border-color var(--duration-normal) var(--easing-default),
+    color var(--duration-normal) var(--easing-default);
+}
+
+.step--completed .step-indicator {
+  border: var(--border-width) solid var(--accent);
+  background: var(--accent);
+  color: var(--color-accent-text);
+}
+
+.step-trigger:hover .step-indicator {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+
+.step--current .step-indicator {
+  border: var(--focus-outline-width) solid var(--accent);
+  background: var(--surface-hover);
+  color: var(--text);
+  font-weight: var(--typography-weight-bold);
+  box-shadow: var(--shadow-focus-ring);
+}
+
+.step--pending .step-indicator {
+  border: var(--border-width) dashed var(--color-text-secondary);
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+
+.step-icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  display: block;
+}
+
+.step-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xs);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.step-label {
+  font-size: var(--typography-size-sm);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.step--completed .step-label {
+  color: var(--text);
+  font-weight: var(--typography-weight-semibold);
+}
+
+.step-trigger:hover .step-label {
+  color: var(--accent-hover);
+}
+
+.step--current .step-label {
+  color: var(--text);
+  font-weight: var(--typography-weight-bold);
+}
+
+.step--pending .step-label {
+  color: var(--text-muted);
+  font-weight: var(--typography-weight-regular);
+}
+
+.step-description {
+  font-size: var(--typography-size-xs);
+  line-height: 1.35;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 36rem) {
+  .summary {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .stepper {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-fill,
+  .step-trigger,
+  .step-indicator {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .progress-track {
+    border: var(--border-width) solid CanvasText;
+    background: transparent;
+  }
+
+  .progress-fill {
+    background: CanvasText;
+  }
+
+  .step:not(:last-child)::after {
+    background: CanvasText;
+  }
+
+  .step--completed .step-indicator,
+  .step--current .step-indicator,
+  .step--pending .step-indicator {
+    border-color: CanvasText;
+    color: CanvasText;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .step--current .step-indicator {
+    border-width: var(--focus-outline-width);
+  }
+}

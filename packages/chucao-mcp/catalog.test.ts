@@ -151,3 +151,23 @@ it('documents the developer-brand components with props and a summary', () => {
     expect(props.length, `${name} exposes no props to an agent`).toBeGreaterThan(0);
   }
 });
+
+it('documents the 2.16.0 components with props and a summary', () => {
+  const catalog = createCatalog(libraryRoot());
+  for (const name of [
+    'ch-app-bar',
+    'ch-site-footer',
+    'ch-chip',
+    'ch-search-input',
+    'ch-popover',
+    'ch-form-section',
+    'ch-filter-bar',
+    'ch-stepper',
+    'ch-prose',
+    'ch-theme-toggle',
+  ]) {
+    const { props, markdown } = catalog.getComponent(name);
+    expect(markdown.length, `${name} has no description`).toBeGreaterThan(200);
+    expect(props.length, `${name} exposes no props to an agent`).toBeGreaterThan(0);
+  }
+});

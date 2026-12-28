@@ -1,0 +1,85 @@
+:host {
+  display: inline-block;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0;
+  border: var(--border-width) solid var(--color-text-secondary);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-normal) var(--easing-default),
+    border-color var(--duration-normal) var(--easing-default),
+    color var(--duration-normal) var(--easing-default);
+}
+
+.toggle--sm {
+  width: calc(var(--icon-size-sm) + 2 * var(--spacing-md));
+  height: calc(var(--icon-size-sm) + 2 * var(--spacing-md));
+}
+
+.toggle--md {
+  width: calc(var(--icon-size-md) + 2 * var(--spacing-xl));
+  height: calc(var(--icon-size-md) + 2 * var(--spacing-xl));
+}
+
+.toggle--lg {
+  width: calc(var(--icon-size-lg) + 2 * var(--spacing-2xl));
+  height: calc(var(--icon-size-lg) + 2 * var(--spacing-2xl));
+}
+
+.toggle--sm .icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+.toggle--md .icon {
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+}
+
+.toggle--lg .icon {
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+}
+
+.toggle:hover {
+  border-color: var(--border-hover);
+  background: var(--surface-hover);
+  color: var(--accent);
+}
+
+.toggle:focus-visible {
+  outline: var(--focus-outline-width) solid var(--accent);
+  outline-offset: var(--focus-outline-offset);
+}
+
+@media (pointer: coarse) {
+  .toggle--sm {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .toggle {
+    border-color: CanvasText;
+    color: CanvasText;
+  }
+
+  .toggle:focus-visible {
+    outline-color: CanvasText;
+  }
+}

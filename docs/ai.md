@@ -6,57 +6,67 @@ and code generators.
 
 ## Component allow-list
 
-Chucao exposes exactly 46 components. Nothing else exists — do not invent
+Chucao exposes exactly 56 components. Nothing else exists — do not invent
 tags.
 
-| Tag                    | Purpose                                        |
-| ---------------------- | ---------------------------------------------- |
-| `ch-accordion`         | Collapsible content sections                   |
-| `ch-alert`             | Status messages (default, positive, warning)   |
-| `ch-avatar`            | Image, initials or glyph identity              |
-| `ch-avatar-group`      | Stack of avatars with a +N overflow            |
-| `ch-badge`             | Small status indicators                        |
-| `ch-button`            | Interactive button                             |
-| `ch-card`              | Content container                              |
-| `ch-checkbox`          | Checkbox input                                 |
-| `ch-cluster`           | Horizontal wrapping flow                       |
-| `ch-code-block`        | Code snippet with a copy button                |
-| `ch-combobox`          | Filterable picker, single, multiple, free text |
-| `ch-copy-button`       | Copies `value` to the clipboard                |
-| `ch-confirm-dialog`    | Confirmation over `ch-modal`, one outcome      |
-| `ch-description-list`  | Label/value pairs on a native `<dl>`           |
-| `ch-divider`           | Visual separator                               |
-| `ch-drawer`            | Sliding side panel                             |
-| `ch-emoji`             | Inline emoji from the devsChile CDN            |
-| `ch-file-upload`       | File picker with drag & drop zone              |
-| `ch-empty-state`       | Empty / no-results block                       |
-| `ch-grid`              | Responsive equal-cell grid                     |
-| `ch-icon`              | Single Lucide glyph                            |
-| `ch-icon-button`       | Icon-only button, label required               |
-| `ch-input`             | Text input field                               |
-| `ch-kbd`               | Keyboard key or shortcut                       |
-| `ch-link`              | Hyperlink                                      |
-| `ch-menu`              | Action menu behind a trigger                   |
-| `ch-modal`             | Dialog overlay                                 |
-| `ch-number-input`      | Numeric input with canonical value (CLP)       |
-| `ch-otp-input`         | One-time code input, single field              |
-| `ch-pagination`        | Controlled pager: prev/next and range          |
-| `ch-page-header`       | Page title, description and actions            |
-| `ch-radio`             | Radio button                                   |
-| `ch-segmented-control` | Compact segmented selector                     |
-| `ch-select`            | Dropdown select                                |
-| `ch-skeleton`          | Loading placeholder                            |
-| `ch-spinner`           | Loading indicator                              |
-| `ch-stat`              | Dashboard metric with a tonal sign cue         |
-| `ch-stack`             | Vertical flow                                  |
-| `ch-switch`            | Toggle switch                                  |
-| `ch-table`             | Data grid over a native `<table>`              |
-| `ch-tabs`              | Tabbed interface                               |
-| `ch-textarea`          | Multiline text input                           |
-| `ch-timeline`          | Chronological history on a native `<ol>`       |
-| `ch-toast`             | Transient notification, lives in a region      |
-| `ch-toast-region`      | Fixed mount point for `ch-toast`               |
-| `ch-tooltip`           | Contextual help text                           |
+| Tag                    | Purpose                                          |
+| ---------------------- | ------------------------------------------------ |
+| `ch-accordion`         | Collapsible content sections                     |
+| `ch-alert`             | Status messages (default, positive, warning)     |
+| `ch-app-bar`           | Sticky top bar (`brand`, `nav`, `actions`)       |
+| `ch-avatar`            | Image, initials or glyph identity                |
+| `ch-avatar-group`      | Stack of avatars with a +N overflow              |
+| `ch-badge`             | Small status indicators                          |
+| `ch-button`            | Interactive button                               |
+| `ch-card`              | Content container                                |
+| `ch-checkbox`          | Checkbox input                                   |
+| `ch-chip`              | Compact pill: static, toggle, link or removable  |
+| `ch-cluster`           | Horizontal wrapping flow                         |
+| `ch-code-block`        | Code snippet with a copy button                  |
+| `ch-combobox`          | Filterable picker, single, multiple, free text   |
+| `ch-copy-button`       | Copies `value` to the clipboard                  |
+| `ch-confirm-dialog`    | Confirmation over `ch-modal`, one outcome        |
+| `ch-description-list`  | Label/value pairs on a native `<dl>`             |
+| `ch-divider`           | Visual separator                                 |
+| `ch-drawer`            | Sliding side panel                               |
+| `ch-emoji`             | Inline emoji from the devsChile CDN              |
+| `ch-file-upload`       | File picker with drag & drop zone                |
+| `ch-filter-bar`        | Filter toolbar with collapsible advanced row     |
+| `ch-form-section`      | Fieldset group with disabled cascade             |
+| `ch-empty-state`       | Empty / no-results block                         |
+| `ch-grid`              | Responsive equal-cell grid                       |
+| `ch-icon`              | Single Lucide glyph                              |
+| `ch-icon-button`       | Icon-only button, label required                 |
+| `ch-input`             | Text input field                                 |
+| `ch-kbd`               | Keyboard key or shortcut                         |
+| `ch-link`              | Hyperlink                                        |
+| `ch-menu`              | Action menu behind a trigger                     |
+| `ch-modal`             | Dialog overlay                                   |
+| `ch-number-input`      | Numeric input with canonical value (CLP)         |
+| `ch-otp-input`         | One-time code input, single field                |
+| `ch-pagination`        | Controlled pager: prev/next and range            |
+| `ch-page-header`       | Page title, description and actions              |
+| `ch-popover`           | Non-modal top-layer floating panel               |
+| `ch-prose`             | Light-DOM typography for Markdown/editorial HTML |
+| `ch-radio`             | Radio button                                     |
+| `ch-search-input`      | Form-associated search field with clear button   |
+| `ch-segmented-control` | Compact segmented selector                       |
+| `ch-select`            | Dropdown select                                  |
+| `ch-site-footer`       | Consumer-slotted `<footer>` with link grid       |
+| `ch-skeleton`          | Loading placeholder                              |
+| `ch-spinner`           | Loading indicator                                |
+| `ch-stat`              | Dashboard metric with a tonal sign cue           |
+| `ch-stack`             | Vertical flow                                    |
+| `ch-stepper`           | Multi-step progress list with mobile summary     |
+| `ch-switch`            | Toggle switch                                    |
+| `ch-table`             | Data grid over a native `<table>`                |
+| `ch-tabs`              | Tabbed interface                                 |
+| `ch-textarea`          | Multiline text input                             |
+| `ch-theme-toggle`      | Light/dark theme toggle with persistence         |
+| `ch-timeline`          | Chronological history on a native `<ol>`         |
+| `ch-toast`             | Transient notification, lives in a region        |
+| `ch-toast-region`      | Fixed mount point for `ch-toast`                 |
+| `ch-tooltip`           | Contextual help text                             |
 
 ## Rules
 
@@ -81,25 +91,36 @@ padding: 16px;
 Custom events follow the pattern `ch` + camelCase, mirroring the native
 event they wrap:
 
-| Component              | Event         | Fires on              |
-| ---------------------- | ------------- | --------------------- |
-| `ch-button`            | `chClick`     | Click                 |
-| `ch-input`             | `chInput`     | Input                 |
-| `ch-input`             | `chChange`    | Value committed       |
-| `ch-select`            | `chChange`    | Selection changed     |
-| `ch-combobox`          | `chChange`    | Value committed       |
-| `ch-combobox`          | `chFilter`    | Query typed           |
-| `ch-combobox`          | `chCustom`    | Typed value committed |
-| `ch-checkbox`          | `chChange`    | Checked state changed |
-| `ch-switch`            | `chChange`    | Toggled               |
-| `ch-radio`             | `chChange`    | Selected              |
-| `ch-segmented-control` | `chChange`    | Selected              |
-| `ch-tabs`              | `chTabChange` | Tab selected          |
-| `ch-modal`             | `chClose`     | Close requested       |
-| `ch-menu`              | `chOpen`      | Opened                |
-| `ch-menu`              | `chClose`     | Close requested       |
-| `ch-drawer`            | `chOpen`      | Opened                |
-| `ch-drawer`            | `chClose`     | Close requested       |
+| Component              | Event              | Fires on                          |
+| ---------------------- | ------------------ | --------------------------------- |
+| `ch-button`            | `chClick`          | Click                             |
+| `ch-chip`              | `chToggle`         | Toggle chip activated             |
+| `ch-chip`              | `chRemove`         | Removable chip dismissed          |
+| `ch-input`             | `chInput`          | Input                             |
+| `ch-input`             | `chChange`         | Value committed                   |
+| `ch-search-input`      | `chInput`          | Input (debounced) or cleared      |
+| `ch-search-input`      | `chChange`         | Value committed                   |
+| `ch-search-input`      | `chClear`          | Cleared via button or `Escape`    |
+| `ch-select`            | `chChange`         | Selection changed                 |
+| `ch-combobox`          | `chChange`         | Value committed                   |
+| `ch-combobox`          | `chFilter`         | Query typed                       |
+| `ch-combobox`          | `chCustom`         | Typed value committed             |
+| `ch-filter-bar`        | `chReset`          | Reset clicked with active filters |
+| `ch-filter-bar`        | `chToggleAdvanced` | Advanced row toggled              |
+| `ch-checkbox`          | `chChange`         | Checked state changed             |
+| `ch-switch`            | `chChange`         | Toggled                           |
+| `ch-radio`             | `chChange`         | Selected                          |
+| `ch-segmented-control` | `chChange`         | Selected                          |
+| `ch-stepper`           | `chStepClick`      | Completed step activated          |
+| `ch-tabs`              | `chTabChange`      | Tab selected                      |
+| `ch-theme-toggle`      | `chThemeChange`    | Active theme changed              |
+| `ch-modal`             | `chClose`          | Close requested                   |
+| `ch-menu`              | `chOpen`           | Opened                            |
+| `ch-menu`              | `chClose`          | Close requested                   |
+| `ch-popover`           | `chOpen`           | Opened                            |
+| `ch-popover`           | `chClose`          | Close requested                   |
+| `ch-drawer`            | `chOpen`           | Opened                            |
+| `ch-drawer`            | `chClose`          | Close requested                   |
 
 ### Accessibility
 
@@ -117,8 +138,11 @@ event they wrap:
 
 ### Shadow DOM
 
-All components use `shadow: true`. Content is projected via `<slot>`, not
-by nesting children directly.
+All components use `shadow: true`, with one intentional exception: `ch-prose`
+uses `shadow: false` (light DOM) so nested Markdown, editorial, and legal HTML
+descendants can be styled directly with Chucao tokens under the `ch-prose`
+selector. For every other component, content is projected via `<slot>`, not by
+nesting children directly.
 
 ## Installation
 

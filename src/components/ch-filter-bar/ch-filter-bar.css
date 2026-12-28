@@ -1,0 +1,200 @@
+:host {
+  display: block;
+}
+
+.filter-bar {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  padding: var(--spacing-xl);
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--typography-size-sm);
+}
+
+.primary {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-md) var(--spacing-lg);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.primary-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-md);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.status {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-width: 0;
+}
+
+.active-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-2xs) var(--spacing-md);
+  border: var(--border-width) solid var(--accent);
+  border-radius: var(--radius-pill);
+  background: var(--surface-hover);
+  color: var(--text);
+  font-size: var(--typography-size-xs);
+  font-weight: var(--typography-weight-semibold);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.result-count {
+  color: var(--color-text-secondary);
+  font-size: var(--typography-size-sm);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-md);
+  max-width: 100%;
+}
+
+.actions--empty {
+  display: none;
+}
+
+.toggle,
+.reset {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border: var(--border-width) solid var(--color-text-secondary);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--typography-size-sm);
+  font-weight: var(--typography-weight-semibold);
+  line-height: 1.4;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--easing-default),
+    border-color var(--duration-fast) var(--easing-default);
+}
+
+.toggle:hover,
+.reset:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+}
+
+.toggle:focus-visible,
+.reset:focus-visible {
+  outline: var(--focus-outline-width) solid var(--accent);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.reset:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+.chevron {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  flex-shrink: 0;
+  transition: transform var(--duration-normal) var(--easing-default);
+}
+
+.toggle--open .chevron {
+  transform: rotate(180deg);
+}
+
+.advanced {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--duration-normal) var(--easing-default),
+    visibility 0s linear var(--duration-normal);
+}
+
+.advanced--open {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--duration-normal) var(--easing-default),
+    visibility 0s linear 0s;
+}
+
+.advanced-inner {
+  display: flow-root;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.advanced-inner--overflow-visible {
+  overflow: visible;
+}
+
+.advanced-content {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-lg);
+  border-top: var(--border-width) solid var(--border);
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle,
+  .reset,
+  .chevron,
+  .advanced,
+  .advanced--open {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .filter-bar,
+  .toggle,
+  .reset,
+  .active-pill {
+    border-color: CanvasText;
+  }
+
+  .advanced-content {
+    border-top-color: CanvasText;
+  }
+}
