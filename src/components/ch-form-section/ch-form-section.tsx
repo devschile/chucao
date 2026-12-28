@@ -166,7 +166,7 @@ export class ChFormSection {
   }
 
   private syncDisabled(): void {
-    if (typeof Element === 'undefined' || !this.host) {
+    if (typeof document === 'undefined' || !this.host) {
       return;
     }
     this.walkDescendants(this.host, this.isDisabled);
