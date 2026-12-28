@@ -38,20 +38,20 @@ using the same key as `storage-key` (default `"ch-theme"`):
 
 ## Properties
 
-| Property     | Attribute     | Description                                                                             | Type                    | Default                  |
-| ------------ | ------------- | --------------------------------------------------------------------------------------- | ----------------------- | ------------------------ |
-| `darkLabel`  | `dark-label`  | Accessible button label shown while light mode is active (describes switching to dark). | `string`                | `'Cambiar a tema oscuro'` |
-| `lightLabel` | `light-label` | Accessible button label shown while dark mode is active (describes switching to light). | `string`                | `'Cambiar a tema claro'`  |
-| `persist`    | `persist`     | When `true`, reads and writes the explicit choice in `localStorage` and syncs across tabs. | `boolean`            | `true`                   |
-| `size`       | `size`        | Button size matching `ch-icon-button`: `sm`, `md` (default), or `lg`.                   | `"lg" \| "md" \| "sm"`  | `'md'`                   |
-| `storageKey` | `storage-key` | `localStorage` key used to persist and sync the explicit theme choice.                  | `string`                | `'ch-theme'`             |
+| Property     | Attribute     | Description                                                                                | Type                   | Default                   |
+| ------------ | ------------- | ------------------------------------------------------------------------------------------ | ---------------------- | ------------------------- |
+| `darkLabel`  | `dark-label`  | Accessible button label shown while light mode is active (describes switching to dark).    | `string`               | `'Cambiar a tema oscuro'` |
+| `lightLabel` | `light-label` | Accessible button label shown while dark mode is active (describes switching to light).    | `string`               | `'Cambiar a tema claro'`  |
+| `persist`    | `persist`     | When `true`, reads and writes the explicit choice in `localStorage` and syncs across tabs. | `boolean`              | `true`                    |
+| `size`       | `size`        | Button size matching `ch-icon-button`: `sm`, `md` (default), or `lg`.                      | `"lg" \| "md" \| "sm"` | `'md'`                    |
+| `storageKey` | `storage-key` | `localStorage` key used to persist and sync the explicit theme choice.                     | `string`               | `'ch-theme'`              |
 
 
 ## Events
 
-| Event           | Description                                                                                                                            | Type                                 |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
-| `chThemeChange` | Emitted when the user toggles, a matching cross-tab `storage` event arrives, or system preference updates without an explicit choice. | `CustomEvent<ChThemeChangeDetail>`   |
+| Event           | Description                                                                                                                           | Type                               |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| `chThemeChange` | Emitted when the user toggles, a matching cross-tab `storage` event arrives, or system preference updates without an explicit choice. | `CustomEvent<ChThemeChangeDetail>` |
 
 
 ----------------------------------------------

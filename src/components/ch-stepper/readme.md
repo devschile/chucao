@@ -18,13 +18,13 @@ readers.
 
 ## Properties
 
-| Property             | Attribute             | Description                                                                                                       | Type                  | Default                   |
-| -------------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------- | --------------------- | ------------------------- |
-| `clickableCompleted` | `clickable-completed` | When `true`, completed steps render as native buttons that emit `chStepClick`.                                    | `boolean`             | `true`                    |
-| `current`            | `current`             | Active step identified by `id` string or zero-based index.                                                        | `number \| string`    | `undefined`               |
-| `label`              | `label`               | Accessible name applied to the `<ol>` element.                                                                    | `string`              | `'Pasos'`                 |
-| `stepTemplate`       | `step-template`       | Compact mobile counter template. Replaces `{current}` with the 1-based step number and `{total}` with step count. | `string`              | `'Paso {current} de {total}'` |
-| `steps`              | --                    | Ordered list of steps displayed in the stepper.                                                                   | `ChStepperStep[]`     | `[]`                      |
+| Property             | Attribute             | Description                                                                                                           | Type               | Default                       |
+| -------------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------ | ----------------------------- |
+| `clickableCompleted` | `clickable-completed` | When `true`, completed steps render as native buttons that emit `chStepClick`.                                        | `boolean`          | `true`                        |
+| `current`            | `current`             | Active step identified by `id` string or zero-based index.                                                            | `number \| string` | `undefined`                   |
+| `label`              | `label`               | Accessible name applied to the `<ol>` element.                                                                        | `string`           | `'Pasos'`                     |
+| `stepTemplate`       | `step-template`       | Compact mobile counter template. Replaces `{current}` with the 1-based step number and `{total}` with the step count. | `string`           | `'Paso {current} de {total}'` |
+| `steps`              | --                    | Ordered list of steps displayed in the stepper.                                                                       | `ChStepperStep[]`  | `[]`                          |
 
 
 ## Events

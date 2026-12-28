@@ -33,32 +33,32 @@ back to `'md'`.
 
 ## Properties
 
-| Property         | Attribute         | Description                                                                                                       | Type                                            | Default     |
-| ---------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- | ----------- |
-| `disabled`       | `disabled`        | Disables interaction for `toggle`, `link` and `removable` modes.                                                  | `boolean`                                       | `false`     |
-| `href`           | `href`            | Destination URL for `mode="link"`.                                                                                | `string`                                        | `undefined` |
-| `mode`           | `mode`            | Interaction mode: `static` (default), `toggle`, `link`, or `removable`.                                           | `"link" \| "removable" \| "static" \| "toggle"` | `'static'`  |
-| `rel`            | `rel`             | Relationship tokens for `mode="link"`. Preserved when `_blank` appends `noopener noreferrer`.                     | `string`                                        | `undefined` |
-| `removableLabel` | `removable-label` | Accessible label for the remove button in `mode="removable"`. Defaults to `Quitar <texto>` or `Quitar`.           | `string`                                        | `undefined` |
-| `selected`       | `selected`        | Pressed state for `mode="toggle"`. Ignored in other modes.                                                        | `boolean`                                       | `false`     |
-| `size`           | `size`            | Visual size: `sm` or `md` (default).                                                                              | `"md" \| "sm"`                                  | `'md'`      |
-| `target`         | `target`          | Browsing context for `mode="link"`. `_blank` adds `noopener noreferrer` to `rel`.                                 | `string`                                        | `undefined` |
+| Property         | Attribute         | Description                                                                                             | Type                                            | Default     |
+| ---------------- | ----------------- | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------- | ----------- |
+| `disabled`       | `disabled`        | Disables interaction for `toggle`, `link` and `removable` modes.                                        | `boolean`                                       | `false`     |
+| `href`           | `href`            | Destination URL for `mode="link"`.                                                                      | `string`                                        | `undefined` |
+| `mode`           | `mode`            | Interaction mode: `static` (default), `toggle`, `link`, or `removable`.                                 | `"link" \| "removable" \| "static" \| "toggle"` | `'static'`  |
+| `rel`            | `rel`             | Relationship tokens for `mode="link"`. Preserved when `_blank` appends `noopener noreferrer`.           | `string`                                        | `undefined` |
+| `removableLabel` | `removable-label` | Accessible label for the remove button in `mode="removable"`. Defaults to `Quitar <texto>` or `Quitar`. | `string`                                        | `undefined` |
+| `selected`       | `selected`        | Pressed state for `mode="toggle"`. Ignored in other modes.                                              | `boolean`                                       | `false`     |
+| `size`           | `size`            | Visual size: `sm` or `md` (default).                                                                    | `"md" \| "sm"`                                  | `'md'`      |
+| `target`         | `target`          | Browsing context for `mode="link"`. `_blank` adds `noopener noreferrer` to `rel`.                       | `string`                                        | `undefined` |
 
 
 ## Events
 
-| Event      | Description                                                                                      | Type                   |
-| ---------- | ------------------------------------------------------------------------------------------------ | ---------------------- |
+| Event      | Description                                                                                       | Type                   |
+| ---------- | ------------------------------------------------------------------------------------------------- | ---------------------- |
 | `chRemove` | Emitted when the remove button in `mode="removable"` is clicked or receives `Delete`/`Backspace`. | `CustomEvent<void>`    |
-| `chToggle` | Emitted when a `mode="toggle"` chip is activated, with the next selected state.                  | `CustomEvent<boolean>` |
+| `chToggle` | Emitted when a `mode="toggle"` chip is activated, with the next selected state.                   | `CustomEvent<boolean>` |
 
 
 ## Slots
 
-| Slot     | Description                                         |
-| -------- | --------------------------------------------------- |
-|          | Label text for the chip.                            |
-| `"icon"` | Optional leading icon rendered before the label.    |
+| Slot     | Description                                      |
+| -------- | ------------------------------------------------ |
+|          | Label text for the chip.                         |
+| `"icon"` | Optional leading icon rendered before the label. |
 
 
 ----------------------------------------------

@@ -25,28 +25,28 @@ intentionally left on the trigger when opening so `Tab` flows into the panel.
 
 ## Properties
 
-| Property    | Attribute   | Description                                                                                                                                   | Type                                  | Default     |
-| ----------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- | ----------- |
-| `label`     | `label`     | Accessible name for the popover dialog panel, applied as `aria-label`.                                                                        | `string`                              | `undefined` |
-| `open`      | `open`      | Whether the popover panel is currently open. Kept in sync when dismissed.                                                                     | `boolean`                             | `false`     |
+| Property    | Attribute   | Description                                                                                                                                           | Type                                    | Default     |
+| ----------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ----------- |
+| `label`     | `label`     | Accessible name for the popover dialog panel, applied as `aria-label`.                                                                                | `string`                                | `undefined` |
+| `open`      | `open`      | Whether the popover panel is currently open. Kept in sync when dismissed.                                                                             | `boolean`                               | `false`     |
 | `placement` | `placement` | Preferred side for the panel relative to the trigger. `start` and `end` follow the computed text direction. Flips when the preferred side lacks room. | `"bottom" \| "end" \| "start" \| "top"` | `'bottom'`  |
-| `trigger`   | `trigger`   | How the trigger opens and closes the popover: on click or on hover/focus/tap.                                                                 | `"click" \| "hover"`                  | `'click'`   |
+| `trigger`   | `trigger`   | How the trigger opens and closes the popover: on click or on hover/focus/tap.                                                                         | `"click" \| "hover"`                    | `'click'`   |
 
 
 ## Events
 
-| Event     | Description                                | Type                |
-| --------- | ------------------------------------------ | ------------------- |
+| Event     | Description                                     | Type                |
+| --------- | ----------------------------------------------- | ------------------- |
 | `chClose` | Emitted when the popover transitions to closed. | `CustomEvent<void>` |
 | `chOpen`  | Emitted when the popover transitions to open.   | `CustomEvent<void>` |
 
 
 ## Slots
 
-| Slot        | Description                           |
-| ----------- | ------------------------------------- |
-|             | Default slot for interactive content. |
-| `"trigger"` | Trigger element that opens the panel. |
+| Slot        | Description                                            |
+| ----------- | ------------------------------------------------------ |
+|             | Default slot for interactive content inside the panel. |
+| `"trigger"` | Trigger element that opens the panel.                  |
 
 
 ----------------------------------------------

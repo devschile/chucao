@@ -39,11 +39,11 @@ below.
 
 ## Slots
 
-| Slot    | Description                                                                             |
-| ------- | --------------------------------------------------------------------------------------- |
-| `brand` | Wordmark, emblem, or short tagline shown above the links.                               |
-| `legal` | Copyright notice, license, or contact details separated from upper regions.             |
-| `links` | One or more navigation columns or inline link rows arranged in a responsive grid.       |
+| Slot      | Description                                                                       |
+| --------- | --------------------------------------------------------------------------------- |
+| `"brand"` | Wordmark, emblem, or short tagline shown above the links.                         |
+| `"legal"` | Copyright notice, license, or contact details separated from upper regions.       |
+| `"links"` | One or more navigation columns or inline link rows arranged in a responsive grid. |
 
 
 ----------------------------------------------
