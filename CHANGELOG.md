@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [2.16.0](https://github.com/devschile/chucao/compare/2.15.0...2.16.0) (2026-12-28)
+
+### Features
+
+* **components:** agregar los 10 componentes de la versión 2.16.0 ([#192](https://github.com/devschile/chucao/issues/192)) ([ede78ec](https://github.com/devschile/chucao/commit/ede78eca476f0ba7a8223ff5ffc5c4a04187613c))
+
 ## Unreleased
 
 ## [2.15.0](https://github.com/devschile/chucao/compare/2.14.0...2.15.0) (2026-12-08)
