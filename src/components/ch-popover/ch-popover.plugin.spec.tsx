@@ -1,4 +1,5 @@
-import { render, h, describe, it, expect, vi, afterEach } from '@stencil/vitest';
+import { render, h, describe, it, expect, vi, beforeEach, afterEach } from '@stencil/vitest';
+import { Build } from '@stencil/core';
 
 import './ch-popover.tsx';
 
@@ -83,19 +84,6 @@ describe('ch-popover', () => {
     );
 
     expect(triggerOf(root).getAttribute('aria-controls')).toBe(panelOf(root).id);
-  });
-
-  it('warns when label is omitted', async () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    await render(
-      <ch-popover>
-        <button slot="trigger">Abrir</button>
-        <div>Contenido</div>
-      </ch-popover>,
-    );
-
-    expect(warn).toHaveBeenCalledTimes(1);
-    expect(warn.mock.calls[0][0]).toContain('<ch-popover>');
   });
 
   it('toggles open and closed on trigger click and emits chOpen and chClose once each', async () => {
@@ -273,5 +261,36 @@ describe('ch-popover', () => {
     await waitForChanges();
     expect(panelOf(root).className).not.toContain('panel--open');
     expect(closed).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('ch-popover accessible-name diagnostics', () => {
+  const wasDev = Build.isDev;
+  beforeEach(() => {
+    (Build as { isDev: boolean }).isDev = true;
+  });
+  afterEach(() => {
+    (Build as { isDev: boolean }).isDev = wasDev;
+    vi.restoreAllMocks();
+  });
+
+  it('warns once when label is omitted', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await render(
+      <ch-popover>
+        <button slot="trigger">Abrir</button>
+        <div>Contenido</div>
+      </ch-popover>,
+    );
+
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(warn.mock.calls[0][0]).toContain('<ch-popover>');
+  });
+
+  it('does not warn when label is provided', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await render(popover());
+
+    expect(warn).not.toHaveBeenCalled();
   });
 });

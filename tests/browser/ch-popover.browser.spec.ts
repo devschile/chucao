@@ -192,12 +192,14 @@ describe('ch-popover', () => {
     document.body.append(clip);
     const popover = clip.querySelector('ch-popover') as PopoverEl;
     const trigger = clip.querySelector('[slot="trigger"]') as HTMLButtonElement;
-    const panel = popover.shadowRoot!.querySelector('.panel') as HTMLElement;
+    await customElements.whenDefined('ch-popover');
     await settle();
 
     await userEvent.click(trigger);
     await settleOpen();
 
+    const panel = popover.shadowRoot!.querySelector('.panel') as HTMLElement;
+    expect(panel).not.toBeNull();
     const rect = panel.getBoundingClientRect();
     const clipRect = clip.getBoundingClientRect();
     expect(rect.bottom).toBeGreaterThan(clipRect.bottom);

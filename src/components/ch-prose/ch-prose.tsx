@@ -46,7 +46,7 @@ export class ChProse {
         class={{
           'ch-prose': true,
           [`ch-prose--${resolvedMeasure}`]: true,
-          [`ch-prose--${resolvedTone}`]: true,
+          'ch-prose--muted': resolvedTone === 'muted',
         }}
       >
         <slot />

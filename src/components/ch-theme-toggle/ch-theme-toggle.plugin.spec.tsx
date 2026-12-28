@@ -57,7 +57,7 @@ describe('ch-theme-toggle', () => {
   let mockMedia: ReturnType<typeof createMockMatchMedia>;
 
   beforeEach(() => {
-    delete document.documentElement.dataset.theme;
+    document.documentElement.removeAttribute('data-theme');
     originalMatchMedia = window.matchMedia;
     originalStorageDescriptor = Object.getOwnPropertyDescriptor(window, 'localStorage');
     store = new Map<string, string>();
@@ -83,7 +83,7 @@ describe('ch-theme-toggle', () => {
   });
 
   afterEach(() => {
-    delete document.documentElement.dataset.theme;
+    document.documentElement.removeAttribute('data-theme');
     window.matchMedia = originalMatchMedia;
     if (originalStorageDescriptor) {
       Object.defineProperty(window, 'localStorage', originalStorageDescriptor);

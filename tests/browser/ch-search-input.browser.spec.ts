@@ -13,6 +13,16 @@ async function mount(html: string): Promise<HTMLElement> {
   return host.querySelector('ch-search-input') as HTMLElement;
 }
 
+function shadowRules(root: ShadowRoot): CSSStyleRule[] {
+  const sheets: CSSStyleSheet[] = [
+    ...(root.adoptedStyleSheets ?? []),
+    ...Array.from(root.querySelectorAll('style'))
+      .map(style => style.sheet)
+      .filter((sheet): sheet is CSSStyleSheet => sheet !== null),
+  ];
+  return sheets.flatMap(sheet => Array.from(sheet.cssRules).filter((rule): rule is CSSStyleRule => rule instanceof CSSStyleRule));
+}
+
 describe('ch-search-input (browser)', () => {
   beforeEach(() => {
     document.body.innerHTML = '';
@@ -21,8 +31,18 @@ describe('ch-search-input (browser)', () => {
   it('suppresses native WebKit cancel button and renders only one clear button when filled', async () => {
     const el = await mount('<ch-search-input value="chucao"></ch-search-input>');
     const input = el.shadowRoot!.querySelector('input[type="search"]') as HTMLInputElement;
+    // Blink ignores non-standard ::-webkit-* pseudo arguments in getComputedStyle()
+    // and returns the input's own display value, so verify the live shadow CSSOM rules.
+    const rules = shadowRules(el.shadowRoot!);
+    const cancelRule = rules.find(rule => rule.selectorText.includes('::-webkit-search-cancel-button'));
+    const decorationRule = rules.find(rule => rule.selectorText.includes('::-webkit-search-decoration'));
 
-    expect(getComputedStyle(input, '::-webkit-search-cancel-button').display).toBe('none');
+    expect(input).not.toBeNull();
+    expect(cancelRule).toBeDefined();
+    expect(decorationRule).toBeDefined();
+    expect(cancelRule!.style.display).toBe('none');
+    expect(decorationRule!.style.display).toBe('none');
+    expect(cancelRule!.style.getPropertyValue('appearance') === 'none' || cancelRule!.style.getPropertyValue('-webkit-appearance') === 'none').toBe(true);
     expect(el.shadowRoot!.querySelectorAll('button.clear')).toHaveLength(1);
     expect(el.shadowRoot!.querySelectorAll('button')).toHaveLength(1);
   });

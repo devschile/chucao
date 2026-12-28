@@ -108,11 +108,10 @@ describe('ch-prose', () => {
     expect(getComputedStyle(prose.querySelector('h2')).color).toBe(darkMutedColor);
 
     document.documentElement.dataset.theme = 'light';
-    const lightMutedColor = getComputedStyle(prose).color;
-    const lightLinkColor = getComputedStyle(prose.querySelector('a')).color;
-
-    expect(lightMutedColor).not.toBe(darkMutedColor);
-    expect(lightLinkColor).not.toBe(darkLinkColor);
+    await vi.waitFor(() => {
+      expect(getComputedStyle(prose).color).not.toBe(darkMutedColor);
+      expect(getComputedStyle(prose.querySelector('a')).color).not.toBe(darkLinkColor);
+    });
   });
 
   it('never inserts headings when consumer HTML has none', async () => {

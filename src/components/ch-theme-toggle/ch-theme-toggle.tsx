@@ -182,7 +182,7 @@ export class ChThemeToggle {
         root.dataset.theme = 'light';
       }
     } else if (root.hasAttribute('data-theme')) {
-      delete root.dataset.theme;
+      root.removeAttribute('data-theme');
     }
   }
 
